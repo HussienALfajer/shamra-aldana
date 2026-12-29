@@ -35,7 +35,7 @@ The plan and all its features were approved on 2026-12-28. The accounting change
 | D-27 | A pull request merges by itself when the checks pass | Decided 2026-12-29. Documents now; code joins in preparation step 6, when there are tests to pass. Drafts and changes to the checks wait for the owner. See [Automatic merging](WORKING-WITH-CLAUDE.md#automatic-merging) | Approved |
 | D-28 | Every report ends with the next step in five parts, then the cleanup line | What it will do, the first message, computer or cloud, the model, and the effort. Last comes one command that updates the local copy and deletes merged branches. The form is in `CLAUDE.md` | Approved |
 | D-29 | Stock and cost rules for phase 1 | Decided 2026-12-29: rules SC-01 to SC-25 in [domain/phase-1-rules.md](domain/phase-1-rules.md). The cost rules are final only when the accountant signs | Approved |
-| D-30 | Currency and cash rules for phase 1 | Rules CC-01 to CC-27 in [domain/phase-1-rules.md](domain/phase-1-rules.md), written 2026-12-29 from the owner's answers. The manager or someone they delegate writes the rate bulletin (this answers the open question about who sets the daily rate). The exchange rules are final only when the accountant signs | Proposed |
+| D-30 | Currency and cash rules for phase 1 | Decided 2026-12-29: rules CC-01 to CC-27 in [domain/phase-1-rules.md](domain/phase-1-rules.md). The manager or someone they delegate writes the rate bulletin (this answers the open question about who sets the daily rate). The exchange rules are final only when the accountant signs | Approved |
 
 ## Why a separate copy per company
 

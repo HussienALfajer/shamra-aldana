@@ -5,7 +5,7 @@ The rules that money and stock follow in phase 1, each with a worked example. Fo
 | Part | Rules | Owner agreed | Accountant signed |
 | :- | :- | :- | :- |
 | 1. Stock and cost | SC-01 to SC-25 | 2026-12-29 | |
-| 2. Currencies and cash | CC-01 to CC-27 | | |
+| 2. Currencies and cash | CC-01 to CC-27 | 2026-12-29 | |
 | 3. Sales and debts | Not written | | |
 | 4. Closing and partners | Not written | | |
 
