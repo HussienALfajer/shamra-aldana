@@ -20,12 +20,12 @@ The plan requires written business rules and approved main screens before coding
 | 1 | GitHub repository | These documents on `main` | A cloud session can read `CLAUDE.md` | Computer |
 | 2 | Phase 1 business rules | `docs/domain/phase-1-rules.md`: each rule with a worked example in numbers | The owner agrees, and the accountant has signed the cost, exchange, closing and partner examples | Conversation with the owner |
 | 3 | Architecture decision | `docs/ARCHITECTURE.md` rewritten, decision recorded | The offline question is answered and tried in a throwaway test | Computer |
-| 4 | Main screens on sample data | `docs/design/screens/` | The owner approves cashier, wholesale invoice, stock receipt, cash shift, customer statement and manager summary | Computer |
+| 4 | Design system, then the main screens on sample data | `docs/design/system.md`, then `docs/design/screens/` | The owner has chosen one look out of two or three tried on the cashier screen, and it is written down as the design system. Then the owner approves cashier, wholesale invoice, stock receipt, cash shift, customer statement and manager summary, all built from it | Computer |
 | 5 | First thin slice | Buy one phone by IMEI, sell it for cash with the internet cut, sync, and see the entry in the trial balance | The owner has tried it, and it passes on a clean machine | Computer |
 | 6 | Safety net | `scripts/check.sh`, CI on every pull request, a `verify` skill that uses the real app, protected `main` | A deliberately broken entry is caught without a person looking | Computer |
 | 7 | Cloud Project | Instructions from `docs/cloud/project-instructions.md` | One real slice arrives as a green pull request | Cloud |
 
-Steps 2 and 3 can overlap once the offline and ledger rules are agreed. Step 7 waits for 6: without automatic checks, parallel work only produces mistakes faster.
+Step 2 has four parts: stock and cost, currencies and cash, sales and debts, closing and partners. Step 3 can start once the first two are agreed, while the accountant reviews. Step 4 comes after 3, because the component library depends on the technology. Step 7 waits for 6: without automatic checks, parallel work only produces mistakes faster.
 
 ## Phases
 

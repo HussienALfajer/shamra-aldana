@@ -26,12 +26,19 @@
 
 Every screen covers these states before it counts as done: empty, loading, error, no permission, offline, waiting to sync, and very long names or amounts. An error says what to do next. Anything offline or pending says so in words, not only with a colour.
 
-## Decided when the first screens are drawn
+## Decided with the design system (preparation step 4)
 
 - Look and feel, colours, fonts and the component library
 - Latin or Arabic-Indic digits, and how large SYP amounts are shortened, if at all
 - Light only, or light and dark
 - Whether the cashier screen runs in a browser or an installed program (depends on [ARCHITECTURE.md](ARCHITECTURE.md))
+
+## How the design system gets decided
+
+1. The owner gives what exists: a logo or colours, and two or three apps they like or dislike, with the reason. A temporary identity is fine (Q-8).
+2. Two or three clearly different looks are drawn on one real screen, the cashier, with the same Arabic sample data. Not on a page of buttons: a look is judged in use.
+3. The owner picks one. It is written in `docs/design/system.md`: colours, type, spacing, sizes, the states of every component, and how amounts and currencies are shown. Every value is a named token, because identity comes from settings (SAA-01) and another company replaces only the tokens.
+4. The components are built once in the chosen technology during the first slice. After that a screen uses them, and a new component needs a reason.
 
 ## How a screen gets approved
 
