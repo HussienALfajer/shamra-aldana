@@ -7,7 +7,7 @@ The rules that money and stock follow in phase 1, each with a worked example. Fo
 | 1. Stock and cost | SC-01 to SC-25 | 2026-12-29 | |
 | 2. Currencies and cash | CC-01 to CC-27 | 2026-12-29 | |
 | 3. Sales and debts | SD-01 to SD-25 | 2026-12-29 | |
-| 4. Closing and partners | Not written | | |
+| 4. Closing and partners | CP-01 to CP-22 | 2026-12-29 | |
 
 An empty accountant cell means that cost, exchange, closing and partner rules are not final yet.
 
@@ -2091,3 +2091,607 @@ These are defaults; permissions are set per employee (EMP-01, EMP-08), and every
 - Closing a month, department profit, and what a partner takes: part 4.
 - Customers' balances from the old programs: [migration.md](migration.md).
 - Screens, printed forms and acceptance tests: they come in the spec of each slice.
+
+# Part 4: closing and partners
+
+**How to read the examples.** As in the other parts, everything is invented, each entry shows both equivalents, and "the rate" is the sell rate of the bulletin in SYP for 1 USD. The partners are A, B and C. "At the end" shows the balance in its own currency, then its equivalent.
+
+**Owner's answer** marks a rule the owner decided on 2026-12-29.
+
+| Account | Type |
+| :- | :- |
+| Capital of the partner | Equity: what the partner put in |
+| Retained profit of the partner | Equity: their part of past results; a debit is a loss not covered yet |
+| Current account of the partner | Equity: what they may take; a debit is an advance on them |
+| Legal reserve, if required | Equity: not distributed |
+| Loans from partners | Liability |
+| Result of the year | Temporary: from closing the year until it is allotted to the partners |
+| Prepaid expenses | Asset |
+| Accrued expenses, income tax payable | Liability |
+| Accumulated depreciation | Deducted from fixed assets |
+| Depreciation | Expense |
+| Gain or loss on selling assets | Income, or expense when debit |
+
+Cash, customers, suppliers, stock, sales and expenses are the usual accounts. Exchange differences are explained in part 2.
+
+## Closing a month
+
+### CP-01 A month stays open until the accountant closes it
+
+ACC-08
+
+- When a month ends, work goes on in the new one at once. The old month stays open beside it while the accountant finishes it.
+- Sales, receipts and shifts always carry the time they happened. Only the accountant may enter something with an earlier date, and only in a month that is still open (SC-13).
+- Months are closed in order. The reports of a month that is not closed say "not final".
+
+**Example.** May ends, and the accountant closes it on 5 June.
+
+| Date | What happens | Counted in |
+| :- | :- | :- |
+| 01/06 | The shop sells as usual | June |
+| 03/06 | The accountant enters a transport invoice of 28 May | May |
+| 05/06 | The accountant closes May | — |
+| 06/06 | Another invoice of 30 May arrives | June, and its real date is kept (CP-04) |
+
+**Result.** The shop did not wait for the accountant, and May did not change after 5 June.
+
+### CP-02 The list before closing: what stops it and what does not
+
+ACC-08, OPS-05, EMP-04 · **Owner's answer** · Open: Q-18
+
+- Before closing, the system shows everything of that month that is not finished. The accountant confirms the list, then closes. The list is kept with the closing.
+- Three things stop it, because the month would be wrong without them: a device that has not sent its operations, a shift of that month not closed, and a missing closing rate (CC-25).
+- The rest does not stop it: an estimated cost, a purchase not entered, a difference waiting for the manager, a claim on a supplier. What changes later goes to the open month.
+- If a device is lost, the manager blocks it and closing goes on. If its operations arrive later, they are recorded in the open month.
+
+**Example.** The list of May on 2 June.
+
+| What is not finished | Does it stop the closing? |
+| :- | :- |
+| The device of the wholesale desk last sent on 30 May | Yes |
+| The evening shift of 31 May was not counted | Yes |
+| The closing rate of the CNY is missing | Yes |
+| A freight bill has not arrived: 100 USD was estimated | No, after confirming |
+| A cash difference of 300 SYP waits for the manager | No, after confirming |
+
+**Result.** The accountant finishes the first three, confirms the last two and closes. If the freight bill then says 150, the difference of 150 − 100 = 50 USD goes to June.
+
+### CP-03 What closing a month does
+
+ACC-06, ACC-08, ACC-09
+
+- In this order: the month's depreciation (CP-06), the valuation of open debts and of what is waiting (CC-25), the valuation of boxes and banks (CC-26), then the lock.
+- The accountant sees the profit before and after these entries, and then agrees. All of them are saved with the lock, or none is.
+- Income and expenses are not set to zero at the end of a month, only at the end of the year (CP-10).
+
+**Example.** Profit before closing is 2,000 USD. The box holds 60,000 SYP and customers owe 30,000 SYP, both recorded at 120. The month ends at 125.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *Depreciation of the van* | | | | |
+| Depreciation | 100.00 |  | 12,000 |  |
+| Accumulated depreciation |  | 100.00 |  | 12,000 |
+| *Debts: 30,000 ÷ 125 = 240* | | | | |
+| Unrealised exchange differences | 10.00 |  |  |  |
+| Customers, SYP |  | 10.00 |  |  |
+| *The box: 60,000 ÷ 125 = 480* | | | | |
+| Unrealised exchange differences | 20.00 |  |  |  |
+| Cash box, SYP |  | 20.00 |  |  |
+| *First day of the next month: only the debts are reversed* | | | | |
+| Customers, SYP | 10.00 |  |  |  |
+| Unrealised exchange differences |  | 10.00 |  |  |
+
+At the end: Cash box, SYP: 60,000 SYP (equivalent 480.00 USD) · Customers, SYP: 30,000 SYP (equivalent 250.00 USD).
+
+**Result.** The profit of the month is 2,000 − 100 − 10 − 20 = 1,870 USD.
+
+### CP-04 A closed month does not change
+
+ACC-02, ACC-08
+
+- Nobody can open it again, the manager included. Its reports give the same numbers for ever.
+- A mistake found later is corrected in the open month: a reversal with the amounts and rate of the original, then the right record at that same rate (SC-02, CC-13). Both name the month they correct.
+- The same holds for a closed year. The correction goes to the open year, and what was already distributed is not computed again. Between the partners it is divided by the shares of the month it belongs to (CP-15).
+- Reports show corrections of earlier months on a line of their own, so that June is not blamed for May.
+
+**Example.** An advertising invoice of 12,000 SYP was entered in May as 1,200, at a rate of 120. May is closed. The mistake is found in June.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *In June: the reversal, at 120* | | | | |
+| Suppliers, SYP | 10.00 |  | 1,200 |  |
+| Expenses |  | 10.00 |  | 1,200 |
+| *In June: the right invoice, at 120* | | | | |
+| Expenses | 100.00 |  | 12,000 |  |
+| Suppliers, SYP |  | 100.00 |  | 12,000 |
+
+At the end: Suppliers, SYP: 12,000 SYP (equivalent 100.00 USD), owed by us.
+
+**Result.** May stays as it was. June carries 100 − 10 = 90 USD, on the line "corrections of earlier months".
+
+### CP-05 An expense belongs to the month it serves
+
+ACC-03, ACC-08, CSH-05
+
+- An expense paid for several months is spread over them. One that was used but not billed yet is estimated before closing, and settled when the bill arrives.
+- The accountant decides which ones deserve this. Paying is an ordinary payment from the box. The monthly part and the estimate are manual entries with their document. A small monthly bill is recorded when it is paid.
+- What was paid in advance keeps the rate of the day it was paid.
+
+**Example 1.** The rent of three months, 216,000 SYP, is paid at the start of April. The rate is 120.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The payment* | | | | |
+| Prepaid expenses | 1,800.00 |  | 216,000 |  |
+| Cash box, SYP |  | 1,800.00 |  | 216,000 |
+| *April: 1,800 ÷ 3 = 600* | | | | |
+| Expenses | 600.00 |  | 72,000 |  |
+| Prepaid expenses |  | 600.00 |  | 72,000 |
+
+At the end: Prepaid expenses: 144,000 SYP (equivalent 1,200.00 USD).
+
+**Result.** April carries 600.00 USD, not 1,800. The other 1,200 go to May and June.
+
+**Example 2.** The electricity of June is estimated at 6,000 SYP before closing. The bill comes in July and says 6,600. The rate is 120 throughout.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *June: the estimate* | | | | |
+| Expenses | 50.00 |  | 6,000 |  |
+| Accrued expenses |  | 50.00 |  | 6,000 |
+| *July: the bill is paid* | | | | |
+| Accrued expenses | 50.00 |  | 6,000 |  |
+| Expenses | 5.00 |  | 600 |  |
+| Cash box, SYP |  | 55.00 |  | 6,600 |
+
+At the end: Accrued expenses: 0.
+
+**Result.** June carries 50.00 USD, and July only the difference: 55 − 50 = 5.
+
+### CP-06 Vans and equipment lose a part of their value every month
+
+ACC-09 · Open: Q-25
+
+- What is used for years is an asset, not an expense. Its cost is divided by the months of its life, and one part becomes an expense at each closing.
+- It starts in the month after the asset is first used, and stops when the cost is finished. Its value in USD and SYP keeps the rate of the day it was bought (CC-27).
+- When it is sold, the difference between the price and what was left of its value is a gain or a loss of its own, not a sale of goods.
+
+**Example.** A van is bought for 6,000 USD at a rate of 120, for 60 months. After 24 months it is sold for 4,000 USD, and the rate is 130.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The purchase* | | | | |
+| Fixed assets | 6,000.00 |  | 720,000 |  |
+| Cash box, USD |  | 6,000.00 |  | 720,000 |
+| *24 months together: 6,000 ÷ 60 × 24 = 2,400* | | | | |
+| Depreciation | 2,400.00 |  | 288,000 |  |
+| Accumulated depreciation |  | 2,400.00 |  | 288,000 |
+| *The sale* | | | | |
+| Cash box, USD | 4,000.00 |  | 520,000 |  |
+| Accumulated depreciation | 2,400.00 |  | 288,000 |  |
+| Fixed assets |  | 6,000.00 |  | 720,000 |
+| Gain or loss on selling assets |  | 400.00 |  | 88,000 |
+
+At the end: Fixed assets: 0 · Accumulated depreciation: 0.
+
+**Result.** Each month carried 100.00 USD. What was left was 6,000 − 2,400 = 3,600, so the sale made 4,000 − 3,600 = 400.
+
+## Reports and departments
+
+### CP-07 Two reports, and one profit to divide
+
+ACC-04, ACC-05, ACC-06
+
+- The income statement and the balance sheet are shown in USD or in SYP, for any period. Both come from the equivalents stored in each entry; nothing is converted at today's rate.
+- The profit in USD is the one that is judged and divided between the partners. The profit in SYP also contains the change in the rate, and the report says so.
+- Every figure opens the entries behind it, down to the original invoice.
+
+**Example.** Goods bought at a rate of 120 are sold when it is 125.
+
+| Line | USD | SYP |
+| :- | -: | -: |
+| Sales | 10,000 | 1,250,000 |
+| Cost of sales | −8,000 | −960,000 |
+| Expenses | −1,000 | −125,000 |
+| Profit | 1,000 | 165,000 |
+
+**Result.** The profit is 1,000 USD, which is 125,000 SYP. The other 165,000 − 125,000 = 40,000 SYP are only the change in the rate on the goods.
+
+### CP-08 Every expense has a cost centre
+
+ACC-14, ACC-17, CSH-05 · **Owner's answer**
+
+- Each department is a cost centre: phones, tools, repair, and later top-up and distribution. One more, "general administration", takes what belongs to no department. A van or a shipment can have its own.
+- Each type of expense proposes its centre, so the employee does not choose each time. An expense without a centre cannot be saved.
+- A shared expense with a clear measure, such as rent by area, is written once and split by fixed percentages. They have a start date, everyone can see them, and they change only from the first day of an open month.
+- The split changes the department report only. The account of the expense and its entry stay as they are.
+
+**Example.** Three expenses of one month, in USD. The rent is split by area: 50%, 30% and 20%.
+
+| Expense | Phones | Tools | Repair | General | Total |
+| :- | -: | -: | -: | -: | -: |
+| Salary of the technician |  |  | 300 |  | 300 |
+| Rent | 300 | 180 | 120 |  | 600 |
+| Accountant and internet |  |  |  | 400 | 400 |
+| Total | 300 | 180 | 420 | 400 | 1,300 |
+
+**Result.** 300 + 180 + 420 + 400 = 1,300 USD. Every expense has a place, and nothing was split by guessing.
+
+### CP-09 The profit of a department
+
+ACC-14 · **Owner's answer**
+
+- It is the department's sales, less the cost of what it sold, less its own expenses, less its part of the split expenses.
+- General administration, exchange differences and income tax are not put on any department. They are deducted once from the profit of the company, under the departments.
+- The department of a sale comes from the category of the item, not from the employee who sold it.
+
+**Example.** One month in USD. "Before rent" is after the cost and the department's own expenses.
+
+| Line | Phones | Tools | Repair | Company |
+| :- | -: | -: | -: | -: |
+| Profit before rent | 8,000 | 3,000 | 1,000 | 12,000 |
+| Rent | −300 | −180 | −120 | −600 |
+| Profit of the department | 7,700 | 2,820 | 880 | 11,400 |
+| General administration |  |  |  | −400 |
+| Profit of the company |  |  |  | 11,000 |
+
+**Result.** The departments made 7,700 + 2,820 + 880 = 11,400 USD, and the company 11,400 − 400 = 11,000.
+
+## Closing the year
+
+### CP-10 Closing the year
+
+ACC-08 · Open: Q-28
+
+- The year is closed after its twelve months. The last month is closed first, with the same list (CP-02), and before that the accountant enters in it the estimated income tax, if there is any.
+- Income and expenses are set to zero, and their difference becomes "result of the year". Boxes, debts, stock and partners go on with their balances.
+- No new file is opened. Every year stays in the same system, so a statement or the history of a phone can cover several years.
+- The year begins on 1 January. This is a setting.
+
+**Example.** The totals of the year. The unrealised exchange differences ended as a gain.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *December: the estimated tax* | | | | |
+| Income tax | 1,000.00 |  | 125,000 |  |
+| Income tax payable |  | 1,000.00 |  | 125,000 |
+| *Closing the year* | | | | |
+| Sales | 100,000.00 |  | 12,500,000 |  |
+| Unrealised exchange differences | 200.00 |  | 25,000 |  |
+| Cost of sales |  | 82,000.00 |  | 10,000,000 |
+| Expenses |  | 7,200.00 |  | 900,000 |
+| Income tax |  | 1,000.00 |  | 125,000 |
+| Result of the year |  | 10,000.00 |  | 1,500,000 |
+
+**Result.** The result is 100,000 + 200 − 82,000 − 7,200 − 1,000 = 10,000 USD. It is allotted to the partners in CP-19.
+
+## What a partner puts in and takes out
+
+### CP-11 Capital, and money a partner lends
+
+ACC-10
+
+- Each partner has three accounts: capital, retained profit, and a current account for what they take and what is due to them. All three are kept in USD, at the value of the day of each movement.
+- What a partner puts in is recorded as capital or as a loan, and whoever records it must choose. Capital keeps its value and is not valued again (CC-27).
+- A loan is a debt on the company: it goes back in its own currency, takes no profit, and changes no share.
+- Putting in more capital does not change the shares on its own. That needs a new record of shares (CP-15).
+
+**Example.** Partner A puts in 1,200,000 SYP as capital. Another partner lends the company 1,000 USD for two months. The rate is 120.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The capital: 1,200,000 ÷ 120 = 10,000* | | | | |
+| Cash box, SYP | 10,000.00 |  | 1,200,000 |  |
+| Capital, partner A |  | 10,000.00 |  | 1,200,000 |
+| *The loan* | | | | |
+| Cash box, USD | 1,000.00 |  | 120,000 |  |
+| Loans from partners, USD |  | 1,000.00 |  | 120,000 |
+
+At the end: Capital, partner A: 10,000.00 USD (equivalent 1,200,000 SYP), for the partner · Loans from partners, USD: 1,000.00 USD (equivalent 120,000 SYP), owed by us.
+
+**Result.** The capital of A is 10,000 USD, whatever the rate does later. The 1,000 are paid back as 1,000 USD.
+
+### CP-12 What a partner takes during the year is an advance
+
+ACC-10, ACC-12 · **Owner's answer** · Open: Q-26
+
+- It is written with a payment voucher on the partner's current account, never as an expense. Its value in USD is fixed at the sell rate of that day, and later changes in the rate do not touch it.
+- There is no limit. When the debit balance of the current account passes the partner's expected share, a warning shows to the manager and to the partners, and the payment goes on.
+- The expected share is what CP-18 would give the partner if the closed months not distributed yet were distributed today, with the percentage kept last time.
+- The rules of the cash box still hold: a payment above its balance needs the manager (CC-09).
+
+**Example.** Partner A has 50%, and 550 USD are on them. The closed months made 1,500, and 20% was kept last year. They now take 12,000 SYP, and the rate is 120.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The payment: 12,000 ÷ 120 = 100* | | | | |
+| Current account, partner A | 100.00 |  | 12,000 |  |
+| Cash box, SYP |  | 100.00 |  | 12,000 |
+
+At the end: Current account, partner A: 650.00 USD (equivalent 78,000 SYP), on the partner.
+
+**Result.** The expected share is 1,500 × 50% × 80% = 600 USD. 650 are now on A, which is 50 more, so the warning shows. The 12,000 SYP stay 100 USD, even if the rate becomes 150.
+
+### CP-13 Goods a partner takes: an invoice on their account
+
+ACC-10, ACC-12, POS-01 · **Owner's answer** · Open: Q-27
+
+- It is a normal sale invoice, with the IMEI, on the partner's current account. No debt limit is checked, because it is an advance (CP-12).
+- The invoice proposes the selling price. The manager may lower it, down to the cost and not below it.
+- The price used, and who lowered it, show on the partner's statement.
+
+**Example.** Partner A takes a phone priced at 120 USD. It was bought at 100 when the rate was 120, and the rate is now 125.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The invoice: 120 × 125 = 15,000* | | | | |
+| Current account, partner A | 120.00 |  | 15,000 |  |
+| Sales |  | 120.00 |  | 15,000 |
+| *Its cost* | | | | |
+| Cost of sales | 100.00 |  | 12,000 |  |
+| Stock |  | 100.00 |  | 12,000 |
+
+At the end: Current account, partner A: 120.00 USD (equivalent 15,000 SYP), on the partner.
+
+**Result.** 120 USD are on the partner, and the profit of 20 belongs to all the partners. If the manager lowers the price to 100, there is no profit and nobody loses.
+
+### CP-14 The salary of a partner who works in the company
+
+ACC-10, ACC-12, DEB-05 · **Owner's answer**
+
+- An agreed salary with a start date is a monthly expense, before profit. It is credited to the partner's current account, and what they take is debited there.
+- So whatever is above the salary becomes an advance on its own. Without an agreed salary, everything taken is an advance.
+
+**Example.** Partner A works in the shop for 200 USD a month, and takes 31,250 SYP this month. The rate is 125.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The salary* | | | | |
+| Salaries | 200.00 |  | 25,000 |  |
+| Current account, partner A |  | 200.00 |  | 25,000 |
+| *What was taken: 31,250 ÷ 125 = 250* | | | | |
+| Current account, partner A | 250.00 |  | 31,250 |  |
+| Cash box, SYP |  | 250.00 |  | 31,250 |
+
+At the end: Current account, partner A: 50.00 USD (equivalent 6,250 SYP), on the partner.
+
+**Result.** The expense is 200 and the advance 50. If the year made 12,400 before this salary, the profit to divide is 12,400 − 200 × 12 = 10,000 USD.
+
+## Shares in profit and loss
+
+### CP-15 Shares have a start date
+
+ACC-11, ACC-15, EMP-02 · **Owner's answer** · Open: Q-1
+
+- A record of shares says when it starts, the profit share of each partner and the loss share of each. Each of the two adds up to 100%. The loss share follows the capital unless the contract says otherwise.
+- A record is not edited. A new one replaces it from the first day of a month that is still open.
+- The result of the whole year decides which kind is used. A year that ends with a profit is divided by the profit shares, also its losing months. The loss shares are for a year that ends with a loss.
+- If the shares change during the year, each period is divided by its own record, and the results are added.
+- A correction of a closed month is divided by the shares that divided that month, also when it is found in a later year. Corrections of earlier years do not count when deciding whether this year ended with a profit or a loss.
+- The income tax of the year is divided between the partners who have a profit before it, in proportion to that profit; a partner of one department is not included (CP-17). If the year ends with a loss, it follows the loss shares. The difference found later is divided like the estimate.
+
+**Example 1.** The shares were 50% and 50%, and became 60% and 40% on 1 July. In August a forgotten expense of May, 1,000 USD, is entered. Amounts in USD.
+
+| Period | Result | Share of A | Share of B | Partner A | Partner B |
+| :- | -: | -: | -: | -: | -: |
+| January to June | 6,000 | 50% | 50% | 3,000 | 3,000 |
+| July to December, without the correction | 4,000 | 60% | 40% | 2,400 | 1,600 |
+| The correction of May | −1,000 | 50% | 50% | −500 | −500 |
+| The year | 9,000 |  |  | 4,900 | 4,100 |
+
+**Result.** Partner A gets 4,900 USD. With the new shares on the whole year it would have been 5,400, and 500 of partner B's money would have moved to A.
+
+**Example 2.** The profit is divided 50% and 50%, and a loss 60% and 40% by capital. The first half of the year makes 6,000 and the second loses 4,000.
+
+| Period | Result | Partner A | Partner B |
+| :- | -: | -: | -: |
+| First half | 6,000 | 3,000 | 3,000 |
+| Second half | −4,000 | −2,000 | −2,000 |
+| The year | 2,000 | 1,000 | 1,000 |
+
+**Result.** The year ends with a profit of 6,000 − 4,000 = 2,000 USD, so the loss shares are not used, and each partner gets 1,000.
+
+### CP-16 A loss stays in each partner's name until it is covered
+
+ACC-12, ACC-15 · **Owner's answer**
+
+- A year that ends with a loss is divided by the loss shares, and stays on the "retained profit" of each partner as a debit. The capital does not change.
+- Each partner covers their own part from their later profit. Until then nothing is distributed to them, even if another partner has already covered theirs.
+
+**Example.** The first year loses 3,000 USD, divided 60% and 40% by capital. The second makes 5,000, divided equally.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The loss of the first year* | | | | |
+| Retained profit, partner A | 1,800.00 |  | 216,000 |  |
+| Retained profit, partner B | 1,200.00 |  | 144,000 |  |
+| Result of the year |  | 3,000.00 |  | 360,000 |
+| *The profit of the second year* | | | | |
+| Result of the year | 5,000.00 |  | 625,000 |  |
+| Retained profit, partner A |  | 2,500.00 |  | 312,500 |
+| Retained profit, partner B |  | 2,500.00 |  | 312,500 |
+
+At the end: Retained profit, partner A: 700.00 USD (equivalent 96,500 SYP), for the partner · Retained profit, partner B: 1,300.00 USD (equivalent 168,500 SYP), for the partner.
+
+**Result.** 2,500 − 1,800 = 700 USD are left for A, and 2,500 − 1,200 = 1,300 for B. CP-18 says how much of it may be distributed.
+
+### CP-17 A partner with a share in one department
+
+ACC-14, ACC-16 · **Owner's answer** · Open: Q-1
+
+- The option is off until a contract needs it.
+- Their share is taken from the profit of the department as in CP-09: after its own expenses and its part of every split expense, and before general administration, exchange differences and income tax. It is taken first, and the other partners divide the rest.
+- The contract must say the same words, and settle three more points: whether they carry a part of the department's loss, whether they are paid when the department makes a profit and the company a loss, and whether a part of their share is kept like the others'.
+
+**Example.** Partner C has 10% of phones only. A and B have half each of the rest. The figures are those of CP-09, as if they were a whole year, in USD.
+
+| Step | Calculation | Amount |
+| :- | :- | -: |
+| Partner C | 7,700 × 10% | 770 |
+| What is left for A and B | 11,000 − 770 | 10,230 |
+| Each of A and B | 10,230 ÷ 2 | 5,115 |
+
+**Result.** 770 + 5,115 + 5,115 = 11,000 USD, the whole profit of the company.
+
+## Distributing the profit
+
+### CP-18 How much may be distributed
+
+ACC-06, ACC-12 · Open: Q-21
+
+- Start from the balance of each partner's retained profit after the result of the year is allotted. An earlier loss is already inside it (CP-16). A debit balance means nothing may be distributed.
+- Take off the partner's part of the postponed exchange gain, by the shares with which it entered the result. This gain is the net of the last valuation of open debts and of what is waiting (CC-25) and of that year's differences on boxes and banks (CC-26). It is measured again at the end of each year, so what was postponed last year is released on its own.
+- Only a net gain is postponed, because a change in the rate can still wipe it out. A net loss has already lowered the result, so it is not taken off again.
+- Of what is left, the partners keep a percentage that is entered at each distribution. What was kept in earlier years stays kept until they decide to distribute it. A loss uses it up first, so what is kept is never more than the partner's balance.
+- If the law requires a reserve, it is taken from each partner's part after the result is allotted and before this calculation. It has an account of its own and is not distributed.
+
+**Example 1.** The year of CP-10: a result of 10,000 USD, of which 200 are a net unrealised gain. A and B have 50% each, start with no balance, and keep 20%.
+
+| Step | Company | Partner A | Partner B |
+| :- | -: | -: | -: |
+| Balance before | 0 | 0 | 0 |
+| Result of the year | 10,000 | 5,000 | 5,000 |
+| Postponed exchange gain | −200 | −100 | −100 |
+| May be distributed | 9,800 | 4,900 | 4,900 |
+| Kept, 20% | −1,960 | −980 | −980 |
+| Distributed | 7,840 | 3,920 | 3,920 |
+
+**Result.** 7,840 USD are distributed. 10,000 − 7,840 = 2,160 stay in the company: 1,080 in the name of each partner, of which 980 are kept and 100 postponed.
+
+**Example 2.** The next year makes 6,000 USD, and its net unrealised gain is 300. The partners keep 20% again.
+
+| Step | Company | Partner A | Partner B |
+| :- | -: | -: | -: |
+| Balance before | 2,160 | 1,080 | 1,080 |
+| Result of the year | 6,000 | 3,000 | 3,000 |
+| Postponed exchange gain | −300 | −150 | −150 |
+| May be distributed | 7,860 | 3,930 | 3,930 |
+| Kept last year | −1,960 | −980 | −980 |
+| Kept, 20% of the rest | −1,180 | −590 | −590 |
+| Distributed | 4,720 | 2,360 | 2,360 |
+
+**Result.** The 200 postponed last year are now part of what is distributed, and only the 300 of this year wait.
+
+### CP-19 Profit is distributed once a year
+
+ACC-11, ACC-12, EMP-03 · **Owner's answer** · Open: Q-30
+
+- After the year is closed, its result is first allotted to the partners by their shares. Then the part to distribute moves to their current accounts, where it meets the advances they took.
+- The distribution moves no money. Each partner is paid later with a payment voucher (CP-20).
+- The accountant prepares it and the manager approves it. It happens once for each year; a mistake is reversed and done again.
+- A partner who took more than their part keeps the difference as an advance into the next year.
+- It is decided in USD. The SYP of each period and of each correction is divided by the percentages of its USD. What leaves an account takes its SYP equivalent in proportion. If the two balances have opposite signs, the sell rate of that day is used, and the last movement clears the rest.
+
+**Example.** The first example of CP-18. Partner A has taken 1,000 USD during the year, at a rate of 120.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The result is allotted* | | | | |
+| Result of the year | 10,000.00 |  | 1,500,000 |  |
+| Retained profit, partner A |  | 5,000.00 |  | 750,000 |
+| Retained profit, partner B |  | 5,000.00 |  | 750,000 |
+| *The distribution* | | | | |
+| Retained profit, partner A | 3,920.00 |  | 588,000 |  |
+| Retained profit, partner B | 3,920.00 |  | 588,000 |  |
+| Current account, partner A |  | 3,920.00 |  | 588,000 |
+| Current account, partner B |  | 3,920.00 |  | 588,000 |
+
+At the end: Retained profit, partner A: 1,080.00 USD (equivalent 162,000 SYP), for the partner · Retained profit, partner B: 1,080.00 USD (equivalent 162,000 SYP), for the partner · Current account, partner A: 2,920.00 USD (equivalent 468,000 SYP), for the partner · Current account, partner B: 3,920.00 USD (equivalent 588,000 SYP), for the partner.
+
+**Result.** A still has 3,920 − 1,000 = 2,920 USD to take, and B 3,920. No cash box has moved.
+
+### CP-20 Paying a partner what is left
+
+ACC-06, ACC-12, DEB-05 · **Owner's answer**
+
+- What is due to a partner is an amount in USD. If they take it in SYP, it is paid at the sell rate of that day.
+- It makes no gain or loss in USD. The difference shows in the SYP equivalent only, as with a supplier (CC-24).
+
+**Example.** Partner A took 12,000 SYP at 120. Their distribution is 1,000 USD, with an equivalent of 130,000 SYP. They take the rest in SYP when the rate is 150.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The advance* | | | | |
+| Current account, partner A | 100.00 |  | 12,000 |  |
+| Cash box, SYP |  | 100.00 |  | 12,000 |
+| *The distribution* | | | | |
+| Retained profit, partner A | 1,000.00 |  | 130,000 |  |
+| Current account, partner A |  | 1,000.00 |  | 130,000 |
+| *The payment: 900 × 150 = 135,000* | | | | |
+| Current account, partner A | 900.00 |  | 118,000 |  |
+| Realised exchange differences |  |  | 17,000 |  |
+| Cash box, SYP |  | 900.00 |  | 135,000 |
+
+At the end: Current account, partner A: 0.
+
+**Result.** 1,000 − 100 = 900 USD were left, and they were paid in full. Valued at 150, the advance would have counted as 12,000 ÷ 150 = 80, and the company, which means all the partners, would have carried the 20.
+
+### CP-21 Profit that was kept stays in the name of its owner
+
+ACC-11, ACC-12 · **Owner's answer**
+
+- What is kept from each partner's part is recorded in their own name. A later change of shares does not touch it, and a new partner takes nothing from it.
+- It can be distributed in a later year, together with that year's profit. Moving it to capital needs a decision of the partners.
+- At what value goods and debts are counted when a partner joins or leaves is not decided yet. It depends on the contract.
+
+**Example.** 2,000 USD are kept in each of two years. The shares change between them.
+
+| Year | Kept | Shares | Partner A | Partner B |
+| :- | -: | :- | -: | -: |
+| First | 2,000 | 50% and 50% | 1,000 | 1,000 |
+| Second | 2,000 | 60% and 40% | 1,200 | 800 |
+| Together | 4,000 |  | 2,200 | 1,800 |
+
+**Result.** Partner A has 2,200 USD. With the new shares on all of it A would have 2,400, and 200 of partner B's money would have moved to A.
+
+### CP-22 The partner's statement
+
+ACC-13
+
+- Line by line in USD, with the original amount and the rate, and the balance after each line. Below it are the capital and the retained profit.
+- A partner sees the reports of the company and their own statement. The statements of the others are for the manager and the accountant; only the warning of CP-12 shows to all.
+- In the balance sheet of the end of the year, after its result is allotted, the accounts of all the partners together, with any legal reserve, equal the equity. Their loans are not part of it.
+
+**Example.** The current account of partner A, in USD. The salary of 200 a month began in May. A minus means an advance on the partner.
+
+| Date | Movement | Taken | For them | Balance |
+| :- | :- | -: | -: | -: |
+| 10/03/2027 | Cash, 12,000 SYP at 120 | 100 |  | −100 |
+| 05/05/2027 | A phone, invoice | 120 |  | −220 |
+| 31/05/2027 | Salary of May |  | 200 | −20 |
+| 01/06/2027 | Cash, 31,250 SYP at 125 | 250 |  | −270 |
+| 31/12/2027 | Salaries of June to December, 7 × 200 |  | 1,400 | 1,130 |
+| 20/01/2028 | Distribution of the year 2027 |  | 3,920 | 5,050 |
+
+**Result.** 5,050 USD are due to partner A now. With a capital of 10,000 and a retained profit of 1,080, A has 5,050 + 10,000 + 1,080 = 16,130 USD in the company.
+
+## Who may do what in part 4
+
+| Action | Who | Approval |
+| :- | :- | :- |
+| Enter something in an earlier month that is still open (CP-01) | Accountant | None |
+| Confirm the list and close a month (CP-02, CP-03) | Accountant | None; the manager is told |
+| Go on without a lost device (CP-02) | Manager | |
+| Correct a closed month in the open one (CP-04) | Accountant | None |
+| Manual entries: spread and estimated expenses (CP-05) | Accountant, with a document | None |
+| Set the life of an asset, and sell it (CP-06) | Accountant | Manager for the sale |
+| Set the percentages that split a shared expense (CP-08) | Manager | |
+| Close a year (CP-10) | Accountant | Manager |
+| Record capital or a loan from a partner (CP-11) | Accountant | Manager |
+| Pay a partner an advance, or what is left (CP-12, CP-20) | The person named for the box | None; a warning above the expected share |
+| Lower the price of goods a partner takes (CP-13) | Manager, not below the cost | |
+| Set a partner's salary, and a record of shares (CP-14, CP-15) | Manager, from the contract | |
+| Distribute the profit (CP-19) | Accountant prepares | Manager |
+| See all the partners' statements (CP-22) | Manager, accountant | |
+
+These are defaults; permissions are set per employee (EMP-01), and every one of these actions is logged with who and when (EMP-02). Closing and distribution are done on the server, never offline.
+
+## Not in part 4
+
+- A partner who joins or leaves: at what value the goods and debts are counted for them. It needs the contract and a lawyer (Q-29).
+- The real shares, salaries and percentages. They come from the partnership contract (Q-1), and the reserve required by law from the lawyer (Q-3).
+- Computing taxes. The accountant enters the amount (CP-10, Q-28).
+- Salaries of the employees (EMP-05, phase 5). Until then a salary is an expense that the accountant enters.
+- Budgets, consolidation of several companies and zakat: left out on purpose, see [accounting.md](accounting.md).
+- Opening balances of the partners from the old programs: [migration.md](migration.md).
+- Screens and acceptance tests: they come in the spec of each slice.
