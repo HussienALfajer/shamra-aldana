@@ -6,7 +6,7 @@ The rules that money and stock follow in phase 1, each with a worked example. Fo
 | :- | :- | :- | :- |
 | 1. Stock and cost | SC-01 to SC-25 | 2026-12-29 | |
 | 2. Currencies and cash | CC-01 to CC-27 | 2026-12-29 | |
-| 3. Sales and debts | SD-01 to SD-25 | | |
+| 3. Sales and debts | SD-01 to SD-25 | 2026-12-29 | |
 | 4. Closing and partners | Not written | | |
 
 An empty accountant cell means that cost, exchange, closing and partner rules are not final yet.

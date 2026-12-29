@@ -11,7 +11,7 @@ Updated 2026-12-29.
 | Preparation step 1, GitHub repository | Done 2026-12-29, public. Document check, protected `main` and automatic merging of documents added the same day |
 | Preparation step 2, phase 1 business rules, part 1: stock and cost | [phase-1-rules.md](domain/phase-1-rules.md), SC-01 to SC-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 2: currencies and cash | [phase-1-rules.md](domain/phase-1-rules.md), CC-01 to CC-27. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. Waiting for the owner's yes, then the accountant's signature |
+| Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | **Next: preparation step 2, part 4: closing and partners** | Not started. Step 3, the architecture decision, may run beside it |
 
 ## Preparation
