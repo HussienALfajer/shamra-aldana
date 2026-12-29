@@ -1,0 +1,58 @@
+# Shamra Aldana
+
+ERP and online store for a Syrian mobile-phone company: stock, import, retail and wholesale, debts, cash boxes, double-entry accounting with partners, distribution vans, store with delivery, wallet and top-up. The same codebase will later be sold to other companies, one separate copy and database each.
+
+**State: planning only.** There is no code, no technology choice, no test command and no CI yet. Do not write as if they exist. The next step is at the top of `docs/ROADMAP.md`.
+
+## Language
+
+- The owner speaks Arabic. Chat, questions, reports, plan steps, session titles and everything shown in the app are in Arabic. The owner's personal instructions do not load in cloud sessions, so this line is the only place that says it there.
+- Everything stored in the repository is in English: docs, specs, code, commits, pull requests. Text the product shows to its users is Arabic, using the terms in `docs/GLOSSARY.md`.
+
+## Where to look
+
+| File | Read it when |
+| :- | :- |
+| `docs/ROADMAP.md` | Starting anything: current step, phases, what each must prove, what can run in parallel |
+| `docs/features/README.md` | You need a feature: 222 approved ones with permanent IDs, one file per module |
+| `docs/DECISIONS.md` | Before proposing a change to scope, currency, phases, channels or how the system is sold |
+| `docs/OPEN-QUESTIONS.md` | A rule is missing or a fact is unverified |
+| `docs/domain/core-rules.md` | Anything that moves stock, money or debt |
+| `docs/domain/accounting.md` | Entries, currencies, cost, periods, partners |
+| `docs/domain/migration.md` | Al-Ameen and Al-Idari data |
+| `docs/domain/channels-and-app-stores.md` | Store apps, wallet, top-up, WhatsApp, payments |
+| `docs/PRODUCT.md` | Who may do and see what (roles), and how to choose between two reasonable options |
+| `docs/SECURITY.md` | Risks of losing money or data, and the control approved for each |
+| `docs/DESIGN.md` | Any screen |
+| `docs/ARCHITECTURE.md` | Technology: the constraints; nothing is chosen |
+| `docs/WORKING-WITH-CLAUDE.md` | How a feature goes from idea to merged, model and effort, cloud and Projects |
+
+`feature-map/index.html` is the Arabic plan page the owner approved. It outranks every file here: when they disagree, fix the file.
+
+## Rules that are expensive to break
+
+- **Posted records are never edited or deleted.** A mistake is corrected by a reversing record that stays visible. Partners and the accountant must be able to trust history.
+- **Balances are computed from movements, never typed in.** This covers cash, customers, suppliers, stock and wallets. Al-Ameen's stored balances went wrong after year rollover, and that must not happen here.
+- **An amount always travels with its currency.** USD and SYP are never added together. Each operation stores its own rate and both equivalents, and they do not change later.
+- **Anything that can be retried carries a unique request number**, so a double press, a sync or a dropped connection cannot sell, collect or top up twice. A top-up with an unknown result is queried, never resent.
+- **Phones are tracked one by one by IMEI,** and watches, tablets and repair equipment by serial number. Accessories are tracked by quantity.
+- **The shop keeps selling when the internet is cut.** A phase 1 sale, receipt or print that needs the internet is a design error. Top-up is the only exception.
+- **Cost and profit are hidden** unless the person has the permission. Hiding them only on the screen is not enough.
+- **No company-specific code.** A difference between companies is a setting or a template, never a fork or an `if` on a company name.
+
+## How to work here
+
+- Work in thin slices that go end to end. `/spec` turns features into an agreed spec; `/slice` builds one spec in a fresh session.
+- Never invent a business rule. If one is missing, look in `docs/OPEN-QUESTIONS.md`; if it is not there, add it with a working assumption and say so in the report. Rules about money, debt, tax or partners need the owner's or the accountant's answer before code depends on them.
+- Do not reopen approved decisions. If one looks wrong, say why and let the owner decide.
+- Use feature IDs (`DEB-04`) in specs, tests, commits and pull requests.
+- When a decision, rule or phase changes, update the plan page and the matching file in the same commit.
+- Run the tests for what you changed, once, and the full check once at the end. Check as much as needed for money, stock, permissions or migration.
+- Do what was asked. List other problems at the end of the report and leave them alone.
+- Work on a branch and open a pull request; the owner merges. Deploy only when the owner says so.
+
+## Never in this repository
+
+Passwords, keys, tokens, the Jineet (جنيت) secret, real customer or partner data, and any backup or export from Al-Ameen or Al-Idari.
+
+**The repository is public** (the owner's decision, D-26): anyone can read every commit, branch and pull request, and a deleted line stays in the history. So also leave out the company's real figures, prices, contract terms and partners' names, the owner's e-mail and computer settings, and any security hole that is not fixed yet. Tell the owner about those in the chat.

@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Al-Ameen and Al-Idari backups, exports and any real data
+*.dat
+*.bak
+*.mdf
+*.ldf
+*.nx1
+*.EDR
+/private-data/
+
+# Personal Claude Code files
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/worktrees/
+
+# System
+Thumbs.db
+.DS_Store

@@ -1,0 +1,50 @@
+# Glossary
+
+One term per concept. Use the Arabic in everything users see and the code name in code. Code names are a proposal until the first schema is written.
+
+| Arabic | English | Code name | Meaning here |
+| :- | :- | :- | :- |
+| الأمين | Al-Ameen | | The old accounting program, on SQL Server |
+| الإداري | Al-Idari | | The other old program, on NexusDB |
+| جنيت | Jineet | | Top-up provider, connected by API. The English spelling is ours |
+| شام كاش | Sham Cash | | Syrian e-wallet; the owner handles the connection |
+| فيدفي | Vidvie | | A brand with an exclusive agency |
+| مفرق / جملة / جملة الجملة | retail / wholesale / super-wholesale | `retail`, `wholesale`, `super_wholesale` | The three top-up price tiers; products can have any number of lists |
+| قائمة أسعار | price list | `price_list` | Named by the company |
+| نمط فاتورة | invoice pattern | `invoice_pattern` | Sets accounts, warehouse and default price |
+| قيد | journal entry | `journal_entry` | Always double |
+| قيد عكسي / حركة عكسية | reversal | `reversal` | The only way to correct a posted record |
+| ترحيل | posting | `post` | After it, nothing is edited or deleted |
+| ميزان المراجعة | trial balance | `trial_balance` | |
+| إقفال الفترة | period close | `period_close` | |
+| سند قبض | receipt voucher | `receipt_voucher` | Money in |
+| سند دفع | payment voucher | `payment_voucher` | Money out |
+| حسم | settlement discount | `settlement_discount` | Given when a debt is paid. Not the invoice discount, خصم |
+| شطب | write-off | `write_off` | Bad debt, with approval |
+| سقف الدين / مهلة | debt limit / term | `debt_limit`, `term_days` | One limit, in USD |
+| أعمار الديون | debt ageing | `debt_ageing` | |
+| نشرة سعر الصرف | exchange-rate bulletin | `rate_bulletin` | Buy and sell, time, who |
+| فرق محقق / غير محقق | realised / unrealised exchange difference | `realised_fx`, `unrealised_fx` | |
+| الليرة القديمة / الجديدة | old / new lira | `SYP_OLD`, `SYP` | 100 old = 1 new |
+| صندوق | cash box | `cash_box` | A shop, the safe, a bank, a van |
+| وردية | shift | `shift` | One person, one cash box |
+| عهدة | custody | `custody` | Goods or cash someone answers for |
+| عربون | deposit | `deposit` | A liability until delivery |
+| برسم التحصيل | under collection | `under_collection` | A cheque not cashed yet |
+| مستودع | warehouse | `warehouse` | A van is one too |
+| جرد | stock count | `stock_count` | |
+| تكلفة الوصول | landed cost | `landed_cost` | Purchase plus freight, insurance, customs, clearance |
+| بضاعة في الطريق | goods in transit | `in_transit` | Has a value, cannot be sold |
+| مستعمل / مجدد / معروض | used / refurbished / display unit | `used`, `refurbished`, `display` | Device condition |
+| شراء المستعمل والاستبدال | trade-in | `trade_in` | An old device deducted from a new one (POS-10) |
+| مرتجع واستبدال | exchange | `exchange` | A sold item swapped from its original invoice (POS-05) |
+| استبدال ضمان | warranty replacement | `warranty_replacement` | A faulty item replaced under warranty (SVC-02) |
+| بطاقة صيانة | repair card | `repair_card` | |
+| مندوب | van rep | `van_rep` | Sells from the van |
+| سائق | driver | `driver` | Delivers ready orders |
+| محصّل | collector | `collector` | Collects debts |
+| تصفية السيارة | van settlement | `van_settlement` | Daily |
+| محفظة | wallet | `wallet` | The customer's balance with the company; a liability |
+| شحن | top-up | `top_up` | Never use it for freight, which is أجور الشحن |
+| حصة الشريك | partner share | `partner_share` | With a start date |
+| تدوير | year rollover | | In the old programs only; this system does not have it |

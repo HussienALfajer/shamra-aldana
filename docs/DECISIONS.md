@@ -1,0 +1,48 @@
+# Decisions
+
+What the owner decided and what it means for the system. **Approved** means the owner said yes; do not reopen it without a new reason. **Proposed** still needs their word. Add new decisions at the end with the next number; when one is replaced, keep it and mark it so.
+
+The plan and all its features were approved on 2026-12-28. The accounting changes (D-07 to D-09, D-20) were approved on 2026-12-29.
+
+| # | Decision | What it means | State |
+| :- | :- | :- | :- |
+| D-01 | Syria: one branch, two warehouses, five cash boxes, two vans | The vans are added as moving warehouses. A second branch can be added later from settings | Approved |
+| D-02 | The van rep sells and takes orders; delivery uses the company's own drivers | Rep and driver are different jobs. One employee may hold both, with separate custodies | Approved |
+| D-03 | The shop's internet drops | The shop keeps a local copy and keeps selling. This shapes the foundation, so it starts in phase 1 | Approved |
+| D-04 | Full accounting with partners from day one | Entries are created with every operation. Adding them later would mean recomputing the past | Approved |
+| D-05 | Apps from the start, published through the owner's company abroad | One codebase. Android with the site in phase 2, then iPhone. Game top-up only on the site and in the Android build from the site | Approved |
+| D-06 | The system will be sold to other companies | One codebase, a separate copy and database each, changed only by settings and templates. The code is never copied and edited for one customer | Approved |
+| D-07 | USD and SYP both stay across the whole system | Cash boxes, debts, purchases and reports hold both; balances are never merged | Approved |
+| D-08 | What the customer sees and domestic invoices are in SYP | USD is the internal reference for cost and price. New USD debt and showing the wallet in USD are settings, turned on after a lawyer confirms | Approved |
+| D-09 | Every entry stores its USD and SYP equivalents from day one | Reports come out in either currency, and false profit from a moving rate can be seen | Approved |
+| D-10 | No access to Al-Ameen and Al-Idari data yet | Build on how they are documented to work; migrate at the end of phase 1 | Approved |
+| D-11 | Migrate everything from both programs without loss | See [domain/migration.md](domain/migration.md) | Approved |
+| D-12 | Staff photograph the products; brands supply official media | A media library per brand, with each item labelled official or staff | Approved |
+| D-13 | Invoices are not linked to the tax authority | No tax link now; its place is kept in the design | Approved |
+| D-14 | The store comes before the vans | Store in phase 2, vans in phase 4; meanwhile the vans are run from the office | Approved |
+| D-15 | Wallet and top-up with three prices, through Jineet (جنيت) | After the store, because the wallet is part of it. Retail, wholesale and super-wholesale (جملة الجملة) | Approved |
+| D-16 | The company buys used phones, takes trade-ins and repairs | Used phones and the basic repair card are in phase 1; otherwise the old program would still be needed. The full workshop is phase 5 | Approved |
+| D-17 | Imports from China and Dubai, with exclusive agencies | A module of its own: shipments, landed cost, pages for exclusive brands | Approved |
+| D-18 | Categories and brands nested without limit | No limit in the system. Advice: customers should not see more than 3 or 4 levels | Approved |
+| D-19 | WhatsApp through an unofficial library | A number used only for notifications, never needed for sign-in, always with a fallback | Approved |
+| D-20 | No feature is added unless it is necessary | Applies to every review and proposal | Approved |
+| D-21 | The owner handles the Sham Cash connection | Until it is ready: transfer with a receipt and approval | Approved |
+| D-22 | The plan page is the reference | Anything exported from it is not a source | Approved |
+| D-23 | All work is done through Claude Code, mostly on Opus 5.6 | See [WORKING-WITH-CLAUDE.md](WORKING-WITH-CLAUDE.md) | Approved |
+| D-24 | Build in cloud Projects after the safety net exists; prepare and design on the computer | Preparation steps 1 to 6 before step 7 in [ROADMAP.md](ROADMAP.md) | Proposed |
+| D-25 | Technology | See the constraints in [ARCHITECTURE.md](ARCHITECTURE.md) | Not decided |
+| D-26 | The GitHub repository is public | Decided 2026-12-29. Nothing confidential is committed; see the end of `CLAUDE.md`. Branch protection is available without a paid GitHub plan. No licence file is added, so others get no right to reuse the work | Approved |
+
+## Why a separate copy per company
+
+| | A copy per company (chosen) | One shared system |
+| :- | :- | :- |
+| Privacy | A separate database each | Competing companies' data in one place |
+| Working offline | A simple local copy in each shop | Harder syncing |
+| Changing the interface | Complete freedom | Limited to what suits everyone |
+| A fault | Hits one company | May hit all |
+| Updating | Each copy, by an automatic tool | Once |
+| Hosting | Slightly higher per customer | Lower with many customers |
+| Speed of starting | Faster; does not delay the company | More building and testing from day one |
+
+The first copy is set up by hand. The tools for setting up and updating copies come in phase 5, or earlier if a buyer appears.

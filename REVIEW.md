@@ -1,0 +1,29 @@
+# Review instructions
+
+The product keeps a company's money, stock and debts. A wrong number is worse than a crash, because nobody notices it.
+
+## Important
+
+- A posted record can be edited or deleted, or a balance can be written directly
+- An operation that saves its stock movement, entry or debt without the others when it fails halfway
+- An amount without its currency, USD and SYP added together, floating-point money, or a stored rate that changes later
+- A request that can be retried but has no unique number, or a top-up sent again while its result is unknown
+- An IMEI that can be in two places or sold twice
+- A phase 1 sale, receipt or print that fails without internet
+- Cost, profit, another customer's data or a permission check missing where the data is served
+- A company name, colour, currency list or module assumed in code instead of read from settings
+- A secret, or real customer data
+- A test, `scripts/check.sh` or CI made weaker in the same pull request as the code it checks
+- Behaviour that differs from the spec's worked examples
+
+## At most five nits
+
+Everything else is a nit. Leave out style, naming and anything CI already checks.
+
+## Evidence
+
+Each finding gives the file and line, and an example with numbers or steps that shows the wrong result. If you cannot build one, do not report it.
+
+## Documents
+
+In `docs/`, report only contradictions with `feature-map/index.html` or between files, wrong feature IDs, and rules stated as approved that are neither on the plan page nor in `docs/DECISIONS.md`.
