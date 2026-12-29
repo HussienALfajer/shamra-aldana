@@ -6,12 +6,13 @@ Updated 2026-12-29.
 
 | Step | State |
 | :- | :- |
-| Feature plan, 222 features in 5 phases | Approved by the owner 2026-12-28, accounting changes approved 2026-12-29 |
+| Feature plan, 223 features in 5 phases | Approved by the owner 2026-12-28, accounting changes and the offset voucher (DEB-12) approved 2026-12-29 |
 | Documentation for Claude Code | Written 2026-12-29 |
 | Preparation step 1, GitHub repository | Done 2026-12-29, public. Document check, protected `main` and automatic merging of documents added the same day |
 | Preparation step 2, phase 1 business rules, part 1: stock and cost | [phase-1-rules.md](domain/phase-1-rules.md), SC-01 to SC-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 2: currencies and cash | [phase-1-rules.md](domain/phase-1-rules.md), CC-01 to CC-27. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| **Next: preparation step 2, part 3: sales and debts** | Not started. Step 3, the architecture decision, may run beside it |
+| Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. Waiting for the owner's yes, then the accountant's signature |
+| **Next: preparation step 2, part 4: closing and partners** | Not started. Step 3, the architecture decision, may run beside it |
 
 ## Preparation
 
@@ -33,7 +34,7 @@ Step 2 has four parts: stock and cost, currencies and cash, sales and debts, clo
 
 | Phase | Delivers | Features | Gate to the next phase |
 | :- | :- | -: | :- |
-| 1 Foundation and accounting | Stock, import, retail and wholesale, debts, cash boxes, accounting and partners, used phones, repair card; identity and modules from settings | 116 | Data migrated, then one month in parallel with matching balances |
+| 1 Foundation and accounting | Stock, import, retail and wholesale, debts, cash boxes, accounting and partners, used phones, repair card; identity and modules from settings | 117 | Data migrated, then one month in parallel with matching balances |
 | 2 Online store and delivery | Site, Android app then iPhone, retail and wholesale, orders and driver | 43 | One real order from the app until its money is in the cash box |
 | 3 Wallet and top-up | Customer wallet, airtime and games at three prices | 20 | One full day in which our log matches the provider's |
 | 4 Distribution vans | Rep app: sales, orders and collection without internet | 14 | Both vans settled for a week with no unexplained difference |
@@ -48,12 +49,12 @@ The old programs never stop before migration and matching. Until phase 4, the tw
 
 ## Phase 1 in three deliveries
 
-The owner approved the three deliveries and that accounting entries are created automatically from the first one. The split by module below is a working proposal; it covers all 116 features.
+The owner approved the three deliveries and that accounting entries are created automatically from the first one. The split by module below is a working proposal; it covers all 117 features.
 
 | Delivery | Modules (phase 1 features) | Count |
 | :- | :- | -: |
 | A. Stock and import | CAT 14, INV 9, PUR 7, IMP 6, SAA 4, EMP 6, OPS-01, OPS-03, OPS-04, and from accounting ACC-01, ACC-02, ACC-03, ACC-07 and CSH-01, CSH-06, CSH-07 | 56 |
-| B. Sales, debts and cash boxes | POS 10, DEB 7, the other 6 of CSH, CUS 2, VAN-14, OPS-05, and ACC-06, because settling in another currency cannot balance without it | 28 |
+| B. Sales, debts and cash boxes | POS 10, DEB 8, the other 6 of CSH, CUS 2, VAN-14, OPS-05, and ACC-06, because settling in another currency cannot balance without it | 29 |
 | C. Partners, reports, repair and switch-over | The other 12 of ACC, SVC 4, REP 4, OPS-02, OPS-06, MIG 10 | 32 |
 
 Backups (OPS-02) are listed in C as a finished feature, but a daily backup must exist before the first real record is entered.

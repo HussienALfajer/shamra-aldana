@@ -14,11 +14,11 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 | File | Read it when |
 | :- | :- |
 | `docs/ROADMAP.md` | Starting anything: current step, phases, what each must prove, what can run in parallel |
-| `docs/features/README.md` | You need a feature: 222 approved ones with permanent IDs, one file per module |
+| `docs/features/README.md` | You need a feature: 223 approved ones with permanent IDs, one file per module |
 | `docs/DECISIONS.md` | Before proposing a change to scope, currency, phases, channels or how the system is sold |
 | `docs/OPEN-QUESTIONS.md` | A rule is missing or a fact is unverified |
 | `docs/domain/core-rules.md` | Anything that moves stock, money or debt |
-| `docs/domain/phase-1-rules.md` | The numbered phase 1 rules with worked examples. Parts 1 and 2, stock and cost, currencies and cash, are written |
+| `docs/domain/phase-1-rules.md` | The numbered phase 1 rules with worked examples. Parts 1 to 3 are written: stock and cost, currencies and cash, sales and debts |
 | `docs/domain/accounting.md` | Entries, currencies, cost, periods, partners |
 | `docs/domain/migration.md` | Al-Ameen and Al-Idari data |
 | `docs/domain/channels-and-app-stores.md` | Store apps, wallet, top-up, WhatsApp, payments |

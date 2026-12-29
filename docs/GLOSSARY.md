@@ -21,6 +21,13 @@ One term per concept. Use the Arabic in everything users see and the code name i
 | سند دفع | payment voucher | `payment_voucher` | Money out |
 | حسم | settlement discount | `settlement_discount` | Given when a debt is paid. Not the invoice discount, خصم |
 | شطب | write-off | `write_off` | Bad debt, with approval |
+| خصم | invoice discount | `invoice_discount` | Lowers the price on the invoice, before the sale is booked |
+| مقاصة | offset | `offset` | What a dealer owes us against what we owe them; no cash moves |
+| دفعة على الحساب | payment on account | `payment_on_account` | Paid beyond the debts; waits for the next invoice. Not a deposit |
+| فاتورة معلّقة | held invoice | `held_invoice` | Not a sale yet; moves nothing |
+| إلغاء فاتورة | invoice cancellation | `invoice_cancellation` | A reversal for an entry mistake only. Goods that come back are a return |
+| إيراد عربون محتفظ به | deposits kept | `deposit_kept` | A deposit the manager decides to keep |
+| إيراد ديون مشطوبة حُصِّلت | bad debts recovered | `bad_debt_recovered` | Paid after the write-off |
 | سقف الدين / مهلة | debt limit / term | `debt_limit`, `term_days` | One limit, in USD |
 | أعمار الديون | debt ageing | `debt_ageing` | |
 | نشرة سعر الصرف | exchange-rate bulletin | `rate_bulletin` | Buy and sell, time, who |

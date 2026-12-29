@@ -18,8 +18,6 @@ Found while writing these documents and the phase 1 rules on 2026-12-29. They ar
 
 | # | Question | Working assumption | Who |
 | :- | :- | :- | :- |
-| Q-9 | While the shop is offline, how are debt limits checked, and who approves going over? | The last synced balance is used; the approval is given on the shop's device by someone who has the permission | Owner |
-| Q-10 | Is a debt measured against the limit at the buy rate or the sell rate? Which rate counts as today's while the device is offline? | None. Ask first | Accountant |
 | Q-11 | How are payments to suppliers in CNY and AED converted to USD and SYP, and at which rate is a debt still open at month end valued? | The rate actually paid, entered with the payment (CC-06). At month end, a closing rate that the accountant enters (CC-25) | Accountant |
 | Q-12 | Is the weighted average cost one per company or one per warehouse? | One per company | Accountant |
 | Q-13 | When the market price of stock falls below its cost, is the loss recorded at period end or when it is sold? | When it is sold. IAS 2 asks for the lower value at period end | Accountant |
@@ -28,9 +26,11 @@ Found while writing these documents and the phase 1 rules on 2026-12-29. They ar
 | Q-16 | Do missing or broken pieces of a shipment carry a part of the freight? | No. The claim is at the invoice price, and all the freight stays on the good pieces | Accountant |
 | Q-17 | Which rate gives the USD and SYP equivalents of every entry: the sell rate of our bulletin, the middle rate, or the central bank's bulletin? | The sell rate of our bulletin, for everything (CC-03). The owner decided the rates used with customers | Accountant |
 | Q-18 | May a month be closed while some items still wait for a cost, a decision or a supplier? | Yes, after the list is shown and the accountant confirms; later corrections go to the open month | Owner, accountant |
-| Q-19 | Does a cheque or a transfer that has not arrived yet still count against the customer's debt limit? | Yes, until it is cashed or confirmed. Settled in part 3 | Owner |
 | Q-20 | Are the month-end differences on open debts reversed on the first day of the next month, or does the debt go on from its new value? | Reversed, so the realised difference is measured from the invoice (CC-25). The total is the same either way | Accountant |
 | Q-21 | Month-end differences on cash boxes and banks are all recorded as unrealised, also the part on money already spent in the month (CC-26). Should that part count as realised, and what of it may be distributed? | It all stays unrealised. A loss lowers the distributable profit at once; a gain is not distributed. Settled in part 4 | Accountant |
+| Q-22 | A customer does not come for a phone reserved with a deposit. May the company keep the deposit, all or part of it, and what must the receipt say? | The manager decides each case, and the condition is printed on the receipt (SD-13) | Lawyer |
+| Q-23 | Is the loss on a doubtful debt recorded only when it is written off, or is an allowance made at year end? At which rate is a write-off booked? | Only when it is written off, at the rate of that day; the rest of its first value is a realised exchange difference (SD-22). IFRS 9 asks for an allowance | Accountant |
+| Q-24 | A discount on the invoice lowers sales directly, and a settlement discount goes to its own expense account. Is that right for both? | Yes. The discount on invoices is shown per employee in a report (SD-01, SD-21). IFRS 15 also deducts the settlement discount from sales | Accountant |
 
 ## For the accountant to approve in the phase 1 rules
 

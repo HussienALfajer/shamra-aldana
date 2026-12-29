@@ -22,7 +22,7 @@
 
 | Risk | How it happens | What prevents it | Features |
 | :- | :- | :- | :- |
-| Debts that never come back | Selling on to a dealer who is late | Limit, term, automatic stop, debt ageing | DEB-01, DEB-03 |
+| Debts that never come back | Selling on to a dealer who is late | Limit and term; past either, only someone with the permission sells on credit, in their own name; debt ageing | DEB-01, DEB-03 |
 | Missing goods or cash in a van | Nobody compares loaded with sold and remaining | Daily settlement before the next load | VAN-09, VAN-14 |
 | Missing cash in a box | Several people on one box | A shift in one person's name, difference recorded | CSH-03 |
 | False profit | Rate changed or freight forgotten | Full landed cost, rate stored in the operation | IMP-04, ACC-05, ACC-06 |
