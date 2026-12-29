@@ -2,7 +2,7 @@
 
 ## Where we are
 
-Updated 2026-12-29.
+Updated 2026-12-30.
 
 | Step | State |
 | :- | :- |
@@ -13,7 +13,8 @@ Updated 2026-12-29.
 | Preparation step 2, part 2: currencies and cash | [phase-1-rules.md](domain/phase-1-rules.md), CC-01 to CC-27. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 4: closing and partners | [phase-1-rules.md](domain/phase-1-rules.md), CP-01 to CP-22. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| **Next: preparation step 3, the architecture decision** | Not started. It may begin while the accountant reviews the four parts |
+| **Preparation step 3, the architecture decision** | Compared and tried 2026-12-30. The proposal in [ARCHITECTURE.md](ARCHITECTURE.md) waits for the owner |
+| Next: preparation step 4, the design system and the main screens | After the owner agrees to step 3 |
 
 ## Preparation
 
