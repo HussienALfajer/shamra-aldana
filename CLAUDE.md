@@ -2,7 +2,7 @@
 
 ERP and online store for a Syrian mobile-phone company: stock, import, retail and wholesale, debts, cash boxes, double-entry accounting with partners, distribution vans, store with delivery, wallet and top-up. The same codebase will later be sold to other companies, one separate copy and database each.
 
-**State: planning only.** There is no code, no technology choice and no test command yet. Do not write as if they exist. The only check is `node scripts/check-docs.mjs` (links, IDs, features against the plan page, nothing private); GitHub runs it on every pull request. The next step is at the top of `docs/ROADMAP.md`.
+**State: planning only.** The technology is chosen (D-25), but there is no code and no test command yet. Do not write as if they exist. The only check is `node scripts/check-docs.mjs` (links, IDs, features against the plan page, nothing private); GitHub runs it on every pull request. The next step is at the top of `docs/ROADMAP.md`.
 
 ## Language
 
@@ -25,7 +25,7 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 | `docs/PRODUCT.md` | Who may do and see what (roles), and how to choose between two reasonable options |
 | `docs/SECURITY.md` | Risks of losing money or data, and the control approved for each |
 | `docs/DESIGN.md` | Any screen |
-| `docs/ARCHITECTURE.md` | Technology: the constraints; nothing is chosen |
+| `docs/ARCHITECTURE.md` | Technology: what was chosen and why, how the shop works offline, what the offline test adds to the design |
 | `docs/WORKING-WITH-CLAUDE.md` | How a feature goes from idea to merged, model and effort, cloud and Projects |
 
 `feature-map/index.html` is the Arabic plan page the owner approved. It outranks every file here: when they disagree, fix the file.

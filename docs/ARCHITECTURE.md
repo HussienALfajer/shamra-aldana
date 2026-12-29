@@ -1,14 +1,14 @@
 # Architecture
 
-**State: proposed on 2026-12-30, waiting for the owner (D-25).** Compared on six questions; the first was tried in a throwaway test outside this repository. Until the owner agrees, do not add a framework, a schema or a folder structure.
+**State: chosen. The owner approved it on 2026-12-30 (D-25).** Compared on six questions; the first was tried in a throwaway test outside this repository. Nothing is built yet: the first code is the first thin slice (preparation step 5).
 
-## The proposal in short
+## The choice in short
 
 - **Offline:** each till is an installed Windows program with its own local database. It saves the sale there first, then sends it to the server when it can. There is no server in the shop.
 - **Technology:** TypeScript everywhere, so the sale, price and rounding rules are written once and run on the till, the phones and the server.
 - **Hosting:** one copy per company on a rented server in Europe, with its own PostgreSQL database.
 
-| Part | Proposal |
+| Part | Choice |
 | :- | :- |
 | Server | Node.js and PostgreSQL, in containers |
 | Till | Electron with SQLite, screens in React |
@@ -36,7 +36,7 @@
 
 ## 1. How the shop works offline
 
-| | A. A server in the shop | **B. A database in each till (proposed)** | C. B, plus a link between the tills |
+| | A. A server in the shop | **B. A database in each till (chosen)** | C. B, plus a link between the tills |
 | :- | :- | :- | :- |
 | Internet cut | All devices see each other | Each till sells alone from its last copy | The tills see each other |
 | One computer fails | The whole shop stops | One till stops | One till stops; if the link dies, the tills work as in B |
@@ -95,7 +95,7 @@ The server finds them when operations arrive, and the manager resolves them. No 
 
 ## 4. Technology
 
-| | **1. TypeScript everywhere (proposed)** | 2. Flutter for till and phones, another language for server and store | 3. .NET |
+| | **1. TypeScript everywhere (chosen)** | 2. Flutter for till and phones, another language for server and store | 3. .NET |
 | :- | :- | :- | :- |
 | The rules are written | Once | Twice, and must agree to the last digit | Once |
 | Till on Windows | Electron: heavier, about 450 MB of memory in the test, Windows 10 or later | Light | Light, also suits older computers |
@@ -130,7 +130,7 @@ Estimate for one copy: **10 to 15 EUR a month**, with the address and a daily ba
 
 The first copies are updated by one script. The tool with a screen is SAA-07 in phase 5. Only the older format was tried.
 
-## What would change this proposal
+## What would change this choice
 
 | If | Then |
 | :- | :- |
@@ -138,6 +138,7 @@ The first copies are updated by one script. The tool with a screen is SAA-07 in 
 | The shop's computers are older than Windows 10, or have less than 4 GB of memory | Replace the computers, or choose .NET for the till |
 | Cutting the electricity on the shop's own computer loses a confirmed sale | Another disk or a small battery backup before going live |
 | The shop's thermal or van printers do not print well from it | A small native printing part; the rest stays |
+| The customer app is not smooth enough on a cheap Android phone. Tried at the start of phase 2 with two screens, the product list and the product page, with their full animations; the owner judges by hand | Flutter for the customer app only. It gets its prices from the server, so the till and the server stay as they are |
 | The server cannot be reached reliably from Syria | Another provider; nothing in the design depends on one |
 
 Known weakness of B: until a till has sent its sales, they exist on one disk only. A long cut followed by a dead disk loses them. The link (C) or a copy to a USB stick removes this; decide it in the spec of the first slice.
