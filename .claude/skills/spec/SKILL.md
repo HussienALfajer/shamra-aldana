@@ -51,4 +51,4 @@ Show the owner the worked examples and the out-of-scope list in Arabic and ask f
 - **A spec:** set `Status: approved <date>` at the top and commit. If `docs/ARCHITECTURE.md` names a chosen technology, give the message that starts the build in a new session: `/slice docs/specs/<file>`. Otherwise name the next step in `docs/ROADMAP.md`.
 - **Phase rules:** each part has its own status line, `Owner agreed: <date>` and `Accountant signed: <date>`. The owner's yes fills only the first. Cost, exchange, closing and partner rules are not final until the second is filled. There is nothing to build yet, so give the message for the next part.
 
-End with the next step in the five parts that `CLAUDE.md` lists.
+End with the next step in the five parts that `CLAUDE.md` lists, then the cleanup line.
