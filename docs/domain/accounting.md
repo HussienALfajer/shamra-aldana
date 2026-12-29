@@ -1,6 +1,6 @@
 # Accounting rules
 
-Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), where the first three parts are written: stock and cost, currencies and cash, sales and debts. Closing and partners follow.
+Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), in four parts: stock and cost, currencies and cash, sales and debts, closing and partners.
 
 ## Entries
 
@@ -48,13 +48,19 @@ At closing, the cashier counts before seeing the expected amount, and the two ar
 
 A month or a year is closed; after that, a change is a new entry in the open period (ACC-08). There is one database for all years. No new file is opened each year as the old programs do.
 
+- Before closing, the accountant confirms a list of what is not finished. A device that has not synced, an open shift or a missing closing rate stops it; an estimate or a waiting decision does not (CP-02, Q-18).
+- A closed month is never opened again, by anyone (CP-04).
+- At the end of the year, income and expenses are set to zero and the result is allotted to the partners (CP-10, CP-19).
+
 ## Partners
 
-- Each partner has capital, deposits and drawings, kept apart from company expenses (ACC-10).
+- Each partner has three accounts in USD: capital, retained profit and a current account, kept apart from company expenses (ACC-10, CP-11). A movement in SYP is fixed at the USD value of its day (CP-12).
+- Goods a partner takes are an invoice on their current account (CP-13). An agreed salary for a partner's work is an expense before profit (CP-14).
 - Shares have a start date. If a share changes during the year, each period's profit is computed with its own shares (ACC-11).
 - The loss share can differ from the profit share (ACC-15). A share can apply to one department only (ACC-16).
-- Profit is distributed only after the period is closed and earlier losses are covered, from **realised** profit, with a part retained. What a partner draws before that is an advance they owe (ACC-12).
-- Profit per department needs a published rule for sharing rent and salaries; without it partners will disagree about the number (ACC-14).
+- Profit is distributed only after the period is closed and earlier losses are covered, from **realised** profit, with a part retained. What a partner draws before that is an advance they owe (ACC-12). It happens once a year (CP-19). A loss, and a profit that is kept, stay in the name of each partner by the shares of that year (CP-16, CP-21).
+- The result of the whole year decides whether the profit shares or the loss shares are used, and a correction is divided by the shares of the month it belongs to (CP-15).
+- Profit per department has a published rule (ACC-14, CP-08, CP-09): each department is a cost centre, rent is split by fixed percentages, and what belongs to no department goes to "general administration", which is deducted once from the profit of the company.
 
 ## Left out on purpose
 

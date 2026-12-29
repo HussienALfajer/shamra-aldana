@@ -69,4 +69,16 @@ One term per concept. Use the Arabic in everything users see and the code name i
 | محفظة | wallet | `wallet` | The customer's balance with the company; a liability |
 | شحن | top-up | `top_up` | Never use it for freight, which is أجور الشحن |
 | حصة الشريك | partner share | `partner_share` | With a start date |
+| رأس مال الشريك | partner capital | `partner_capital` | In USD, at the value of the day it was put in |
+| جاري الشريك | partner current account | `partner_current` | What they take, and what is due to them |
+| سلفة على الشريك | partner advance | `partner_advance` | A debit on the current account, before the distribution |
+| أرباح محتجزة | retained profit | `retained_profit` | Kept in the company, in the name of each partner; a debit is a loss not covered yet |
+| ربح الصرف المؤجَّل | postponed exchange gain | `postponed_fx_gain` | The net unrealised gain of the year end, not distributed yet |
+| قرض من الشريك | partner loan | `partner_loan` | A debt on the company, not capital |
+| توزيع الأرباح | profit distribution | `profit_distribution` | Once a year, after closing |
+| نتيجة السنة | result of the year | `year_result` | Income less expenses, until it is allotted |
+| مركز كلفة | cost centre | `cost_centre` | A department, a van or a shipment |
+| الإدارة العامة | general administration | `general_administration` | The cost centre of what belongs to no department |
+| استهلاك | depreciation | `depreciation` | Of vans and equipment |
+| مصاريف مدفوعة مقدمًا | prepaid expenses | `prepaid_expense` | Paid once, used over several months |
 | تدوير | year rollover | | In the old programs only; this system does not have it |

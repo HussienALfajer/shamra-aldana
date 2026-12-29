@@ -6,7 +6,7 @@ None of these stops design work. Each has an assumption to build on, unless it s
 
 | # | Question | Working assumption | Who | Needed before |
 | :- | :- | :- | :- | :- |
-| Q-1 | What are the partners' profit and loss shares? | One share for the whole company; loss by capital. The figures come from the partnership contract | Owner | First distribution |
+| Q-1 | What are the partners' profit and loss shares? | One share for the whole company; loss by capital. The figures come from the partnership contract, with the part of the profit to keep and any partner's salary (CP-14, CP-15, CP-18) | Owner | First distribution |
 | Q-2 | What is the book currency? | USD to measure profit, because imports are in USD. Every entry also stores its SYP equivalent | Accountant | First real record |
 | Q-3 | May a debt in USD be recorded on a local customer? Which mandatory reserve applies to this type of company? | The option exists and stays off until the answer | Lawyer | Turning the setting on |
 | Q-5 | When can the backups of Al-Ameen and Al-Idari be had, and how many years do they hold? | Not available yet. The database passwords are needed at migration, typed by the owner on their own computer | Owner | Switch-over; earlier is better |
@@ -25,12 +25,18 @@ Found while writing these documents and the phase 1 rules on 2026-12-29. They ar
 | Q-15 | Which date does a cost correction carry inside an open month? | The date of the sale it corrects; the entry also shows when and by whom it was made | Accountant |
 | Q-16 | Do missing or broken pieces of a shipment carry a part of the freight? | No. The claim is at the invoice price, and all the freight stays on the good pieces | Accountant |
 | Q-17 | Which rate gives the USD and SYP equivalents of every entry: the sell rate of our bulletin, the middle rate, or the central bank's bulletin? | The sell rate of our bulletin, for everything (CC-03). The owner decided the rates used with customers | Accountant |
-| Q-18 | May a month be closed while some items still wait for a cost, a decision or a supplier? | Yes, after the list is shown and the accountant confirms; later corrections go to the open month | Owner, accountant |
+| Q-18 | May a month be closed while some items still wait for a cost, a decision or a supplier? | Yes, after the list is shown and the accountant confirms; later corrections go to the open month (CP-02). The owner agreed on 2026-12-29 | Accountant |
 | Q-20 | Are the month-end differences on open debts reversed on the first day of the next month, or does the debt go on from its new value? | Reversed, so the realised difference is measured from the invoice (CC-25). The total is the same either way | Accountant |
-| Q-21 | Month-end differences on cash boxes and banks are all recorded as unrealised, also the part on money already spent in the month (CC-26). Should that part count as realised, and what of it may be distributed? | It all stays unrealised. A loss lowers the distributable profit at once; a gain is not distributed. Settled in part 4 | Accountant |
+| Q-21 | Month-end differences on cash boxes and banks are all recorded as unrealised, also the part on money already spent in the month (CC-26). Should that part count as realised, and what of it may be distributed? | It all stays unrealised. A loss lowers the distributable profit at once; a net gain is postponed, and measured again at the end of each year (CP-18) | Accountant |
 | Q-22 | A customer does not come for a phone reserved with a deposit. May the company keep the deposit, all or part of it, and what must the receipt say? | The manager decides each case, and the condition is printed on the receipt (SD-13) | Lawyer |
 | Q-23 | Is the loss on a doubtful debt recorded only when it is written off, or is an allowance made at year end? At which rate is a write-off booked? | Only when it is written off, at the rate of that day; the rest of its first value is a realised exchange difference (SD-22). IFRS 9 asks for an allowance | Accountant |
 | Q-24 | A discount on the invoice lowers sales directly, and a settlement discount goes to its own expense account. Is that right for both? | Yes. The discount on invoices is shown per employee in a report (SD-01, SD-21). IFRS 15 also deducts the settlement discount from sales | Accountant |
+| Q-25 | Which depreciation method, how long is the life of each kind of asset, is a residual value left, and below which amount is it an expense? | Equal monthly parts from the month after first use, with no residual value. The accountant sets the life and the limit (CP-06) | Accountant |
+| Q-26 | Where does a partner's advance show in the balance sheet before the distribution: deducted from equity, or as an asset? | Deducted from equity (CP-12) | Accountant |
+| Q-27 | Goods a partner takes above cost: do they count in sales and profit? The usual practice is to take them out at cost | Yes, as a sale invoice on their current account, which is what the owner decided (CP-13) | Accountant |
+| Q-28 | Is income tax estimated and recorded before the year is closed and its profit distributed? | Yes. The accountant enters the estimate in the last month before it is closed, and the difference goes to the open year when the assessment arrives (CP-10) | Accountant |
+| Q-29 | When a partner joins or leaves, at what value are goods, debts and retained profit counted, and when are they paid? | Not built. The system supports new shares from a date (CP-15), and retained profit in each partner's name (CP-21) | Owner, lawyer |
+| Q-30 | A year can end with a profit in USD and a loss in SYP, or the reverse. How is the SYP equivalent divided between the partners? | By the percentages used for the USD. What leaves an account takes its SYP in proportion; when the two balances have opposite signs, the sell rate of the day is used, and the last movement clears the rest (CP-19) | Accountant |
 
 ## For the accountant to approve in the phase 1 rules
 
