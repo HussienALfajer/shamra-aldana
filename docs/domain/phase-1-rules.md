@@ -6,7 +6,7 @@ The rules that money and stock follow in phase 1, each with a worked example. Fo
 | :- | :- | :- | :- |
 | 1. Stock and cost | SC-01 to SC-25 | 2026-12-29 | |
 | 2. Currencies and cash | CC-01 to CC-27 | 2026-12-29 | |
-| 3. Sales and debts | Not written | | |
+| 3. Sales and debts | SD-01 to SD-25 | 2026-12-29 | |
 | 4. Closing and partners | Not written | | |
 
 An empty accountant cell means that cost, exchange, closing and partner rules are not final yet.
@@ -1413,14 +1413,681 @@ ACC-06, ACC-09, IMP-07, POS-09
 | Hand over goods before the transfer arrives (CC-18) | Someone with that permission | Manager for everyone else |
 | Rounding when the money is taken (CC-21) | Cashier, wholesale seller, accountant | None below the limit; the total per employee is reported |
 
-These are defaults; permissions are set per employee (EMP-01). While the shop is offline, an approval is given on the shop's device by someone who has the permission (Q-9).
+These are defaults; permissions are set per employee (EMP-01). While the shop is offline, an approval is given on the shop's device by someone who has the permission (SD-17).
 
 ## Not in part 2
 
-- Which invoice a payment settles, debt limits and the rate they are measured at (Q-10), whether a cheque still counts against the limit (Q-19), settlement discount and write-off, deposits, and refunds in another currency: part 3.
+- Which invoice a payment settles, debt limits and the rate they are measured at, whether a cheque still counts against the limit (SD-15), settlement discount and write-off, deposits, and refunds in another currency: part 3.
 - What a partner puts in or takes out, closing a month, and which exchange differences may be distributed: part 4.
 - Changing money for customers. It is not a service of this system.
 - Automatic connection to a bank or to Sham Cash (D-21). Until then arrival is confirmed by a person.
 - Salaries and advances to employees (EMP-05, phase 5). The rep's own app (phase 4), and the wallet of the customer (phase 3).
 - Opening balances from the old programs: [migration.md](migration.md).
 - Screens and acceptance tests: they come in the spec of each slice.
+
+# Part 3: sales and debts
+
+**How to read the examples.** As in parts 1 and 2, everything is invented, each entry shows both equivalents, and "the rate" is the sell rate of the bulletin in SYP for 1 USD. The cost of what is sold or returned is left out, because part 1 covers it. "At the end" shows the balance in its own currency, then its equivalent.
+
+**Owner's answer** marks a rule the owner decided on 2026-12-29. In an entry, "Case" and "Decision" are alternatives: only one is posted.
+
+| Account | Type |
+| :- | :- |
+| Sales returns | Deducted from sales |
+| Return deduction income | Income |
+| Customer deposits | Liability until delivery |
+| Deposits kept | Income |
+| Settlement discounts given | Expense |
+| Bad debts | Expense |
+| Bad debts recovered | Income |
+
+Customers, suppliers, cash, stock and sales are the usual accounts. Transfers awaiting arrival and realised exchange differences are explained in part 2.
+
+## Selling
+
+### SD-01 What a sale invoice records
+
+POS-01, POS-02, POS-11, CAT-09, CAT-10, ACC-02 · Open: Q-24
+
+- The price comes from the customer's price list, or from the invoice pattern when the customer has none. The price by quantity is applied automatically. The list is in USD, and the invoice is in SYP at the sell rate (CC-03).
+- When the invoice is saved, the goods leave the warehouse, and the sale, its cost, and the money or the debt are recorded. All of it is saved, or none.
+- Sales are booked after the discount. The invoice also keeps the price before it, so what each employee gave away can be counted. A price by quantity is not a discount by the employee.
+- An invoice number is never used again, even after a cancellation. Each device has its own series, so two devices never print the same number while offline.
+
+**Example.** A dealer buys 2 phones and 50 cables on credit. Cables cost 2.00 USD, and 1.80 from 50 pieces. The rate is 122.
+
+| Item | Quantity | List price USD | Price used USD | Total USD | Total SYP |
+| :- | -: | -: | -: | -: | -: |
+| Phone | 2 | 100.00 | 100.00 | 200.00 | 24,400 |
+| Cable | 50 | 2.00 | 1.80 | 90.00 | 10,980 |
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The invoice* | | | | |
+| Customers, SYP | 290.00 |  | 35,380 |  |
+| Sales |  | 290.00 |  | 35,380 |
+
+At the end: Customers, SYP: 35,380 SYP (equivalent 290.00 USD).
+
+**Result.** The dealer owes 24,400 + 10,980 = 35,380 SYP. The cost of the goods has its own entry, as in part 1.
+
+### SD-02 One invoice paid in several ways
+
+POS-03, DEB-10, CUS-01
+
+- Each part goes to its place: cash to the box of its currency, a transfer to "awaiting arrival" (CC-18), and the rest is a debt.
+- A debt needs a customer with a name and a phone number, and passes the checks of SD-15 and SD-16. A part paid by cheque is checked with it. For a transfer that has not arrived, the permission of CC-18 is enough.
+- The parts together equal the invoice, after the rounding of CC-21. Dollars are taken at the rate of the invoice (CC-20).
+
+**Example.** An invoice of 36,600 SYP at 122. The dealer pays 12,200 SYP and 50 USD in cash, sends a transfer of 8,300 SYP, and leaves the rest as a debt.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *One entry for the invoice* | | | | |
+| Cash box, SYP | 100.00 |  | 12,200 |  |
+| Cash box, USD | 50.00 |  | 6,100 |  |
+| Transfers awaiting arrival | 68.03 |  | 8,300 |  |
+| Customers, SYP | 81.97 |  | 10,000 |  |
+| Sales |  | 300.00 |  | 36,600 |
+
+At the end: Cash box, SYP: 12,200 SYP (equivalent 100.00 USD) · Cash box, USD: 50.00 USD (equivalent 6,100 SYP) · Transfers awaiting arrival: 8,300 SYP (equivalent 68.03 USD) · Customers, SYP: 10,000 SYP (equivalent 81.97 USD).
+
+**Result.** The debt is 36,600 − 12,200 − 6,100 − 8,300 = 10,000 SYP, and this is what is checked against the limit now. For later invoices the transfer counts too, until it arrives.
+
+### SD-03 Two limits on a discount: the employee's percentage and the minimum price
+
+POS-04, CAT-12, EMP-03, EMP-08 · **Owner's answer**
+
+- The percentage of the employee covers every discount on the invoice together: on a line, on the total, and a better exchange rate. The rate must also stay within its own percentage (CC-04).
+- The minimum price is checked for each item, after all of these discounts. A discount on the total is spread over the lines by value.
+- Passing one limit does not excuse the other. Whoever has the permission "sell below the minimum" goes on, and their name is kept. Others need an approval.
+- The warning names the item and its minimum price. It never shows the cost.
+- A piece given free by hand is a discount of its full price. The minimum price is not checked for it. Offers and prices by quantity set in advance are neither a discount nor checked.
+
+**Example.** 10 phones at 90 USD and 50 cables at 2 USD: 1,000 USD. The seller may discount 3%, and move the rate by 1%. The minimum price of the phone is 88. The rate is 122.
+
+| Discount | Rate given | All discounts | Price of the phone | Answer |
+| :- | -: | -: | -: | :- |
+| 2% | 122 | 2.00% | 88.20 | Accepted |
+| 3% | 122 | 3.00% | 87.30 | Within the percentage, but the phone is below its minimum: permission or approval |
+| 2.5% | 121 | 3.30% | 87.03 | Past both limits: approval |
+
+**Result.** In the last line the dealer really pays 975 × 121 ÷ 122 = 967.01 USD, so the discount is 3.30% and not 2.5%.
+
+### SD-04 Free pieces: every piece carries a part of the price
+
+CAT-11, POS-05
+
+- The price of the line is spread over all its pieces, the free ones included. This is how SC-10 treats them when we buy.
+- A piece that comes back is worth its part, not the price written for a paid piece. So nobody buys 10, takes 1 free, and returns 10 for the whole price.
+- When a return leaves less than the quantity of a lower price, the invoice is not priced again. The employee may deduct something (SC-19).
+- A gift added by hand (SD-03) has no part of the price. If it comes back, nothing is given for it. If the item it came with is returned without it, the employee may deduct its price.
+
+**Example.** 10 headsets at 8.80 USD and 1 free, paid in cash. 2 come back. The rate is 122.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The sale of 11 headsets* | | | | |
+| Cash box, SYP | 88.00 |  | 10,736 |  |
+| Sales |  | 88.00 |  | 10,736 |
+| *2 come back: 2 × 8.00* | | | | |
+| Sales returns | 16.00 |  | 1,952 |  |
+| Cash box, SYP |  | 16.00 |  | 1,952 |
+
+At the end: Cash box, SYP: 8,784 SYP (equivalent 72.00 USD).
+
+**Result.** Each headset is worth 88 ÷ 11 = 8.00 USD. The customer keeps 9 and has paid 72.00.
+
+### SD-05 A held invoice moves nothing
+
+POS-06
+
+- An invoice on hold takes no stock, makes no debt and has no entry. Its phones can still be sold by another till. To keep a phone for a customer, a reservation is made (SD-12).
+- When it is opened again, stock, the exchange rate and the debt limit are checked as they are at that moment. The cashier sees what changed.
+
+**Example.** A phone at 100 USD on a held invoice.
+
+| Time | What happens | Sell rate | The invoice in SYP |
+| :- | :- | -: | -: |
+| 10:00 | The cashier puts the invoice on hold | 122 | 12,200 |
+| 10:20 | The manager writes a new bulletin | 124 | 12,200 |
+| 10:30 | The cashier opens it: "the rate changed" | 124 | 12,400 |
+
+**Result.** The customer pays 12,400. The old rate of 122 is a change of 1.61%, and the cashier has no percentage for the rate, so the manager approves it (CC-04).
+
+### SD-06 Cancelling an invoice is for an entry mistake only
+
+EMP-03, ACC-02, ACC-08
+
+- It corrects a wrong customer, item or price. Goods that come back are a return (SD-07).
+- The manager approves, or someone they gave the permission to. The invoice stays visible, marked as cancelled.
+- The reversal and the right invoice keep the first rate and the first date of the debt. Money already taken is corrected as in CC-13. If the month is closed, both go to the open month.
+
+**Example.** 24,400 SYP were written on dealer A instead of dealer B, at 122. It is found two days later, when the rate is 125.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The wrong invoice* | | | | |
+| Dealer A, SYP | 200.00 |  | 24,400 |  |
+| Sales |  | 200.00 |  | 24,400 |
+| *Its reversal, still at 122* | | | | |
+| Sales | 200.00 |  | 24,400 |  |
+| Dealer A, SYP |  | 200.00 |  | 24,400 |
+| *The right invoice, still at 122* | | | | |
+| Dealer B, SYP | 200.00 |  | 24,400 |  |
+| Sales |  | 200.00 |  | 24,400 |
+
+At the end: Dealer A, SYP: 0 · Dealer B, SYP: 24,400 SYP (equivalent 200.00 USD).
+
+**Result.** Dealer A owes nothing, and dealer B owes 24,400 from the first day. All three records stay visible.
+
+## Returns, exchange and trade-in
+
+### SD-07 How much is given back when the rate has moved
+
+POS-05, EMP-03 · **Owner's answer**
+
+- The return screen shows two amounts: what the customer paid, and what the item's USD price is worth in SYP today. The first is proposed, in the currency it was paid in. The agreed amount is then written.
+- The employee may give back up to what was paid. More than that needs the manager, or an employee to whom the manager gave this permission. More than the larger of the two amounts is never accepted.
+- Between the two amounts, the difference comes from the exchange rate and is a realised exchange difference. Only what is given below the smaller of the two is "return deduction income" (SC-19).
+- Whoever paid in dollars gets the same dollars. If they take SYP instead, we are buying those dollars, so today's buy rate is used, as for change (CC-20). No permission is needed for that.
+
+**Example 1.** A phone at 100 USD was paid with 12,200 SYP at 122. It comes back when the rate is 130, so today it is worth 13,000. Three possible agreements.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *Case A: 12,200 given back, as paid* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Cash box, SYP |  | 93.85 |  | 12,200 |
+| Realised exchange differences |  | 6.15 |  |  |
+| *Case B: 13,000 given back, with the permission* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Realised exchange differences |  |  | 800 |  |
+| Cash box, SYP |  | 100.00 |  | 13,000 |
+| *Case C: the box was opened, 12,000 given back* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Cash box, SYP |  | 92.31 |  | 12,000 |
+| Return deduction income |  | 1.54 |  | 200 |
+| Realised exchange differences |  | 6.15 |  |  |
+
+**Result.** The sale is cancelled at its own value in all three cases. In case B the 800 SYP is only the change in the rate: 13,000 − 12,200 = 800. The phone returns to stock at its cost (SC-19).
+
+**Example 2.** The same phone comes back when the rate has fallen to 118, so today it is worth 11,800. Two possible agreements.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *Case A: 12,200 given back, as paid* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Realised exchange differences | 3.39 |  |  |  |
+| Cash box, SYP |  | 103.39 |  | 12,200 |
+| *Case B: 11,800 agreed* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Cash box, SYP |  | 100.00 |  | 11,800 |
+| Realised exchange differences |  |  |  | 400 |
+
+**Result.** No permission is needed in either case, because nobody gives back more than was paid. The 400 SYP is an exchange difference, not a deduction: 12,200 − 11,800 = 400.
+
+### SD-08 How long something can be returned
+
+POS-05, CUS-02, EMP-03 · **Owner's answer**
+
+- Each customer type has a period, counted from the day of the sale: 3 days for retail and 30 for dealers to begin with. Both are settings. An exchange follows the same period.
+- After the period, the manager approves, or someone they gave the permission to. The screen shows how many days have passed.
+- A return always starts from its invoice, found by its number, by the customer or by the IMEI. The IMEI of the phone must match.
+- A faulty item follows its warranty, not this period (SC-20).
+
+**Example.** The periods are 3 and 30 days.
+
+| Who and what | Days since the sale | Answer |
+| :- | -: | :- |
+| Retail, a phone | 2 | The employee accepts it |
+| Retail, a phone | 10 | Needs the permission or an approval |
+| Dealer, 20 cases | 28 | The employee accepts them |
+| Dealer, 20 cases | 31 | Needs the permission or an approval |
+| Retail, a faulty phone under warranty | 40 | Warranty replacement |
+
+**Result.** The period decides who may accept the return. How much is given back is decided by SD-07.
+
+### SD-09 A return by a customer who owes us
+
+POS-05, DEB-04 · **Owner's answer**
+
+- What is still unpaid on the same invoice is cleared first.
+- A cheque not cashed and a transfer not arrived are not money paid, so nothing is given back for them in cash. We hand the cheque back if we still hold it. Otherwise the amount waits on the customer's account until the money comes.
+- The rest is proposed as a payment of the customer's oldest other debts (SD-19).
+- It can be given in cash instead. The employee first sees a warning that this customer owes money, with the amount. The manager sees a list of these cases.
+
+**Example 1.** A dealer returns goods of 12,200 SYP that were fully paid, and owes 30,000 from other invoices. The rate is 122 throughout.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The return, taken off the debt* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Customers, SYP |  | 100.00 |  | 12,200 |
+
+At the end: Customers, SYP: 17,800 SYP (equivalent 145.90 USD).
+
+**Result.** 30,000 − 12,200 = 17,800 are still owed, and no money leaves the box. In cash, the box would lose 12,200 and the debt would stay at 30,000.
+
+**Example 2.** An invoice of 12,200 SYP at 122, of which 5,000 were paid at once. Everything comes back when the rate is 125.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The debt is cleared, then 5,000 are given back* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Customers, SYP |  | 59.02 |  | 7,200 |
+| Cash box, SYP |  | 40.00 |  | 5,000 |
+| Realised exchange differences |  | 0.98 |  |  |
+
+At the end: Customers, SYP: 0.
+
+**Result.** 12,200 − 7,200 = 5,000 are given back, not 12,200.
+
+### SD-10 Exchanging an item for another
+
+POS-05
+
+- An exchange is a return and a new sale in one document. The old item comes back by SD-07, and the new one is sold at today's price and rate.
+- The customer pays the difference, or takes it back. If they owe money, SD-09 applies to what they take back.
+
+**Example.** A phone bought for 12,200 SYP (100 USD at 122) is exchanged for one at 150 USD. The rate is 130, so the new one is 19,500 SYP.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *One entry for the exchange* | | | | |
+| Sales returns | 100.00 |  | 12,200 |  |
+| Cash box, SYP | 56.15 |  | 7,300 |  |
+| Sales |  | 150.00 |  | 19,500 |
+| Realised exchange differences |  | 6.15 |  |  |
+
+At the end: Cash box, SYP: 7,300 SYP (equivalent 56.15 USD).
+
+**Result.** The customer pays 19,500 − 12,200 = 7,300. If an employee with the permission of SD-07 values the old phone at 13,000, they pay 6,500, which is exactly 50 USD.
+
+### SD-11 A used phone given in part payment
+
+POS-10, INV-09
+
+- The new phone is sold at its full price, and the used one is bought at the agreed value. That value is a payment, not a discount, so it does not touch the percentage of the seller.
+- The used phone needs its IMEI, its condition, and the name and identity of the seller. Its cost starts at the agreed value (SC-21).
+- If the used phone is worth more, we pay the difference from the box.
+- If the new phone is returned later, the customer takes the old one back when we still have it as it was. Otherwise its value counts as money they paid, in SYP as written on the invoice, and SD-07 applies to the whole.
+
+**Example.** A new phone at 300 USD, and a used one accepted at 80 USD. The rate is 122.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *One entry for both* | | | | |
+| Cash box, SYP | 220.00 |  | 26,840 |  |
+| Stock | 80.00 |  | 9,760 |  |
+| Sales |  | 300.00 |  | 36,600 |
+
+At the end: Cash box, SYP: 26,840 SYP (equivalent 220.00 USD) · Stock: 80.00 USD (equivalent 9,760 SYP).
+
+**Result.** The customer pays 36,600 − 9,760 = 26,840 SYP. Sales are 300 USD, not 220. If the new phone comes back after the old one was sold, what the customer paid is 36,600.
+
+## Reservation with a deposit
+
+### SD-12 A deposit fixes its own part of the price
+
+POS-09 · **Owner's answer**
+
+- A deposit is money we owe until delivery, not a sale. It needs the customer's name. The phone is reserved by its number, and other goods by quantity, so they are not sold to anyone else.
+- The price in USD stays the same for the whole period. The deposit pays its part at the rate of its day. The rest is paid at the rate of the delivery day.
+- The period is 7 days unless another is written on the receipt.
+
+**Example.** A phone at 100 USD is reserved with 2,440 SYP at 122, which is 20 USD. It is delivered a week later, when the rate is 130.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The deposit* | | | | |
+| Cash box, SYP | 20.00 |  | 2,440 |  |
+| Customer deposits |  | 20.00 |  | 2,440 |
+| *The delivery: 80 × 130 = 10,400* | | | | |
+| Customer deposits | 20.00 |  | 2,440 |  |
+| Cash box, SYP | 80.00 |  | 10,400 |  |
+| Sales |  | 100.00 |  | 12,840 |
+
+At the end: Customer deposits: 0 · Cash box, SYP: 12,840 SYP (equivalent 100.00 USD).
+
+**Result.** The customer pays 10,400 at delivery, and 2,440 + 10,400 = 12,840 SYP in all. Sales are exactly 100 USD.
+
+### SD-13 The customer does not come for a reserved phone
+
+POS-09, EMP-03 · **Owner's answer** · Open: Q-22
+
+- When the period ends, or the customer cancels, the phone can be sold again at once. The period can be extended before it ends.
+- The deposit stays a debt on us until the manager decides: give it back, leave it on the customer's account for another purchase, or keep all or part of it. It never becomes income on its own.
+- It is given back as the same amount in the same currency. The condition for keeping it is printed on the receipt.
+
+**Example.** The deposit of 2,440 SYP was taken at 122. The customer does not come, and the rate is now 130.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *Decision A: given back* | | | | |
+| Customer deposits | 20.00 |  | 2,440 |  |
+| Cash box, SYP |  | 18.77 |  | 2,440 |
+| Realised exchange differences |  | 1.23 |  |  |
+| *Decision B: left on their account* | | | | |
+| Customer deposits | 20.00 |  | 2,440 |  |
+| Customers, SYP |  | 20.00 |  | 2,440 |
+| *Decision C: kept by the company* | | | | |
+| Customer deposits | 20.00 |  | 2,440 |  |
+| Deposits kept |  | 20.00 |  | 2,440 |
+
+Before the outcome is known: Customer deposits: 2,440 SYP (equivalent 20.00 USD), owed by us.
+
+**Result.** The phone is back on sale before the decision. Only one decision is posted, and the deposit account returns to zero.
+
+## Selling on credit
+
+### SD-14 The currency of a debt
+
+DEB-10 · Open: Q-3
+
+- A debt is recorded in SYP. The customer owes that amount in SYP, whatever the rate does later (CC-22).
+- A new debt in USD needs a setting that stays off until the lawyer answers. When it is on, the currency is chosen on each invoice, and one invoice makes a debt in one currency only.
+- USD debts that come from the old programs stay in USD. They can be collected while the setting is off, but no new one is added.
+
+**Example.** Goods at 1,000 USD are sold on credit at 122. The rate then rises to 130.
+
+| The debt is in | What the dealer owes | Its value at 122 | Its value at 130 |
+| :- | :- | :- | :- |
+| SYP | 122,000 SYP | 1,000.00 USD | 938.46 USD |
+| USD | 1,000 USD | 122,000 SYP | 130,000 SYP |
+
+**Result.** With a debt in SYP the company loses 1,000 − 938.46 = 61.54 USD when the rate rises. This is why the term and the limit matter.
+
+### SD-15 What is counted against the debt limit
+
+DEB-01, CSH-08 · **Owner's answer**
+
+- Each customer has one limit in USD, set by the manager. It starts at zero, so a new customer buys on credit only after the manager sets it.
+- The SYP and USD debts are compared with it at today's sell rate. This is only a comparison: the debts themselves are neither changed nor added together.
+- A cheque that is not cashed and a transfer that has not arrived are still counted, although the statement no longer shows them as debt.
+- A payment on account makes room. A deposit does not, and neither does what we owe the same person as a supplier, until it is offset (SD-23).
+
+**Example.** A limit of 1,000 USD. The sell rate is 122.
+
+| What is counted | Amount | USD at the sell rate |
+| :- | :- | -: |
+| Debt in SYP | 48,800 SYP | 400.00 |
+| Debt in USD | 100 USD | 100.00 |
+| A cheque not cashed yet | 36,600 SYP | 300.00 |
+| A payment on account | 6,100 SYP | −50.00 |
+| A deposit of 2,440 SYP | Not counted | 0.00 |
+| Used |  | 750.00 |
+
+**Result.** 1,000 − 750 = 250 USD are left. An invoice of 30,500 SYP (250 USD) passes, and one of 36,600 (300 USD) goes over.
+
+### SD-16 A customer who is late, or over the limit
+
+DEB-01, EMP-03, EMP-08 · **Owner's answer**
+
+- An invoice is late when anything is left of it after the customer's term, counted from its date. The seller sees a warning with the amount and the days.
+- Selling on credit to a late customer needs the permission "sell to a late customer". Whoever has it goes on, and their name is kept. Others ask someone who has it.
+- Going over the limit is a separate permission: a percentage for each employee, zero to begin with. Above it, the manager approves.
+- Both are checked. An approval covers one invoice only. A sale paid in full in cash is always allowed.
+
+**Example.** A limit of 1,000 USD and a term of 30 days. The seller may go 10% over, and has the permission for late customers.
+
+| The dealer | Debt after the invoice, USD | Answer |
+| :- | -: | :- |
+| Not late | 900 | Accepted |
+| Not late, 8% over | 1,080 | Accepted in the name of the seller |
+| Not late, 15% over | 1,150 | Needs the manager |
+| 500 SYP left of an invoice 45 days old | 900 | Warning: 15 days late. Accepted in the name of the seller |
+| The same, and the seller has no permission | 900 | Needs someone who has it |
+
+**Result.** Nobody sells to a late dealer without knowing it, and the manager can see who chose to go on.
+
+### SD-17 Credit while the internet is cut, and two sellers at once
+
+DEB-01, OPS-05, EMP-03 · **Owner's answer**
+
+- Online, the limit is checked at the moment of saving. So two sellers cannot both use the same room.
+- Offline, the device uses the last balance and the last bulletin it received, adds what it sold itself, and tells the seller how old they are. Selling goes on within the limit.
+- Above the limit, someone with the permission approves with their own code on the same device.
+- When the connection returns, all invoices stay, because the goods have left. The manager sees every customer who went over.
+
+**Example.** A limit of 1,000 USD. The dealer buys from two devices that cannot see each other.
+
+| Time | What happens | On that device, USD | In reality, USD |
+| :- | :- | -: | -: |
+| 10:00 | The internet is cut | 700 | 700 |
+| 10:40 | Device 1 sells for 200: below the limit | 900 | 900 |
+| 11:15 | Device 2 sells for 250: below the limit | 950 | 1,150 |
+| 13:00 | The connection returns; the manager is told | 1,150 | 1,150 |
+
+**Result.** Both invoices stay. The manager sees 1,150 − 1,000 = 150 USD over the limit, and who sold.
+
+### SD-18 What the van sold on paper
+
+VAN-14, DEB-01, DEB-04
+
+- Until the rep has an app (phase 4), the rep writes on numbered paper, and the office enters it when the van returns.
+- It is entered with the date, price and rate written on the paper. The same paper number is not accepted twice.
+- A debt that goes over the limit or belongs to a late customer is recorded all the same, because the goods were delivered. It goes to the manager as in SD-17.
+
+**Example.** A shop owes 12,200 SYP, recorded at 122. It buys goods for 24,400 on credit and pays 6,100 of its old debt. The paper says 122. The office enters it in the evening, when the rate is 125.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The sale, at the rate on the paper* | | | | |
+| Customers, SYP | 200.00 |  | 24,400 |  |
+| Sales |  | 200.00 |  | 24,400 |
+| *The receipt* | | | | |
+| Van cash box, SYP | 50.00 |  | 6,100 |  |
+| Customers, SYP |  | 50.00 |  | 6,100 |
+
+At the end: Customers, SYP: 30,500 SYP (equivalent 250.00 USD) · Van cash box, SYP: 6,100 SYP (equivalent 50.00 USD).
+
+**Result.** The shop owes 12,200 + 24,400 − 6,100 = 30,500 SYP. The rep must hand over 6,100 (CC-17).
+
+## Collecting and closing a debt
+
+### SD-19 A payment settles the oldest invoices first
+
+DEB-04, DEB-05, ACC-06
+
+- It starts from the invoice with the oldest date, unless other invoices are chosen. An invoice can be paid in part.
+- SYP settles debts in SYP, and USD debts in USD. A payment in the other currency follows CC-23.
+- The voucher lists the invoices it settled and what is left of the debt.
+- What we pay a supplier follows the same order.
+
+**Example.** Two unpaid invoices: 6,100 SYP at 122 and 12,500 SYP at 125. The dealer pays 10,000 when the rate is 128.
+
+| Invoice | Owed SYP | Settled now | Left SYP | Settled, at its first value USD |
+| :- | -: | -: | -: | -: |
+| The older one | 6,100 | 6,100 | 0 | 50.00 |
+| The newer one | 12,500 | 3,900 | 8,600 | 31.20 |
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The receipt* | | | | |
+| Cash box, SYP | 78.13 |  | 10,000 |  |
+| Realised exchange differences | 3.07 |  |  |  |
+| Customers, SYP |  | 81.20 |  | 10,000 |
+
+At the end: Customers, SYP: 8,600 SYP (equivalent 68.80 USD).
+
+**Result.** The older invoice is closed, and 8,600 are left of the newer one. The 3.07 USD is what the change in the rate cost us: 81.20 − 78.13 = 3.07.
+
+### SD-20 A payment on account
+
+DEB-04, ACC-06
+
+- What is paid beyond the debts stays on the customer's account and shows as money we owe them.
+- It keeps the rate of its day. The next credit invoice in the same currency uses it on its own, unless the customer asks otherwise. The difference between the two rates is realised when it is used.
+- It is not a deposit: it reserves nothing and fixes no price (SD-12).
+
+**Example.** A dealer with no debt pays 5,000 SYP at 125. Later they buy for 13,000 on credit at 130.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The payment on account* | | | | |
+| Cash box, SYP | 40.00 |  | 5,000 |  |
+| Customers, SYP |  | 40.00 |  | 5,000 |
+| *The invoice* | | | | |
+| Customers, SYP | 100.00 |  | 13,000 |  |
+| Sales |  | 100.00 |  | 13,000 |
+| *The payment is applied: 5,000 ÷ 130 = 38.46* | | | | |
+| Customers, SYP | 1.54 |  |  |  |
+| Realised exchange differences |  | 1.54 |  |  |
+
+At the end: Customers, SYP: 8,000 SYP (equivalent 61.54 USD).
+
+**Result.** The dealer owes 13,000 − 5,000 = 8,000 SYP. The difference in USD is 40 − 38.46 = 1.54.
+
+### SD-21 A discount when a debt is settled
+
+DEB-05, EMP-03 · **Owner's answer** · Open: Q-24
+
+- Each employee has a percentage of the debt being closed. Above it, the manager approves.
+- It is a separate line on the voucher and has its own account. It is mixed neither with the discount on the invoice (SD-03) nor with rounding (CC-21).
+- If the payment was a cheque and it is returned, the discount is reversed with it.
+
+**Example.** A debt of 50,000 SYP recorded at 125, and the rate is still 125. The dealer pays 49,000 and asks to close it. The accountant may give 2%.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The receipt with its discount* | | | | |
+| Cash box, SYP | 392.00 |  | 49,000 |  |
+| Settlement discounts given | 8.00 |  | 1,000 |  |
+| Customers, SYP |  | 400.00 |  | 50,000 |
+
+At the end: Customers, SYP: 0.
+
+**Result.** 1,000 out of 50,000 is 2%, so no approval is needed. At 48,500 it would be 3%, and the manager would have to approve.
+
+### SD-22 Writing off a debt that will not be paid
+
+DEB-05, EMP-03 · **Owner's answer** · Open: Q-23
+
+- The accountant asks for it with a reason, and the manager always approves, whatever the amount.
+- The loss is booked at the rate of that day. The rest of the first value is a realised exchange difference.
+- The customer stays on the list of written-off debts, and their limit becomes zero.
+- If they pay later, the money is income. The debt does not open again.
+
+**Example.** A debt of 50,000 SYP recorded at 125 is written off at 130. Months later the customer pays 13,000, and the rate is 130.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The write-off: 50,000 ÷ 130 = 384.62* | | | | |
+| Bad debts | 384.62 |  | 50,000 |  |
+| Realised exchange differences | 15.38 |  |  |  |
+| Customers, SYP |  | 400.00 |  | 50,000 |
+| *The money that came later* | | | | |
+| Cash box, SYP | 100.00 |  | 13,000 |  |
+| Bad debts recovered |  | 100.00 |  | 13,000 |
+
+At the end: Customers, SYP: 0 · Cash box, SYP: 13,000 SYP (equivalent 100.00 USD).
+
+**Result.** The loss was 384.62 + 15.38 = 400.00 USD, and 100.00 came back.
+
+### SD-23 Offsetting what a dealer owes us against what we owe them
+
+DEB-12 · **Owner's answer**
+
+- One person can be a customer and a supplier. The two accounts stay apart, and the system links them.
+- An offset voucher closes the same amount on both sides, oldest invoices first. No cash box is touched. The accountant writes it, and it shows on both statements.
+- Between two currencies, the rate of CC-23 is proposed: buy when the dealer owes SYP and we owe USD, sell when the dealer owes USD and we owe SYP. Another agreed rate follows CC-04.
+
+**Example 1.** A dealer owes us 30,000 SYP, and we owe them 20,000 SYP for goods. The rate is 125 throughout.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The offset* | | | | |
+| Suppliers, SYP | 160.00 |  | 20,000 |  |
+| Customers, SYP |  | 160.00 |  | 20,000 |
+
+At the end: Customers, SYP: 10,000 SYP (equivalent 80.00 USD) · Suppliers, SYP: 0.
+
+**Result.** 30,000 − 20,000 = 10,000 SYP are left on the dealer, and no money moved.
+
+**Example 2.** The dealer owes 30,000 SYP and we owe them 100 USD, both recorded at 125. Today buy is 128 and sell 130.
+
+| Account | Debit USD | Credit USD | Debit SYP | Credit SYP |
+| :- | -: | -: | -: | -: |
+| *The offset: 100 × 128 = 12,800* | | | | |
+| Suppliers, USD | 100.00 |  | 12,500 |  |
+| Realised exchange differences | 2.40 |  | 300 |  |
+| Customers, SYP |  | 102.40 |  | 12,800 |
+
+At the end: Customers, SYP: 17,200 SYP (equivalent 137.60 USD) · Suppliers, USD: 0.
+
+**Result.** 30,000 − 12,800 = 17,200 SYP are left on the dealer, and we owe nothing.
+
+## Statements
+
+### SD-24 The customer's statement
+
+DEB-02, CUS-01
+
+- There is one statement for each currency, line by line, with the balance after each line. The two balances are never added into one number.
+- Cheques and transfers still waiting are listed below the balance, with their dates.
+- The copy sent to the customer never shows cost, profit or our notes.
+
+**Example.** The SYP statement of a dealer.
+
+| Date | Movement | On them | For them | Balance |
+| :- | :- | -: | -: | -: |
+| 01/05 | Balance before |  |  | 20,000 |
+| 03/05 | Invoice | 24,400 |  | 44,400 |
+| 10/05 | Cash receipt |  | 15,000 | 29,400 |
+| 12/05 | Return |  | 2,440 | 26,960 |
+| 20/05 | Cheque, due 20/06 |  | 10,000 | 16,960 |
+
+**Result.** The dealer owes 16,960 SYP. Below it: "a cheque of 10,000 under collection". So 26,960 are still counted against the limit (SD-15).
+
+### SD-25 The age of debts
+
+DEB-03
+
+- What is left of each invoice is counted from the date of the invoice, in four groups: up to 30 days, 31 to 60, 61 to 90, and more.
+- A partial payment does not make the rest younger. SYP and USD are shown apart.
+- The report also shows what is late, which depends on the term of each customer (SD-16).
+
+**Example.** A dealer with a term of 30 days. Amounts left, in SYP.
+
+| Age of the invoice | Up to 30 | 31 to 60 | 61 to 90 | Over 90 |
+| :- | -: | -: | -: | -: |
+| 12 days | 8,000 |  |  |  |
+| 45 days |  | 4,500 |  |  |
+| 70 days |  |  | 3,000 |  |
+| 120 days |  |  |  | 1,000 |
+| Total | 8,000 | 4,500 | 3,000 | 1,000 |
+
+**Result.** The debt is 8,000 + 4,500 + 3,000 + 1,000 = 16,500 SYP. Of it, 4,500 + 3,000 + 1,000 = 8,500 are late.
+
+## Who may do what in part 3
+
+| Action | Who | Approval |
+| :- | :- | :- |
+| Discount on an invoice (SD-03) | Each employee within their percentage | Manager above it |
+| Sell below the minimum price (SD-03) | Someone with that permission | Manager for everyone else |
+| Cancel an invoice (SD-06) | The person who wrote it asks | Manager, or someone they delegate |
+| Take a return inside the period, and give back up to what was paid (SD-07, SD-08) | Cashier, wholesale seller | None |
+| Give back more than was paid, or accept a return after the period (SD-07, SD-08) | Someone with that permission | Manager for everyone else |
+| Give cash for a return to a customer who owes us (SD-09) | Cashier, wholesale seller, after a warning | None; it appears to the manager |
+| Decide what happens to a deposit (SD-13) | Manager | |
+| Set a customer's limit and term (SD-15, SD-16) | Manager | |
+| Sell on credit to a late customer (SD-16) | Someone with that permission | From someone who has it |
+| Sell on credit above the limit (SD-16) | Each employee within their percentage, zero to begin with | Manager above it |
+| Write a receipt (SD-19, SD-20) | Cashier, wholesale seller, collector, accountant | None |
+| Settlement discount (SD-21) | Each employee within their percentage | Manager above it |
+| Write off a debt (SD-22) | Accountant asks | Manager, always |
+| Offset voucher (SD-23) | Accountant | None at the proposed rate; CC-04 for another |
+
+These are defaults; permissions are set per employee (EMP-01, EMP-08), and every approval is logged with who and when (EMP-02). While the shop is offline, an approval is given on the shop's device by someone who has the permission, with their own code (SD-17).
+
+## Not in part 3
+
+- Instalments (DEB-08), payment reminders (DEB-06), quotations (POS-08) and store orders: phase 2. Collection rounds (DEB-07) and the rep's own app: phase 4. Customer rating (DEB-09): phase 5.
+- Interest or a penalty on a late debt. The system does not add any.
+- Moving a debt from one customer to another.
+- Tax on the invoice. The rate stays a setting (OPS-04, F-7).
+- A discount that a supplier gives us: Q-14.
+- Closing a month, department profit, and what a partner takes: part 4.
+- Customers' balances from the old programs: [migration.md](migration.md).
+- Screens, printed forms and acceptance tests: they come in the spec of each slice.

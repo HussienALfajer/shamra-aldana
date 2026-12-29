@@ -32,7 +32,7 @@ It is done every day before the next load. Any difference is recorded against so
 
 ## Debt limit
 
-One limit per customer, in USD. The USD balance and the SYP balance are both measured against it at today's rate, only for the comparison; they are not merged. Selling on credit stops automatically when the customer is over the limit or past the term, and going on needs an approval (DEB-01, EMP-03). The van uses a separate limit set for offline time (rule 8). What the shop does about limits and approvals while offline is open (Q-9).
+One limit per customer, in USD. The USD balance and the SYP balance are both measured against it at today's sell rate, only for the comparison; they are not merged. Cheques and transfers still waiting count too (SD-15). A late customer, or one over the limit, shows a warning, and only someone with the permission sells to them on credit (DEB-01, EMP-03, SD-16). While the shop is offline, the last balance and bulletin on the device are used, and the approval is given on that device (SD-17). The van uses a separate limit set for offline time (rule 8).
 
 ## Top-up states
 

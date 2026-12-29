@@ -1,6 +1,6 @@
 # Feature list
 
-222 approved features in 19 modules. Each has a permanent ID: use it in specs, tests, commit messages and pull requests. Never renumber; a new feature takes the next free number in its module, and a dropped one keeps its row, marked dropped.
+223 approved features in 19 modules. Each has a permanent ID: use it in specs, tests, commit messages and pull requests. Never renumber; a new feature takes the next free number in its module, and a dropped one keeps its row, marked dropped.
 
 The owner approved the Arabic wording on the plan page, [feature-map/index.html](../../feature-map/index.html). These files are its English translation. If the two disagree, the plan page wins: fix the file here.
 
@@ -13,7 +13,7 @@ A row says **what** was approved, not how it behaves in detail. The behaviour is
 | PUR | [Purchasing and suppliers](purchasing-and-suppliers.md) | المشتريات والموردون | 7 |  |  |  | 1 | 8 |
 | IMP | [Import and exclusive agencies](import-and-agencies.md) | الاستيراد والوكالات الحصرية | 6 | 3 |  |  | 4 | 13 |
 | POS | [Shop and wholesale sales](shop-and-wholesale-sales.md) | البيع في المحل والجملة | 10 | 1 |  |  |  | 11 |
-| DEB | [Debts and collection](debts-and-collection.md) | الديون والتحصيل | 7 | 2 |  | 1 | 1 | 11 |
+| DEB | [Debts and collection](debts-and-collection.md) | الديون والتحصيل | 8 | 2 |  | 1 | 1 | 12 |
 | CSH | [Cash boxes and money](cash-boxes-and-money.md) | الصناديق والمال | 9 |  |  |  |  | 9 |
 | ACC | [Accounting and partners](accounting-and-partners.md) | المحاسبة والشركاء | 17 |  |  |  |  | 17 |
 | VAN | [Distribution vans](distribution-vans.md) | سيارات التوزيع | 1 |  |  | 12 | 2 | 15 |
@@ -27,4 +27,4 @@ A row says **what** was approved, not how it behaves in detail. The behaviour is
 | MIG | [Data migration from Al-Ameen and Al-Idari](migration.md) | نقل البيانات من الأمين والإداري | 10 |  |  |  |  | 10 |
 | REP | [Reports and manager dashboard](reports-and-dashboard.md) | التقارير ولوحة المدير | 4 | 1 | 1 | 1 | 1 | 8 |
 | OPS | [Operations and safety](operations-and-safety.md) | التشغيل والأمان | 6 |  |  |  |  | 6 |
-| | **Total** | | **116** | **43** | **20** | **14** | **29** | **222** |
+| | **Total** | | **117** | **43** | **20** | **14** | **29** | **223** |

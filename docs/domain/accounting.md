@@ -1,6 +1,6 @@
 # Accounting rules
 
-Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), where stock and cost, and currencies and cash, are written; the other two parts follow.
+Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), where the first three parts are written: stock and cost, currencies and cash, sales and debts. Closing and partners follow.
 
 ## Entries
 
@@ -28,15 +28,17 @@ Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; 
 
 ## Money that is not yet ours
 
-- A deposit is a liability until the goods are delivered (POS-09, IMP-07).
+- A deposit is a liability until the goods are delivered (POS-09, IMP-07). It fixes its own part of the price at the rate of its day (SD-12).
 - A wallet balance is a liability until the top-up succeeds or the product is delivered (TOP-08).
 - A cheque stays "under collection" until it is cashed (CSH-08).
 
 ## Debts and vouchers
 
 - A receipt goes to the oldest invoices first, or to those the user picks, or stays on account (DEB-04).
-- A payment voucher pays a supplier, employee or partner. A settlement discount and a bad-debt write-off are separate, visible steps, and the write-off needs approval (DEB-05).
+- A payment voucher pays a supplier, employee or partner. A settlement discount and a bad-debt write-off are separate, visible steps, and the write-off always needs the manager (DEB-05, SD-21, SD-22).
 - Settling in another currency uses the rate at that moment, stored with the voucher (DEB-11).
+- For someone who is both a customer and a supplier, an offset voucher closes the same amount on both accounts without a cash box (DEB-12, SD-23).
+- Sales are booked after the discount on the invoice; a settlement discount has its own expense account (SD-01, SD-21, Q-24).
 
 ## Cash shifts
 
