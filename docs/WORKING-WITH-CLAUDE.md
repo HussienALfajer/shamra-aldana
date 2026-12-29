@@ -14,9 +14,9 @@ No process guarantees zero errors. This one makes an error in money or stock har
 | 4. Check | `scripts/check.sh`, then the `verify` skill uses the real app like a person | Machine |
 | 5. Review | `/code-review medium` by an agent that did not write the code. One round | Claude fixes what is real |
 | 6. Pull request | CI repeats the checks on a clean machine | Machine |
-| 7. Merge | The owner reads the report, not every line. Money, stock, permissions and migration also get a look at the examples | Owner |
+| 7. Merge | Documents merge by themselves when the checks pass. Code waits for the owner until preparation step 6; see [Automatic merging](#automatic-merging) | Machine, or the owner |
 
-Steps 4 and 6 do not work until preparation step 6 in [ROADMAP.md](ROADMAP.md) is done. Until then the only code is the first thin slice (step 5); everything else is specs, documents and designs.
+For code, steps 4 and 6 do not work until preparation step 6 in [ROADMAP.md](ROADMAP.md) is done; for documents, `scripts/check-docs.mjs` already runs. Until then the only code is the first thin slice (step 5); everything else is specs, documents and designs.
 
 **Size of a slice.** One thing a person can do from start to finish, with its entry, stock movement and screen. If the spec needs more than about ten acceptance tests, split it.
 
@@ -83,12 +83,27 @@ The tests that pay off most here:
 
 A change may not edit the checks that judge it. Acceptance tests, `scripts/check.sh`, CI and `.claude/` are changed in their own pull request. If three rounds of fixing fail, stop and ask the owner.
 
+### Automatic merging
+
+The owner's rule (D-27): a pull request merges by itself once the checks pass. `.github/workflows/checks.yml` does it, and `main` accepts nothing that skipped the `check` job.
+
+| Pull request | What happens when the checks pass |
+| :- | :- |
+| Ready, and changes only `docs/`, `feature-map/`, `.claude/skills/`, `.claude/agents/` or a Markdown file at the top | Merged, and its branch deleted on GitHub |
+| Draft | Nothing. It is waiting for an answer from the owner; marking it ready runs the checks again and merges it |
+| Changes anything else: code, `scripts/`, `.github/`, settings | The owner merges. A passing check says nothing about code while there are no tests, and a change to the checks cannot be judged by the checks |
+| From a fork | Never merges by itself |
+| Checks failed | Nothing merges. Fix the cause, never the check |
+
+A green check means that the links, IDs and feature list are right. It does not mean that a business rule is right, so rules stay in a draft until the owner agrees.
+
 ### Contract for the safety net (preparation step 6)
 
 - `scripts/check.sh` runs on Ubuntu from a fresh clone, starts its own services, exits non-zero on failure, and takes a few minutes at most.
 - `.claude/skills/verify/SKILL.md` says how to start the app with sample data, what to click, and which screenshots prove it. It includes one sale with the network off.
 - A Stop hook runs the check in cloud sessions and gives up after three failures. The script is at the end of the "Rethinking" article below.
-- CI runs `check.sh` on every pull request with no deploy secrets. `main` requires a pull request and that job.
+- CI runs `check.sh`, which includes `check-docs.mjs`, on every pull request with no deploy secrets, in the existing `check` job that `main` already requires.
+- Code then joins the automatic merging. Ask the owner first whether the ledger, costing, permissions and migration should still wait for a yes. Also require branches to be up to date with `main`, because two changes that pass alone can break together.
 - Last of all, add deny rules for `Edit(/.claude/hooks/**)`, `Edit(/.claude/settings*.json)`, `Edit(/scripts/check.sh)` and the acceptance tests. They block Claude at once, so add them when the files are final.
 
 ## Where to work

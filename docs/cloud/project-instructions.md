@@ -11,7 +11,7 @@ Language
 Work
 - One thread builds one approved spec from docs/specs/, following .claude/skills/slice/SKILL.md. If there is no approved spec, follow .claude/skills/spec/SKILL.md, ask the owner its questions, and stop.
 - Do not start a feature whose phase has not started in docs/ROADMAP.md without the owner's yes.
-- Branch from main. Open one draft pull request per thread, titled with the feature IDs.
+- Branch from main. Open one draft pull request per thread, titled with the feature IDs. Mark it ready only when the work is checked and nothing waits for an answer: a ready one may merge by itself (docs/WORKING-WITH-CLAUDE.md, Automatic merging).
 - Commit and push work in progress on long tasks.
 - Run at most 3 threads at a time. Never run two that touch the same files, and never more than one that touches the ledger, stock movements, costing, sync or permissions.
 
@@ -19,13 +19,14 @@ Before calling work done
 - Run scripts/check.sh and follow .claude/skills/verify/SKILL.md. Put the result lines and the screenshots in the final message.
 - Have a fresh subagent review the diff against the spec and REVIEW.md. One round. Fix what is real.
 - Say what you did not check.
+- End with the next step in the five parts that CLAUDE.md lists.
 
 When something is missing
 - A business rule, a file, a secret, an API or a tool: say exactly what is missing and stop. Do not mock it, guess it or work around it.
 
 Ask the owner first
 - Anything about money rules, debt, tax, partners, permissions or scope that the documents do not answer.
-- Merging, deploying, changing CI, changing scripts/check.sh, changing accepted tests, adding a paid service.
+- Merging what does not merge by itself, deploying, changing CI, changing scripts/check.sh, changing accepted tests, adding a paid service.
 
 Never
 - Commit anything confidential: the repository is public, history included. CLAUDE.md lists what stays out.
