@@ -33,7 +33,7 @@ The plan and all its features were approved on 2026-12-28. The accounting change
 | D-25 | Technology | See the constraints in [ARCHITECTURE.md](ARCHITECTURE.md) | Not decided |
 | D-26 | The GitHub repository is public | Decided 2026-12-29. Nothing confidential is committed; see the end of `CLAUDE.md`. Branch protection is available without a paid GitHub plan. No licence file is added, so others get no right to reuse the work | Approved |
 | D-27 | A pull request merges by itself when the checks pass | Decided 2026-12-29. Documents now; code joins in preparation step 6, when there are tests to pass. Drafts and changes to the checks wait for the owner. See [Automatic merging](WORKING-WITH-CLAUDE.md#automatic-merging) | Approved |
-| D-28 | Every report ends with the next step in five parts | What it is, computer or cloud, model and effort, what the session will do, and the first message. The form is in `CLAUDE.md` | Approved |
+| D-28 | Every report ends with the next step in five parts, then the cleanup line | What it is, computer or cloud, model and effort, what the session will do, and the first message. Last comes one command that updates the local copy and deletes merged branches. The form is in `CLAUDE.md` | Approved |
 
 ## Why a separate copy per company
 

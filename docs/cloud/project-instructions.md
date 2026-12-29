@@ -19,7 +19,7 @@ Before calling work done
 - Run scripts/check.sh and follow .claude/skills/verify/SKILL.md. Put the result lines and the screenshots in the final message.
 - Have a fresh subagent review the diff against the spec and REVIEW.md. One round. Fix what is real.
 - Say what you did not check.
-- End with the next step in the five parts that CLAUDE.md lists.
+- End with the next step in the five parts that CLAUDE.md lists, then the cleanup line.
 
 When something is missing
 - A business rule, a file, a secret, an API or a tool: say exactly what is missing and stop. Do not mock it, guess it or work around it.

@@ -62,6 +62,12 @@ Finish every report with «الخطوة التالية», taken from `docs/ROADM
 4. **What the session will do** (ماذا ستفعل): what it produces, what it will ask the owner, and what it will not touch.
 5. **The exact first message** to send, in a block that can be copied.
 
+After it, as the very last thing in the report, put «التنظيف والتحديث»: one PowerShell line, in its own `powershell` block, that updates the local copy and deletes the merged branches. Write in the real names of every merged branch still on the computer, always `-d` and never `-D`, and leave running it to the owner. If a pull request is still open, say above the line that it is for after the merge. If no branch is left, give the line without the delete part. A cloud session leaves no local branch, so there it only updates.
+
+```powershell
+git switch main; if ($?) { git pull --ff-only --prune; if ($?) { git branch -d <branch> } }
+```
+
 ## Never in this repository
 
 Passwords, keys, tokens, the Jineet (جنيت) secret, real customer or partner data, and any backup or export from Al-Ameen or Al-Idari.
