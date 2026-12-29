@@ -18,7 +18,7 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 | `docs/DECISIONS.md` | Before proposing a change to scope, currency, phases, channels or how the system is sold |
 | `docs/OPEN-QUESTIONS.md` | A rule is missing or a fact is unverified |
 | `docs/domain/core-rules.md` | Anything that moves stock, money or debt |
-| `docs/domain/phase-1-rules.md` | The numbered phase 1 rules with worked examples. Part 1, stock and cost, is written |
+| `docs/domain/phase-1-rules.md` | The numbered phase 1 rules with worked examples. Parts 1 and 2, stock and cost, currencies and cash, are written |
 | `docs/domain/accounting.md` | Entries, currencies, cost, periods, partners |
 | `docs/domain/migration.md` | Al-Ameen and Al-Idari data |
 | `docs/domain/channels-and-app-stores.md` | Store apps, wallet, top-up, WhatsApp, payments |
