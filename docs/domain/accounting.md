@@ -1,6 +1,6 @@
 # Accounting rules
 
-Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the worked examples come in preparation step 2 ([ROADMAP.md](../ROADMAP.md)).
+Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), where stock and cost are written and the other three parts follow.
 
 ## Entries
 

@@ -33,6 +33,12 @@ One term per concept. Use the Arabic in everything users see and the code name i
 | برسم التحصيل | under collection | `under_collection` | A cheque not cashed yet |
 | مستودع | warehouse | `warehouse` | A van is one too |
 | جرد | stock count | `stock_count` | |
+| تكلفة مؤقتة | provisional cost | `provisional_cost` | Used when something is sold before its purchase is entered |
+| بضاعة مستلمة بلا فاتورة | goods received, not invoiced | `received_not_invoiced` | Received by the storekeeper; the accountant has not entered the price |
+| مطالبات الموردين | claims on suppliers | `supplier_claim` | Missing, broken or faulty goods the supplier has not answered for |
+| فروقات مخزون بانتظار القرار | stock differences awaiting a decision | `pending_stock_difference` | From a transfer or a count, until the manager decides |
+| إيراد خصم المرتجع | return deduction income | `return_deduction` | Kept from the customer when an opened item comes back |
+| إيراد زيادة الجرد | count surplus income | `count_surplus` | An extra piece the manager accepts after a count |
 | تكلفة الوصول | landed cost | `landed_cost` | Purchase plus freight, insurance, customs, clearance |
 | بضاعة في الطريق | goods in transit | `in_transit` | Has a value, cannot be sold |
 | مستعمل / مجدد / معروض | used / refurbished / display unit | `used`, `refurbished`, `display` | Device condition |
