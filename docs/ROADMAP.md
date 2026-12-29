@@ -2,7 +2,7 @@
 
 ## Where we are
 
-Updated 2026-12-29.
+Updated 2026-12-30.
 
 | Step | State |
 | :- | :- |
@@ -13,7 +13,8 @@ Updated 2026-12-29.
 | Preparation step 2, part 2: currencies and cash | [phase-1-rules.md](domain/phase-1-rules.md), CC-01 to CC-27. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 4: closing and partners | [phase-1-rules.md](domain/phase-1-rules.md), CP-01 to CP-22. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| **Next: preparation step 3, the architecture decision** | Not started. It may begin while the accountant reviews the four parts |
+| Preparation step 3, the architecture decision | Done 2026-12-30: [ARCHITECTURE.md](ARCHITECTURE.md), D-25 |
+| **Next: preparation step 4, the design system and the main screens** | Not started |
 
 ## Preparation
 
@@ -23,7 +24,7 @@ The plan requires written business rules and approved main screens before coding
 | :- | :- | :- | :- | :- | :- |
 | 1 | GitHub repository | These documents on `main` | A cloud session can read `CLAUDE.md` | Computer | Done |
 | 2 | Phase 1 business rules | `docs/domain/phase-1-rules.md`: each rule with a worked example in numbers | The owner agrees, and the accountant has signed the cost, exchange, closing and partner examples | Computer, conversation with the owner | Opus 5.6, high |
-| 3 | Architecture decision | `docs/ARCHITECTURE.md` rewritten, decision recorded | The offline question is answered and tried in a throwaway test | Computer | Fable 5.2, or Opus 5.6 at high |
+| 3 | Architecture decision | `docs/ARCHITECTURE.md` rewritten, decision recorded | The offline question is answered and tried in a throwaway test | Computer | Done |
 | 4 | Design system, then the main screens on sample data | `docs/design/system.md`, then `docs/design/screens/` | The owner has chosen one look out of two or three tried on the cashier screen, and it is written down as the design system. Then the owner approves cashier, wholesale invoice, stock receipt, cash shift, customer statement and manager summary, all built from it | Computer | Opus 5.6, medium |
 | 5 | First thin slice | Buy one phone by IMEI, sell it for cash with the internet cut, sync, and see the entry in the trial balance | The owner has tried it, and it passes on a clean machine | Computer | Opus 5.6, high |
 | 6 | Safety net | `scripts/check.sh` with the real tests in the existing CI job, a `verify` skill that uses the real app, automatic merging of code | A deliberately broken entry is caught without a person looking | Computer | Opus 5.6, high |

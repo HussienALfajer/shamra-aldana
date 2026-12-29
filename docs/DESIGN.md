@@ -11,6 +11,7 @@
 - Prices and domestic invoices shown to customers are in SYP. USD is an internal reference, shown only to those allowed to see it. Two exceptions, each when its setting is on: a customer's own USD debt (DEB-10) and the wallet's value in USD (TOP-05).
 - An amount is never shown without its currency, and the two currencies are never shown as one total.
 - iPhone users depend mostly on the site installed on the home screen, because Syria is not in the App Store's list of countries. That site is a main product, not a fallback.
+- The cashier screen is an installed Windows program; the office, accountant and manager screens open in the browser (D-25). All are built in React.
 - Every report can be exported to Excel and PDF, and invoices print on thermal paper and A4.
 
 ## Principles
@@ -31,7 +32,6 @@ Every screen covers these states before it counts as done: empty, loading, error
 - Look and feel, colours, fonts and the component library
 - Latin or Arabic-Indic digits, and how large SYP amounts are shortened, if at all
 - Light only, or light and dark
-- Whether the cashier screen runs in a browser or an installed program (depends on [ARCHITECTURE.md](ARCHITECTURE.md))
 
 ## How the design system gets decided
 

@@ -37,6 +37,9 @@ Found while writing these documents and the phase 1 rules on 2026-12-29. They ar
 | Q-28 | Is income tax estimated and recorded before the year is closed and its profit distributed? | Yes. The accountant enters the estimate in the last month before it is closed, and the difference goes to the open year when the assessment arrives (CP-10) | Accountant |
 | Q-29 | When a partner joins or leaves, at what value are goods, debts and retained profit counted, and when are they paid? | Not built. The system supports new shares from a date (CP-15), and retained profit in each partner's name (CP-21) | Owner, lawyer |
 | Q-30 | A year can end with a profit in USD and a loss in SYP, or the reverse. How is the SYP equivalent divided between the partners? | By the percentages used for the USD. What leaves an account takes its SYP in proportion; when the two balances have opposite signs, the sell rate of the day is used, and the last movement clears the rest (CP-19) | Accountant |
+| Q-31 | How many people sell at the same moment in the shop, on how many computers, and with which Windows version and memory? | Two tills, Windows 10 or later, 8 GB of memory. More sellers bring the link between tills forward ([ARCHITECTURE.md](ARCHITECTURE.md)) | Owner |
+| Q-32 | Does the personal data law, No. 12 of 2024, allow customers' names and numbers to be kept on a server outside Syria, and what consent does it need? | Allowed with the customer's consent. A decision of April 2025 is reported to allow hosting abroad; its text was not read | Lawyer |
+| Q-33 | What does the cashier do when the computer's clock is wrong while the internet is cut? | Selling waits until someone with the permission confirms the right time on that device, then goes on. It is logged | Owner |
 
 ## For the accountant to approve in the phase 1 rules
 
@@ -53,3 +56,4 @@ Costing corrections, realised and unrealised exchange differences, profit distri
 | F-5 | How Jineet's API behaves: name check, status query, daily log | Nothing published. The owner has the API and has tried it | TOP-02, TOP-09, TOP-14 |
 | F-6 | Whether Apple and Google accept the wallet and airtime | Likely, no explicit text; the reviewer decides | SHP-22 |
 | F-7 | Whether sales tax applies | Nothing confirms it has started | OPS-04 |
+| F-8 | Whether the chosen server opens well from the shop's own connection in Syria | User reports only; they differ by provider | D-25, before paying for a server |
