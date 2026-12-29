@@ -1,0 +1,61 @@
+# Checks every pull request, then merges the ones that may merge on their own.
+# The rule is explained in docs/WORKING-WITH-CLAUDE.md, "Automatic merging".
+name: Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  # The protected branch requires this job by its name, "check".
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node scripts/check-docs.mjs
+
+  # A draft is waiting for the owner. A fork is a stranger. Neither merges here.
+  merge:
+    needs: check
+    if: >-
+      github.event_name == 'pull_request' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Merge if only documents changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Preparation step 6 adds code to this list, once real tests exist.
+          documents='^((docs|feature-map|\.claude/(skills|agents))/|[^/]+\.md$)'
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" \
+            --jq '.[] | .filename, (.previous_filename // empty)')
+          others=$(grep -vE "$documents" <<<"$files" || true)
+          if [ -n "$others" ]; then
+            echo "::notice title=Waiting for the owner::The checks passed, but this changes more than documents: $(tr '\n' ' ' <<<"$others")"
+            exit 0
+          fi
+          # Merges only the commit that was checked. A merge commit keeps
+          # `git branch -d` working on the owner's computer.
+          gh pr merge "$PR" --merge --delete-branch --match-head-commit "$SHA"

@@ -2,7 +2,7 @@
 
 ERP and online store for a Syrian mobile-phone company: stock, import, retail and wholesale, debts, cash boxes, double-entry accounting with partners, distribution vans, store with delivery, wallet and top-up. The same codebase will later be sold to other companies, one separate copy and database each.
 
-**State: planning only.** There is no code, no technology choice, no test command and no CI yet. Do not write as if they exist. The next step is at the top of `docs/ROADMAP.md`.
+**State: planning only.** There is no code, no technology choice and no test command yet. Do not write as if they exist. The only check is `node scripts/check-docs.mjs` (links, IDs, features against the plan page, nothing private); GitHub runs it on every pull request. The next step is at the top of `docs/ROADMAP.md`.
 
 ## Language
 
@@ -49,7 +49,18 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 - When a decision, rule or phase changes, update the plan page and the matching file in the same commit.
 - Run the tests for what you changed, once, and the full check once at the end. Check as much as needed for money, stock, permissions or migration.
 - Do what was asked. List other problems at the end of the report and leave them alone.
-- Work on a branch and open a pull request; the owner merges. Deploy only when the owner says so.
+- Work on a branch and open a pull request. **A ready pull request that changes only documents merges by itself when the checks pass** (D-27), so open it as a draft while it waits for an answer from the owner, and mark it ready after the answer. Anything else waits for the owner's yes. Never push to `main`, and never weaken a check to get a merge. Deploy only when the owner says so.
+- Before the report, see that the pull request really merged. If it did not, say why.
+
+## The next step, at the end of every report
+
+Finish every report with «الخطوة التالية», taken from `docs/ROADMAP.md`, which the same pull request brings up to date. Always give all five:
+
+1. **What it is** (ما هي), in one line.
+2. **Where** (أين): on the computer (محليًا) or in the cloud (سحابة), and why.
+3. **Model and effort** (النموذج والجهد), from the table in `docs/WORKING-WITH-CLAUDE.md`.
+4. **What the session will do** (ماذا ستفعل): what it produces, what it will ask the owner, and what it will not touch.
+5. **The exact first message** to send, in a block that can be copied.
 
 ## Never in this repository
 
