@@ -1,6 +1,6 @@
 # Design
 
-**State:** principles only. No visual identity, name, logo, colours, fonts or component library has been chosen, and no screen is drawn. The main screens are designed on sample data and approved by the owner before they are coded.
+**State:** the direction and the brand colours are approved (D-34). Three looks are drawn in [design/looks/index.html](design/looks/index.html) and wait for the owner's choice. The fonts, the component library and the main screens come after it. The main screens are designed on sample data and approved by the owner before they are coded.
 
 ## Fixed by the owner's decisions
 
@@ -12,6 +12,7 @@
 - An amount is never shown without its currency, and the two currencies are never shown as one total.
 - iPhone users depend mostly on the site installed on the home screen, because Syria is not in the App Store's list of countries. That site is a main product, not a fallback.
 - The cashier screen is an installed Windows program; the office, accountant and manager screens open in the browser (D-25). All are built in React.
+- Each surface takes its look from a different source, and the colours come from the logo (D-34). [design/logo/logo.svg](design/logo/logo.svg) is redrawn from the owner's 500×500 picture; [mark.svg](design/logo/mark.svg) is the symbol alone. The owner has no original vector file.
 - Every report can be exported to Excel and PDF, and invoices print on thermal paper and A4.
 
 ## Principles

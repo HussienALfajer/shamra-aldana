@@ -14,7 +14,7 @@ Updated 2026-12-30.
 | Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 4: closing and partners | [phase-1-rules.md](domain/phase-1-rules.md), CP-01 to CP-22. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 3, the architecture decision | Done 2026-12-30: [ARCHITECTURE.md](ARCHITECTURE.md), D-25 |
-| **Next: preparation step 4, the design system and the main screens** | Not started |
+| **Now: preparation step 4, the design system and the main screens** | Direction approved (D-34). Three looks drawn in [design/looks/index.html](design/looks/index.html), waiting for the owner to choose one |
 
 ## Preparation
 
