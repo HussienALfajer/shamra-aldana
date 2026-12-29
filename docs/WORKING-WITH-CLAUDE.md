@@ -95,7 +95,7 @@ The owner's rule (D-27): a pull request merges by itself once the checks pass. `
 | From a fork | Never merges by itself |
 | Checks failed | Nothing merges. Fix the cause, never the check |
 
-Tried on 2026-12-29 with one real pull request: it was stopped while it had a [broken link](NO-SUCH-FILE.md), waited while it was a draft, and merged by itself once it was marked ready.
+Tried on 2026-12-29 with one real pull request: it was stopped while it had a broken link, waited while it was a draft, and merged by itself once it was marked ready.
 
 A green check means that the links, IDs and feature list are right. It does not mean that a business rule is right, so rules stay in a draft until the owner agrees.
 
