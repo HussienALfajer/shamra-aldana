@@ -9,7 +9,7 @@ Updated 2026-12-29.
 | Feature plan, 222 features in 5 phases | Approved by the owner 2026-12-28, accounting changes approved 2026-12-29 |
 | Documentation for Claude Code | Written 2026-12-29 |
 | Preparation step 1, GitHub repository | Done 2026-12-29, public. Document check, protected `main` and automatic merging of documents added the same day |
-| Preparation step 2, phase 1 business rules, part 1: stock and cost | Written 2026-12-29 as [phase-1-rules.md](domain/phase-1-rules.md), SC-01 to SC-25. Waiting for the owner's yes and the accountant's signature |
+| Preparation step 2, phase 1 business rules, part 1: stock and cost | [phase-1-rules.md](domain/phase-1-rules.md), SC-01 to SC-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | **Next: preparation step 2, part 2: currencies and cash** | Not started |
 
 ## Preparation
