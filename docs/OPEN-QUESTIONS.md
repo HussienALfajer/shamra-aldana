@@ -9,7 +9,6 @@ None of these stops design work. Each has an assumption to build on, unless it s
 | Q-1 | What are the partners' profit and loss shares? | One share for the whole company; loss by capital. The figures come from the partnership contract | Owner | First distribution |
 | Q-2 | What is the book currency? | USD to measure profit, because imports are in USD. Every entry also stores its SYP equivalent | Accountant | First real record |
 | Q-3 | May a debt in USD be recorded on a local customer? Which mandatory reserve applies to this type of company? | The option exists and stays off until the answer | Lawyer | Turning the setting on |
-| Q-4 | Who sets the daily exchange rate? | The manager or someone they delegate; every change is logged by name | Owner | Delivery A of phase 1 |
 | Q-5 | When can the backups of Al-Ameen and Al-Idari be had, and how many years do they hold? | Not available yet. The database passwords are needed at migration, typed by the owner on their own computer | Owner | Switch-over; earlier is better |
 | Q-6 | May a customer withdraw their wallet in cash? Does holding customers' money need a licence? | No, for purchases only | Lawyer | Phase 3 |
 | Q-7 | Can the owner share Jineet's integration document and a test account? Does Jineet need a fixed server address? | Document only, never the secret key | Owner | Phase 3; useful earlier |
@@ -21,14 +20,17 @@ Found while writing these documents and the phase 1 rules on 2026-12-29. They ar
 | :- | :- | :- | :- |
 | Q-9 | While the shop is offline, how are debt limits checked, and who approves going over? | The last synced balance is used; the approval is given on the shop's device by someone who has the permission | Owner |
 | Q-10 | Is a debt measured against the limit at the buy rate or the sell rate? Which rate counts as today's while the device is offline? | None. Ask first | Accountant |
-| Q-11 | How are payments to suppliers in CNY and AED converted to USD and SYP? | The rate actually paid, entered with the payment | Accountant |
+| Q-11 | How are payments to suppliers in CNY and AED converted to USD and SYP, and at which rate is a debt still open at month end valued? | The rate actually paid, entered with the payment (CC-06). At month end, a closing rate that the accountant enters (CC-25) | Accountant |
 | Q-12 | Is the weighted average cost one per company or one per warehouse? | One per company | Accountant |
 | Q-13 | When the market price of stock falls below its cost, is the loss recorded at period end or when it is sold? | When it is sold. IAS 2 asks for the lower value at period end | Accountant |
 | Q-14 | A supplier gives a credit after the purchase, for example when a model's price drops. Does it lower the cost, or is it income? | It lowers the cost, shared between what is left and what was sold | Accountant |
 | Q-15 | Which date does a cost correction carry inside an open month? | The date of the sale it corrects; the entry also shows when and by whom it was made | Accountant |
 | Q-16 | Do missing or broken pieces of a shipment carry a part of the freight? | No. The claim is at the invoice price, and all the freight stays on the good pieces | Accountant |
-| Q-17 | Which rate of the bulletin, buy or sell, turns a purchase or a sale into the other currency? | None. Ask first; needed for part 2 of the phase 1 rules | Accountant |
+| Q-17 | Which rate gives the USD and SYP equivalents of every entry: the sell rate of our bulletin, the middle rate, or the central bank's bulletin? | The sell rate of our bulletin, for everything (CC-03). The owner decided the rates used with customers | Accountant |
 | Q-18 | May a month be closed while some items still wait for a cost, a decision or a supplier? | Yes, after the list is shown and the accountant confirms; later corrections go to the open month | Owner, accountant |
+| Q-19 | Does a cheque or a transfer that has not arrived yet still count against the customer's debt limit? | Yes, until it is cashed or confirmed. Settled in part 3 | Owner |
+| Q-20 | Are the month-end differences on open debts reversed on the first day of the next month, or does the debt go on from its new value? | Reversed, so the realised difference is measured from the invoice (CC-25). The total is the same either way | Accountant |
+| Q-21 | Month-end differences on cash boxes and banks are all recorded as unrealised, also the part on money already spent in the month (CC-26). Should that part count as realised, and what of it may be distributed? | It all stays unrealised. A loss lowers the distributable profit at once; a gain is not distributed. Settled in part 4 | Accountant |
 
 ## For the accountant to approve in the phase 1 rules
 

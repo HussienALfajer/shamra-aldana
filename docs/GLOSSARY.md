@@ -24,13 +24,22 @@ One term per concept. Use the Arabic in everything users see and the code name i
 | سقف الدين / مهلة | debt limit / term | `debt_limit`, `term_days` | One limit, in USD |
 | أعمار الديون | debt ageing | `debt_ageing` | |
 | نشرة سعر الصرف | exchange-rate bulletin | `rate_bulletin` | Buy and sell, time, who |
+| سعر الشراء / سعر المبيع | buy rate / sell rate | `buy_rate`, `sell_rate` | SYP we pay for a dollar we take / charge for a dollar we give |
+| معادل | equivalent | `usd_equivalent`, `syp_equivalent` | The value of an amount in the other currency, stored with the operation |
+| صرف عملة | currency exchange | `currency_exchange` | The company's own SYP into USD or back |
 | فرق محقق / غير محقق | realised / unrealised exchange difference | `realised_fx`, `unrealised_fx` | |
 | الليرة القديمة / الجديدة | old / new lira | `SYP_OLD`, `SYP` | 100 old = 1 new |
 | صندوق | cash box | `cash_box` | A shop, the safe, a bank, a van |
 | وردية | shift | `shift` | One person, one cash box |
+| فروقات صندوق بانتظار القرار | cash differences awaiting a decision | `pending_cash_difference` | From a count or a transfer, until the manager decides |
+| عجز الصندوق وزيادته | cash shortage and surplus | `cash_shortage_surplus` | The part the company takes on itself |
+| أموال في الطريق بين الصناديق | cash in transit between boxes | `cash_in_transit` | Sent, not yet confirmed by the receiver |
+| خصم تقريب / إضافة تقريب | rounding discount / addition | `rounding_difference` | A small difference when the money is taken, below a set limit |
 | عهدة | custody | `custody` | Goods or cash someone answers for |
 | عربون | deposit | `deposit` | A liability until delivery |
 | برسم التحصيل | under collection | `under_collection` | A cheque not cashed yet |
+| حوالات بانتظار الوصول | transfers awaiting arrival | `pending_transfer` | Not yet seen in our account |
+| شيكات أصدرناها ولم تُصرف | cheques issued, not cashed | `issued_cheque` | Written by us, not paid by the bank yet |
 | مستودع | warehouse | `warehouse` | A van is one too |
 | جرد | stock count | `stock_count` | |
 | تكلفة مؤقتة | provisional cost | `provisional_cost` | Used when something is sold before its purchase is entered |

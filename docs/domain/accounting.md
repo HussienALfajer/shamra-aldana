@@ -1,6 +1,6 @@
 # Accounting rules
 
-Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), where stock and cost are written and the other three parts follow.
+Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), where stock and cost, and currencies and cash, are written; the other two parts follow.
 
 ## Entries
 
@@ -15,6 +15,7 @@ Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; 
 - USD is the working assumption for measuring profit (Q-2). Why it matters: a phone cost 100 USD and is sold for the SYP equal of 100 USD after the rate has risen. In SYP it looks like a profit; the real profit is zero.
 - The rate comes from the bulletin: buy and sell, date, time and who entered it, with a warning when it is old or odd (CSH-07).
 - **Realised** exchange difference: when a debt is settled at another rate. **Unrealised**: when debts and cash boxes are revalued at period end. Each has its own account (ACC-06).
+- One rate gives both equivalents: the sell rate of the bulletin at the time of the operation (CC-03, Q-17). If money changed hands at another rate, that rate is stored too, and the difference is a realised exchange difference.
 - Goods are never revalued when the rate changes. This agrees with IAS 21.
 - Old lira: 100 old = 1 new. The original amount is kept beside the converted one.
 
@@ -39,7 +40,7 @@ Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; 
 
 ## Cash shifts
 
-At closing, the counted cash is compared with the expected amount, per currency. The difference goes to the employee's account, or to an expense with approval (CSH-03).
+At closing, the cashier counts before seeing the expected amount, and the two are compared per currency (CC-12). The difference waits for the manager's decision. It then goes to the employee's account, or to an expense with approval (CSH-03).
 
 ## Closing
 
