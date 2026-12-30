@@ -14,19 +14,20 @@ Updated 2026-12-30.
 | Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 2, part 4: closing and partners | [phase-1-rules.md](domain/phase-1-rules.md), CP-01 to CP-22. The owner agreed 2026-12-29. Waiting for the accountant's signature |
 | Preparation step 3, the architecture decision | Done 2026-12-30: [ARCHITECTURE.md](ARCHITECTURE.md), D-25 |
-| **Next: preparation step 4, the design system and the main screens** | Not started |
+| Preparation step 4, the design system | Done: look "ب" (D-35), written in [design/system.md](design/system.md) |
+| **Next: preparation step 5, the first thin slice** | Not started. It begins with its spec and the drawing of its screens (D-36) |
 
 ## Preparation
 
-The plan requires written business rules and approved main screens before coding. Steps 1, 3, 5 and 6 were added on 2026-12-29 because nothing can be built or checked without them.
+The plan requires written business rules and an approved design system before coding; each screen is then drawn and approved with its spec (D-36). Steps 1, 3, 5 and 6 were added on 2026-12-29 because nothing can be built or checked without them.
 
 | # | Step | Result | Done when | Where | Model, effort |
 | :- | :- | :- | :- | :- | :- |
 | 1 | GitHub repository | These documents on `main` | A cloud session can read `CLAUDE.md` | Computer | Done |
 | 2 | Phase 1 business rules | `docs/domain/phase-1-rules.md`: each rule with a worked example in numbers | The owner agrees, and the accountant has signed the cost, exchange, closing and partner examples | Computer, conversation with the owner | Opus 5.6, high |
 | 3 | Architecture decision | `docs/ARCHITECTURE.md` rewritten, decision recorded | The offline question is answered and tried in a throwaway test | Computer | Done |
-| 4 | Design system, then the main screens on sample data | `docs/design/system.md`, then `docs/design/screens/` | The owner has chosen one look out of two or three tried on the cashier screen, and it is written down as the design system. Then the owner approves cashier, wholesale invoice, stock receipt, cash shift, customer statement and manager summary, all built from it | Computer | Opus 5.6, medium |
-| 5 | First thin slice | Buy one phone by IMEI, sell it for cash with the internet cut, sync, and see the entry in the trial balance | The owner has tried it, and it passes on a clean machine | Computer | Opus 5.6, high |
+| 4 | Design system | `docs/design/system.md` with its tokens, components and page | The owner has chosen one look out of three tried on the cashier screen, and it is written down as the design system | Computer | Done |
+| 5 | First thin slice | Its spec and its screens first (D-36). Then buy one phone by IMEI, sell it for cash with the internet cut, sync, and see the entry in the trial balance | The owner has tried it, and it passes on a clean machine | Computer | Opus 5.6, high |
 | 6 | Safety net | `scripts/check.sh` with the real tests in the existing CI job, a `verify` skill that uses the real app, automatic merging of code | A deliberately broken entry is caught without a person looking | Computer | Opus 5.6, high |
 | 7 | Cloud Project | Instructions from `docs/cloud/project-instructions.md` | One real slice arrives as a green pull request | Cloud | Opus 5.6, medium |
 
