@@ -16,45 +16,59 @@
   --line: color-mix(in srgb, var(--brand) 14%, #fff);
   --shadow: 0 10px 28px color-mix(in srgb, var(--brand) 18%, transparent);
 
+  /* A thin layer laid over whatever is under the pointer or pressed, so no component picks a hover colour of its own */
+  --hover: color-mix(in srgb, var(--brand) 8%, transparent);
+  --pressed: color-mix(in srgb, var(--brand) 16%, transparent);
+
   /* 3. The same for every company */
   --card: #FFFFFF;
   --ink: #17204A;
   --mute: #535C80;
-  --field-line: #7B86AE;
-  --bad: #B3261E;        --bad-soft: #FBE4E2;
+  --field-line: #80869A;
+  --bad: #B3261E;        --bad-soft: #FBE4E2;   --on-bad: #FFFFFF;
   --good: #0B6B43;       --good-soft: #DDF1E8;
   --warn: #6B4E00;       --warn-soft: #FFF4C9;
   --wait: #5B3FA8;       --wait-soft: #ECE6FA; /* saved here, not sent yet */
-  --off: #DDE2F0;        --on-off: #5A6282;
+  --off: #E1E3E8;        --on-off: #585D6C;
   --focus: var(--brand);
+  --hover-fill: rgb(0 0 0 / .16);  --pressed-fill: rgb(0 0 0 / .3);   /* the same layer over a filled colour */
+  --hover-bad: color-mix(in srgb, var(--bad) 9%, transparent);  --pressed-bad: color-mix(in srgb, var(--bad) 18%, transparent);
+  --scrim: color-mix(in srgb, var(--ink) 45%, transparent);           /* behind a dialog */
 
   /* Type: size/line height. Nothing is smaller than 12px. */
+  --t-count: 12px/20px var(--font);
   --t-note: 12px/1.5 var(--font);
   --t-small: 13px/1.5 var(--font);
   --t-body: 14px/1.5 var(--font);
   --t-lead: 16px/1.5 var(--font);
   --t-title: 21px/1.4 var(--font);
   --t-figure: 26px/1.35 var(--font);
+  --t-change: 32px/1.35 var(--font);
   --t-due: 54px/1.3 var(--font);
 
   /* Space: 4, 8, 12, 16, 24, 32 */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s6: 24px; --s8: 32px;
 
   /* Corners: the larger the box, the rounder */
-  --r-chip: 8px; --r-field: 14px; --r-row: 16px; --r-card: 22px; --r-pill: 999px;
+  --r-chip: 8px; --r-inner: 11px; --r-field: 14px; --r-row: 16px; --r-card: 22px; --r-tile: 24px; --r-pill: 999px;
 
   /* Sizes and motion change with the surface, below */
-  --control: 40px; --row: 30px; --press: 0px; /* --press: the smallest thing a finger may have to hit */
+  --control: 40px; --row: 30px; --touch: 0px; /* --touch: the smallest thing a finger may have to hit */
   --row-text: 14px;
-  --fast: 100ms; --slow: 100ms; --stagger: 0ms; --rise: 0px;
+  --icon: 20px; --stroke: 1.7; /* Solar draws at 24 with 1.5; at 20 that is too thin beside the text */
+  --fast: 100ms; --slow: 100ms; --stagger: 0ms; --rise: 0px; --lift: 0px;
+  --tip-wait: 500ms; --spin: .8s; --pulse: 1.4s;
   --ease: cubic-bezier(.22, .8, .2, 1);
 }
 
 /* Office and accounting is the default. The other surfaces: */
-[data-surface=till]    { --control: 50px; --row: 76px; --row-text: 16px; --fast: 80ms; --slow: 80ms; }
-[data-surface=manager] { --control: 48px; --row: 48px; --press: 44px; --fast: 150ms; --slow: 250ms; --stagger: 30ms; --rise: 8px; }
-[data-surface=app]     { --control: 48px; --row: 56px; --press: 44px; --fast: 200ms; --slow: 420ms; --stagger: 45ms; --rise: 22px; }
+[data-surface=till]    { --control: 50px; --row: 76px; --row-text: 16px; --icon: 24px; --stroke: 1.5; --fast: 80ms; --slow: 80ms; }
+[data-surface=manager] { --control: 48px; --row: 48px; --touch: 44px; --icon: 24px; --stroke: 1.5; --fast: 150ms; --slow: 250ms; --stagger: 30ms; --rise: 8px; }
+[data-surface=app]     { --control: 48px; --row: 56px; --touch: 44px; --icon: 24px; --stroke: 1.5; --lift: -4px; --fast: 200ms; --slow: 420ms; --stagger: 45ms; --rise: 22px; }
+
+/* A finger instead of a mouse, on any surface */
+@media (pointer: coarse) { :root { --touch: 44px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  :root, [data-surface] { --fast: 0ms; --slow: 0ms; --stagger: 0ms; --rise: 0px; }
+  :root, [data-surface] { --fast: 0ms; --slow: 0ms; --stagger: 0ms; --rise: 0px; --lift: 0px; }
 }
