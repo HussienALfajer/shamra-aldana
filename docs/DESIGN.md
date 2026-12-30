@@ -1,6 +1,6 @@
 # Design
 
-**State:** the direction and the brand colours are approved (D-34). Three looks are drawn in [design/looks/index.html](design/looks/index.html) and wait for the owner's choice. The fonts, the component library and the main screens come after it. The main screens are designed on sample data and approved by the owner before they are coded.
+**State:** the design system is written: [design/system.md](design/system.md), look "ب" (D-35). Its values are in `design/tokens.css`, its components in `design/components.css`, and [design/system.html](design/system.html) shows every component in every state. No screen is approved yet: each one is drawn with the spec of its feature (D-36). [design/looks/index.html](design/looks/index.html) keeps the three looks the owner chose from.
 
 ## Fixed by the owner's decisions
 
@@ -28,21 +28,12 @@
 
 Every screen covers these states before it counts as done: empty, loading, error, no permission, offline, waiting to sync, and very long names or amounts. An error says what to do next. Anything offline or pending says so in words, not only with a colour.
 
-## Decided with the design system (preparation step 4)
+## Changing the design system
 
-- Look and feel, colours, fonts and the component library
-- Latin or Arabic-Indic digits, and how large SYP amounts are shortened, if at all
-- Light only, or light and dark
-
-## How the design system gets decided
-
-1. The owner gives what exists: a logo or colours, and two or three apps they like or dislike, with the reason. A temporary identity is fine (Q-8).
-2. Two or three clearly different looks are drawn on one real screen, the cashier, with the same Arabic sample data. Not on a page of buttons: a look is judged in use.
-3. The owner picks one. It is written in `docs/design/system.md`: colours, type, spacing, sizes, the states of every component, and how amounts and currencies are shown. Every value is a named token, because identity comes from settings (SAA-01) and another company replaces only the tokens.
-4. The components are built once in the chosen technology during the first slice. After that a screen uses them, and a new component needs a reason.
+A screen uses the tokens and components as they are. A new component, or a new state of one, needs a reason; it is added to `design/components.css`, `design/system.html` and `design/system.md` in the same pull request as the screen that needs it. The components are built once in React during the first slice.
 
 ## How a screen gets approved
 
-1. Draw it as an HTML page with realistic Arabic sample data: long names, two currencies, a customer over the limit. Save it in `docs/design/screens/`.
+1. Draw it once the rules and examples of its spec are agreed, from `design/tokens.css` and `design/components.css`, as an HTML page with realistic Arabic sample data: long names, two currencies, a customer over the limit. Save it in `docs/design/screens/`.
 2. Look at it rendered on the device it is meant for, then have the `critic` agent review it. Two rounds at most.
-3. The owner approves it. From then on that file is the reference for the build, and any difference is a finding.
+3. Where the drawing shows that a rule is missing or wrong, correct the spec. The owner approves the spec and the drawing together. From then on that file is the reference for the build, and any difference is a finding.

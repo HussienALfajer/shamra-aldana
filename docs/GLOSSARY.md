@@ -25,6 +25,9 @@ One term per concept. Use the Arabic in everything users see and the code name i
 | مقاصة | offset | `offset` | What a dealer owes us against what we owe them; no cash moves |
 | دفعة على الحساب | payment on account | `payment_on_account` | Paid beyond the debts; waits for the next invoice. Not a deposit |
 | فاتورة معلّقة | held invoice | `held_invoice` | Not a sale yet; moves nothing |
+| مسودة / مرحّلة / ملغاة | draft / posted / cancelled | `draft`, `posted`, `cancelled` | States of a record. A cancelled one stays visible |
+| تنتظر الإرسال | waiting to sync | `pending_sync` | Saved in the shop, not on the server yet |
+| متأخر | overdue | `overdue` | Past the customer's term (SD-16) |
 | إلغاء فاتورة | invoice cancellation | `invoice_cancellation` | A reversal for an entry mistake only. Goods that come back are a return |
 | إيراد عربون محتفظ به | deposits kept | `deposit_kept` | A deposit the manager decides to keep |
 | إيراد ديون مشطوبة حُصِّلت | bad debts recovered | `bad_debt_recovered` | Paid after the write-off |

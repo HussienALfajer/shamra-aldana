@@ -9,7 +9,7 @@ No process guarantees zero errors. This one makes an error in money or stock har
 | Step | What happens | Who decides |
 | :- | :- | :- |
 | 1. Spec | `/spec DEB-04 DEB-11`: Claude interviews the owner in Arabic, then writes `docs/specs/<id>-<name>.md` with rules, worked examples in numbers and acceptance tests | Owner approves the examples |
-| 2. Screen, if there is one | An HTML page with realistic Arabic data, seen rendered | Owner approves the look |
+| 2. Screen, if there is one | Drawn from the design system with realistic Arabic data and seen rendered. What the drawing shows to be missing is corrected in the spec (D-36) | Owner approves spec and drawing together |
 | 3. Build | A **fresh session**: `/slice docs/specs/<file>`. Acceptance tests are written and committed first, then the code | Claude |
 | 4. Check | `scripts/check.sh`, then the `verify` skill uses the real app like a person | Machine |
 | 5. Review | `/code-review medium` by an agent that did not write the code. One round | Claude fixes what is real |
