@@ -1,6 +1,6 @@
 # Design
 
-**State:** the design system is written: [design/system.md](design/system.md), look "ب" (D-35). Its values are in `design/tokens.css`, its components in `design/components.css`, and [design/system.html](design/system.html) shows every component in every state. No screen is approved yet: each one is drawn with the spec of its feature (D-36). [design/looks/index.html](design/looks/index.html) keeps the three looks the owner chose from.
+**State:** the design system is written: [design/system.md](design/system.md), look "ب" (D-35). Icons are Solar (D-37), and the pointer has one system for every component (D-38). Its values are in `design/tokens.css`, its components in `design/components.css`, and [design/system.html](design/system.html) shows every component in every state. No screen is approved yet: each one is drawn with the spec of its feature (D-36). [design/looks/index.html](design/looks/index.html) keeps the three looks the owner chose from.
 
 ## Fixed by the owner's decisions
 
