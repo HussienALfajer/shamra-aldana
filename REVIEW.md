@@ -23,6 +23,10 @@ The product keeps a company's money, stock and debts. A wrong number is worse th
 
 Everything else is a nit. Leave out style, naming and anything CI already checks.
 
+## Visible changes
+
+Follow [D-43](docs/design-workflow.md). Check for a dated journey approval before final specification approval, the correct reference revision, explicit coding permission and evidence from supported devices. Flag unapproved changes to an earlier journey, gaps in error or recovery behavior and shared changes without regression evidence. A direction study is never evidence of screen approval.
+
 ## Evidence
 
 Each finding gives the file and line, and an example with numbers or steps that shows the wrong result. If you cannot build one, do not report it.

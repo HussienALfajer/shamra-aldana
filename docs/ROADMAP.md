@@ -2,7 +2,7 @@
 
 **31 December 2026 · Planning only.** The owner approved commerce first, four phases and a joint launch across customer channels (D-39 to D-42). No product code, deployment or platform approval exists. Implementation awaits a separate instruction from the owner, even after a specification is accepted.
 
-**Next: visual direction.** Begin with a blank brief. No visual choices or screens have been approved. The owner has postponed the detailed store, inventory and wallet rules interview. Keep [open decisions](OPEN-QUESTIONS.md) pending until that discussion resumes. No product implementation is authorized.
+**Next, only when authorized:** start the independent brief under the [approved workflow](design-workflow.md) (D-43). No design or coding has started. The detailed interviews for store, inventory and wallet rules remain deferred. Keep [open decisions](OPEN-QUESTIONS.md) pending.
 
 ## Deliveries and evidence
 
@@ -24,8 +24,8 @@ The next operational phase follows the previous acceptance gate. Late legacy bac
 | 1 · Repository | Public repository, document checks and review process (D-26, D-27) | Established 29 December 2026 |
 | 2 · Rules | [99 numbered examples and rules](domain/phase-1-rules.md) in four groups, SC-01–25, CC-01–27, SD-01–25, CP-01–22 | Owner agreed on 29 December. Accountant signatures outstanding. [Commerce documents](launch-plan.md) identify new proposals to review |
 | 3 · Technology | [Architecture](ARCHITECTURE.md), including the external throwaway offline trial (D-25) | Chosen 30 December. Phone performance, hosting and provider evidence remain open |
-| 4 · Design | Define the visual brief with the owner | Next. No direction selected |
-| 5 · First end-to-end operation | Proposed first specification below, followed by its drawing and owner review | Deferred. Build on hold |
+| 4 · Design | Independent brief, limited interactive comparisons, owner selection and minimum shared foundations. Final screens belong to their feature journeys | Method approved. Awaiting permission to start design |
+| 5 · First end-to-end operation | Interview, clickable journey if visible, owner approval, final specification and separate owner approval | Deferred. Coding requires its own permission |
 | 6 · Automated checks | Real tests in CI, verification using the application, deliberate faults caught on a clean machine | Future. Only the document check exists. Code merge policy follows D-27 |
 | 7 · Cloud Project | [Project instructions](cloud/project-instructions.md) and one reviewed slice through CI | Future, after step 6 |
 

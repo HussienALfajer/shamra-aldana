@@ -4,7 +4,7 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 
 **Commerce first (D-39 to D-42).** Phase 1 planning covers the site, PWA, both Android distributions, iPhone, driver app, wholesale, wallet, airtime and games together. The complete ERP follows in phase 2, vans in phase 3 and expansion in phase 4. All customer channels must support the same services. If a route cannot be approved, bring the gap to the owner.
 
-**Documentation only until the owner explicitly requests implementation.** This takes precedence over any build handoff below. Approval of a plan or spec does not start programming or deployment.
+**Documentation only (D-42, D-43).** Design, coding and publication each require separate explicit authorization. This takes precedence over any handoff below. Approval of a method, journey or specification does not grant those permissions.
 
 **State: planning only.** The technology is chosen (D-25), but there is no code and no test command yet. Do not write as if they exist. The only check is `node scripts/check-docs.mjs` (links, IDs, features against the plan page, nothing private); GitHub runs it on every pull request. The next step is at the top of `docs/ROADMAP.md`.
 
@@ -13,7 +13,7 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 - The owner speaks Arabic. Chat, questions, reports, plan steps, session titles and everything shown in the app are in Arabic. The owner's personal instructions do not load in cloud sessions, so this line is the only place that says it there.
 - Everything stored in the repository is in English: docs, specs, code, commits, pull requests. Text the product shows to its users is Arabic, using the terms in `docs/GLOSSARY.md`.
 
-**Current priority.** Start future visual work from a blank brief. Use only visual references the owner provides or approves for that work. The detailed interviews on store, inventory and wallet operations are paused.
+**Current priority.** Wait for permission to begin an independent visual brief. Follow `docs/design-workflow.md`. Approve each complete clickable journey before finalizing the specification, then obtain separate specification approval. Preserve dated references, document shared changes and verify the implemented journey. Detailed store, inventory and wallet interviews are paused.
 
 ## Where to look
 

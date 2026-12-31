@@ -6,21 +6,22 @@ No process guarantees zero errors. This one makes an error in money or stock har
 
 ## Current boundary
 
-D-42 pauses product implementation until the owner expressly starts it. Treat build instructions here and in the project skills as future steps. Visual direction is the next discussion. The proposed store allocation specification waits until the owner resumes the operating rules review. Keep the 99 existing rules in their original file. Extend commerce planning in the [domain documents linked from the launch plan](launch-plan.md) and track unapproved decisions explicitly. Do not treat phase planning or a screen approval as a build request.
+D-42 and D-43 allow documentation only at present. Follow the [design and specification workflow](design-workflow.md). Design, coding and publication each need independent authorization. The operating interviews and allocation specification are deferred. Preserve existing financial examples and distinguish proposals from approved rules.
 
 ## The loop
 
 | Step | What happens | Who decides |
 | :- | :- | :- |
-| 1. Spec | `/spec DEB-04 DEB-11`: Claude interviews the owner in Arabic, then writes `docs/specs/<id>-<name>.md` with rules, worked examples in numbers and acceptance tests | Owner approves the examples |
-| 2. Screen, if there is one | Review the proposed screen with realistic Arabic sample data. Record any missing states, permissions or business rules in the spec | Owner approves spec and drawing together |
-| 3. Build | A **fresh session**: `/slice docs/specs/<file>`. Acceptance tests are written and committed first, then the code | Claude |
-| 4. Check | `scripts/check.sh`, then the `verify` skill uses the real app like a person | Machine |
-| 5. Review | `/code-review medium` by an agent that did not write the code. One round | Claude fixes what is real |
-| 6. Pull request | CI repeats the checks on a clean machine | Machine |
-| 7. Merge | Documents merge by themselves when the checks pass. Code waits for the owner until preparation step 6; see [Automatic merging](#automatic-merging) | Machine, or the owner |
+| 1. Interview | Identify the journey, roles, constraints, examples and open decisions. Check design authorization before drawing | Owner confirms scope |
+| 2. Journey | For visible work, present the connected clickable flow, including exceptions and recovery. Preserve a dated reference and revision history | Owner approves the whole journey |
+| 3. Specification | Finalize data, interfaces, business effects, acceptance tests and slices in `docs/specs/`. Link the approved revision or explain why nothing visible changes | Owner approves the written specification separately |
+| 4. Build | After explicit coding permission, use a fresh session per slice. Commit acceptance tests first | Owner authorizes implementation |
+| 5. Check | Run relevant tests. Verify the running journey against the approved reference on supported devices and document gaps | Automated checks and visual inspection |
+| 6. Review | Independent review of the implementation, evidence and shared changes | Resolve deviations or seek renewed approval |
+| 7. Pull request | CI repeats checks on a clean machine | Machine |
+| 8. Merge | Follow the existing merge policy below. Publication needs separate permission | D-27 |
 
-For code, steps 4 and 6 do not work until preparation step 6 in [ROADMAP.md](ROADMAP.md) is done; for documents, `scripts/check-docs.mjs` already runs. Until then the only code is the first thin slice (step 5); everything else is specs, documents and designs.
+The document check is available now. After coding permission, only the first slice may run its tests directly before preparation step 6 establishes the full verification process.
 
 **Size of a slice.** One thing a person can do from start to finish, with its entry, stock movement and screen. If the spec needs more than about ten acceptance tests, split it.
 

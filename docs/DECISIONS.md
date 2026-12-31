@@ -2,7 +2,7 @@
 
 What the owner decided and what it means for the system. **Approved** means the owner said yes; do not reopen it without a new reason. **Proposed** still needs their word. Add new decisions at the end with the next number; when one is replaced, keep it and mark it so.
 
-**Current baseline: D-39 to D-42 (2026-12-31).** Earlier rows preserve their historical phase numbers. For the current sequence use the [four-phase roadmap](ROADMAP.md).
+**Current baseline: D-39 to D-43 (2026-12-31).** Earlier rows preserve their historical phase numbers. For the current sequence use the [four-phase roadmap](ROADMAP.md).
 
 The plan and all its features were approved on 2026-12-28. The accounting changes (D-07 to D-09, D-20) were approved on 2026-12-29.
 
@@ -45,10 +45,11 @@ The plan and all its features were approved on 2026-12-28. The accounting change
 | D-40 | Accounting begins with commerce | 2026-12-31. The new system records its own stock, ledger, money, credit and wallet from the first operation. Al-Ameen and Al-Idari continue existing business through phase 2 migration and the matched parallel month. Full partner accounting and the offline till move to phase 2. Revises timing in D-03, D-04 and D-10. Preserve D-07 to D-09, D-11 and the numbered financial rules, including pending reviews | Approved |
 | D-41 | All customer services on every customer channel | 2026-12-31. Site, PWA, direct Android, Google Play and iPhone launch together with retail, wholesale, delivery, wallet, airtime, game credit and cards. Driver workflows ship alongside them under their own permissions. Replaces staggered publication and channel exclusions in D-05 and D-15. Keep the technology and two Android distributions in D-25. Require a compliant path for each service. Any reduction goes back to the owner | Approved as a requirement. No platform approval implied |
 | D-42 | Documentation only | 2026-12-31. Revise the plan now. Product implementation waits for a new explicit instruction from the owner. Specification sign-off, checks or an approved phase do not authorize coding or deployment | Approved |
+| D-43 | Design and approval workflow | Adopt the [workflow](design-workflow.md) only. Establish an independent direction, grow shared foundations as needed, review the complete clickable journey before finalizing each visible specification, preserve dated versions and verify the running result across devices. The owner approves the journey and then the specification. Wait for explicit, separate authorization before design, coding and publication. Operating interviews remain deferred | Method approved. No visual choices approved |
 
 ## Reading the record after the change
 
-D-39 through D-42 take precedence only on the points above. All unaffected decisions and their original status stand, including the conditions on external sales, the public repository and review workflow. A proposed control, provider capability or accounting treatment in a planning document is not a new approval. Use the [current schedule](ROADMAP.md) and [policy review](domain/channels-and-app-stores.md) for present scope.
+D-39 through D-43 take precedence only on the points above. All unaffected decisions and their original status stand, including the conditions on external sales, the public repository and review workflow. A proposed control, provider capability or accounting treatment in a planning document is not a new approval. Use the [current schedule](ROADMAP.md) and [policy review](domain/channels-and-app-stores.md) for present scope.
 
 ## Why a separate copy per company
 

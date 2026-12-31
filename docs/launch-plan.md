@@ -2,6 +2,10 @@
 
 **Phase 1 · 128 features · no implementation or release authorization.** D-39 to D-42 establish the scope. Assignment to batches, example controls and tests are a proposed delivery plan. Every release check below is pending. See the [roadmap](ROADMAP.md), [feature definitions](features/README.md) and [open decisions](OPEN-QUESTIONS.md).
 
+## Design evidence for each visible delivery
+
+Follow [D-43](design-workflow.md) across the batches. Track the approved journey and specification revisions, shared changes and verification results by device. Revisit affected journeys when later batches change them. Include exceptions and recovery in 1F. Approval of the rollout does not authorize design, coding or publication.
+
 ## Six internal milestones, one commercial release
 
 | Batch | Demonstration | Readiness evidence |

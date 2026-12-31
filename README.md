@@ -2,7 +2,7 @@
 
 A commerce platform and ERP for a Syrian mobile-phone business. The first release brings the store, customer and driver apps, wholesale, wallet, mobile airtime and game services together.
 
-**Documentation stage.** The next discussion is the visual direction. No design has been selected. Detailed store, inventory and wallet interviews are deferred. The owner approved the four-phase plan. Product development and deployment each require separate authorization. No application, production database or provider integration is present.
+**Documentation stage.** The owner approved the four-phase plan and [design and specification workflow](docs/design-workflow.md). No visual direction has been selected. Design, implementation and publication each await separate permission. Detailed store, inventory and wallet interviews remain deferred. No application, production database or provider integration is present.
 
 ## Where to start
 

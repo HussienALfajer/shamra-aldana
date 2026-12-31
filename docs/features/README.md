@@ -4,7 +4,7 @@
 
 The owner approved the Arabic wording on the plan page, [feature-map/index.html](../../feature-map/index.html). These files are its English translation. If the two disagree, the plan page wins: fix the file here.
 
-A row says **what** was approved, not how it behaves in detail. The behaviour is written in a spec before the feature is built (see [WORKING-WITH-CLAUDE.md](../WORKING-WITH-CLAUDE.md)). What each phase must prove is in [ROADMAP.md](../ROADMAP.md).
+A row says **what** was approved, not how it behaves in detail. For visible features the owner approves a [clickable journey](../design-workflow.md) first. The behaviour is then finalized in a spec and approved separately before the feature is built (see [WORKING-WITH-CLAUDE.md](../WORKING-WITH-CLAUDE.md)). What each phase must prove is in [ROADMAP.md](../ROADMAP.md).
 
 | Code | Module | Arabic name | P1 | P2 | P3 | P4 | Retired slot | All |
 | :- | :- | :- | -: | -: | -: | -: | -: | -: |
