@@ -2,7 +2,7 @@
 
 A digital section connected to Jineet (جنيت) through the API the owner already has.
 
-## Phase 3
+## Phase 1
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |
@@ -18,14 +18,14 @@ A digital section connected to Jineet (جنيت) through the API the owner alrea
 | TOP-10 | Automatic refund | Only when the failure is confirmed | إرجاع تلقائي |
 | TOP-11 | No duplicates | A unique number per request however many times the customer presses | منع التكرار |
 | TOP-12 | Balance with the provider | A warning before it runs out, and sales stop when it does | رصيدك لدى المزوّد |
-| TOP-13 | Selling at the cashier | The same service in the shop | بيع من الكاشير |
+| TOP-13 | Selling at the cashier | Online counter service in phase 1, integrated with the complete till in phase 2 | بيع من الكاشير |
 | TOP-14 | Daily reconciliation | Our log compared with the provider's log | مطابقة يومية |
 | TOP-15 | Anti-fraud limits | A daily cap and a delay for new accounts | حدود ضد الاحتيال |
 | TOP-17 | Reseller accounts | Dealers who sell top-ups from their balance with the company | حسابات موزعين |
 | TOP-18 | Jineet integration | In a separate unit, so another provider can be added without changing the store | ربط جنيت |
 | TOP-19 | Price follows the exchange rate | The top-up price is computed from its cost and the rate right before payment | سعر يتبع الصرف |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

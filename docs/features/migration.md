@@ -2,7 +2,7 @@
 
 Works on a copy of the data; the two original programs are never touched.
 
-## Phase 1
+## Phase 2
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

@@ -9,7 +9,7 @@ Polish: $ARGUMENTS
 The first version exists and works. This round is spent looking at it, not rebuilding it. Whatever nobody criticises stays as it was: facts, data, wording the owner approved and working behaviour do not change.
 
 1. **Render it.** Open the real thing and take screenshots: every size it is used at, light and dark where it has both, right-to-left for Arabic, and the states that matter (empty, error, long content). For a document, the rendered document. Judge from these, not from the code.
-2. **Say what it is judged on**, five lines at most: the owner's words in this conversation first, then the project's design system and the spec or drawing it was built from, then who uses it and on what device.
+2. **Say what it is judged on**, five lines at most: the owner's words in this conversation first, then the approved brief, spec or drawing when one exists, then who uses it and on what device.
 3. **Fresh eyes.** Start the `critic` agent with the screenshot paths, what the work is for, and the list from step 2. Do not give it your own opinion of the work or what you plan to change.
 4. **Fix what is real.** Check each finding yourself before acting on it. Fix the real ones, worst first; say in the report why you dropped the others.
 5. **Look again.** Render again and compare with step 1. A second critic round only if the first found something serious; two rounds at most.

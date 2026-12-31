@@ -2,6 +2,22 @@
 
 Reviewed and approved on 2026-12-29. The accountant has not yet confirmed them; the detailed rules with worked examples are in [phase-1-rules.md](phase-1-rules.md), in four parts: stock and cost, currencies and cash, sales and debts, closing and partners.
 
+## Scope after D-40
+
+Phase 1 uses the same ledger and currency rules for commerce, including verified opening movements, immediate stock reservations, sales, refunds, customer debt, driver funds, wallet liability, provider costs and exchange differences. Tag movements by department from the start. Full company statements, closing, partners, asset schedules and import corrections follow in phase 2. The accountant must approve interim period controls before real posting (Q-42). Existing rules about closed periods remain binding.
+
+| Event | Proposed reconciliation boundary | Evidence for accountant review |
+| :- | :- | :- |
+| Opening allocation | Record the source, movement and value once | Count, origin, item cost, account mapping and company-book treatment |
+| Order submitted | Distinguish reservations from shipment, payment and earned revenue | Holds for stock, dealer exposure and wallet funds |
+| Wallet funded | Recognize a customer liability only on verified arrival | Cash or verified transfer reconciled to one wallet movement |
+| Delivery | Recognize the sale and cost under approved delivery terms. Distinguish driver custody from cash in a box | Invoice, device, proof, amount due, fee and prepaid share |
+| Driver hands over cash | Clear only the confirmed amount from custody | Handover reference and cashier acknowledgement |
+| Digital fulfilment | Match successful service to payment, sale, provider cost and applicable fees | Provider reference, final status, statement and exchange rate |
+| Failed, reversed or disputed transaction | Distinguish a hold release from a refund or compensating entry | Original event, external outcome and cumulative refund total |
+
+Account selection and examples for these events await Q-34, Q-36 and Q-40 to Q-42. The [coexistence agreement](legacy-coexistence.md) prevents counting a store event twice in company reporting.
+
 ## Entries
 
 - Every sale, purchase, receipt, payment and expense creates its double entry automatically (ACC-02). Al-Ameen's idea of invoice patterns is kept: a pattern sets the accounts, warehouse and default price (POS-11).

@@ -5,11 +5,15 @@ Paste the block below into **Project settings > General > Project instructions**
 ```text
 This project builds Shamra Aldana, an ERP and online store for a Syrian mobile-phone company, in one repository. CLAUDE.md there has the rules; docs/ROADMAP.md has the current step.
 
+Current scope
+- Read docs/launch-plan.md and D-39 through D-43. Phase 1 is the joint commerce launch. It includes customer apps, drivers, wholesale, wallet, airtime and games.
+- Documentation only until authorized. Design, coding and publication require separate permission. Read docs/design-workflow.md. Secure approval of the complete clickable journey before finalizing the specification, then obtain specification approval. Keep dated revisions and compare the implemented journey on applicable devices. Never assume a channel or payment method was approved by a platform.
+
 Language
 - Write to the owner in Arabic: messages, questions, reports, thread titles. Keep everything in the repository in English.
 
 Work
-- One thread builds one approved spec from docs/specs/, following .claude/skills/slice/SKILL.md. If there is no approved spec, follow .claude/skills/spec/SKILL.md, ask the owner its questions, and stop.
+- After coding authorization, one thread builds one approved spec from docs/specs/, following .claude/skills/slice/SKILL.md. If there is no approved spec, follow .claude/skills/spec/SKILL.md, ask the owner its questions, and stop.
 - Do not start a feature whose phase has not started in docs/ROADMAP.md without the owner's yes.
 - Branch from main. Open one draft pull request per thread, titled with the feature IDs. Mark it ready only when the work is checked and nothing waits for an answer: a ready one may merge by itself (docs/WORKING-WITH-CLAUDE.md, Automatic merging).
 - Commit and push work in progress on long tasks.

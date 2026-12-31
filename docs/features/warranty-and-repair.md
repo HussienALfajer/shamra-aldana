@@ -1,17 +1,22 @@
 # SVC: Warranty and repair (الضمان والصيانة)
 
-A basic repair card from phase 1 so the old programs can be dropped, a full workshop later.
+Warranty starts with the store. A basic repair card from phase 2 so the old programs can be dropped, a full workshop later.
 
 ## Phase 1
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |
 | SVC-01 | Warranty on every sale | Its term shows when the IMEI or the invoice number is scanned | ضمان لكل بيع |
+
+## Phase 2
+
+| ID | Feature | Rule or detail | Arabic name |
+| :- | :- | :- | :- |
 | SVC-02 | Warranty replacement | With the piece returned to the supplier and followed up | استبدال ضمان |
 | SVC-03 | Repair card | Intake, fault, photos, cost, technician and hand-over | بطاقة صيانة |
 | SVC-07 | Repair parts | Issued from stock to the device's card, with the card's profit | قطع الصيانة |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

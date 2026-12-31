@@ -2,14 +2,16 @@
 
 ## What it is
 
-One system that replaces Al-Ameen (الأمين) and Al-Idari (الإداري) at a Syrian mobile-phone company, then adds the sales channels those programs do not have: an online store with apps, a wallet with airtime and game top-up, and an app for distribution vans.
+One system for a Syrian mobile-phone company. Its [first release](launch-plan.md) brings retail and wholesale, orders, delivery, a wallet, airtime and games to the site, installable site, Android and iPhone together. A driver app and an operations console support that release. Phase 2 completes the ERP and replaces Al-Ameen (الأمين) and Al-Idari (الإداري). Distribution vans follow in phase 3, then the workshop and expansion in phase 4.
+
+A customer keeps one identity, price eligibility, cart, order history, wallet and statement across channels. A dealer or reseller obtains additional rights after approval. Customer parity does not grant staff privileges. A blocked service follows the [publication decision](domain/channels-and-app-stores.md).
 
 It has two customers:
 
 1. **The company itself.** It must be able to drop both old programs without losing a balance, an IMEI or a year of history.
 2. **Other companies that buy a copy later.** They get the same code with their own name, look, modules and database.
 
-The first one always comes first. The first copy is sold only after the company has run on phase 1 for a full month with matching balances.
+The first one always comes first. The first copy is sold only after the company has run on the complete phase 2 ERP for a full month with matching balances.
 
 ## The company today
 
@@ -17,12 +19,14 @@ One branch, two warehouses, five cash boxes and two distribution vans, in Syria.
 
 ## Five ways it sells
 
+This is the end state. During phase 1 the [coexistence plan](domain/legacy-coexistence.md) distinguishes new commerce operations from existing retail, wholesale and van work. The counter can sell digital services online before the full offline till is delivered.
+
 | Channel | Goods come from | Money goes to | Closed |
 | :- | :- | :- | :- |
 | Retail shop | Shop warehouse | Cashier's cash box | At the end of each shift |
 | Wholesale | Main warehouse | Wholesale cash box, or the dealer's debt | When the invoice is settled |
 | Distribution van | The van's stock | Rep's custody, or the shop's debt | When the van returns |
-| Online store | Order preparation warehouse | Driver's custody, or electronic payment | When the driver hands over the money |
+| Online store | Order preparation warehouse | Driver's custody, wallet or electronic payment | When custody or electronic settlement is reconciled |
 | Airtime and games | Balance with the provider | Cash box, or the customer's wallet | When the provider confirms |
 
 ## Who uses it

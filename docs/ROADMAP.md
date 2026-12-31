@@ -1,71 +1,44 @@
 # Roadmap
 
-## Where we are
+**31 December 2026 · Planning only.** The owner approved commerce first, four phases and a joint launch across customer channels (D-39 to D-42). No product code, deployment or platform approval exists. Implementation awaits a separate instruction from the owner, even after a specification is accepted.
 
-Updated 2026-12-30.
+**Next, only when authorized:** start the independent brief under the [approved workflow](design-workflow.md) (D-43). No design or coding has started. The detailed interviews for store, inventory and wallet rules remain deferred. Keep [open decisions](OPEN-QUESTIONS.md) pending.
 
-| Step | State |
-| :- | :- |
-| Feature plan, 223 features in 5 phases | Approved by the owner 2026-12-28, accounting changes and the offset voucher (DEB-12) approved 2026-12-29 |
-| Documentation for Claude Code | Written 2026-12-29 |
-| Preparation step 1, GitHub repository | Done 2026-12-29, public. Document check, protected `main` and automatic merging of documents added the same day |
-| Preparation step 2, phase 1 business rules, part 1: stock and cost | [phase-1-rules.md](domain/phase-1-rules.md), SC-01 to SC-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| Preparation step 2, part 2: currencies and cash | [phase-1-rules.md](domain/phase-1-rules.md), CC-01 to CC-27. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| Preparation step 2, part 3: sales and debts | [phase-1-rules.md](domain/phase-1-rules.md), SD-01 to SD-25. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| Preparation step 2, part 4: closing and partners | [phase-1-rules.md](domain/phase-1-rules.md), CP-01 to CP-22. The owner agreed 2026-12-29. Waiting for the accountant's signature |
-| Preparation step 3, the architecture decision | Done 2026-12-30: [ARCHITECTURE.md](ARCHITECTURE.md), D-25 |
-| Preparation step 4, the design system | Done: look "ب" (D-35), written in [design/system.md](design/system.md) |
-| **Next: preparation step 5, the first thin slice** | Not started. It begins with its spec and the drawing of its screens (D-36) |
+## Deliveries and evidence
 
-## Preparation
+The [Arabic plan](../feature-map/index.html) is authoritative. The [index](features/README.md) assigns each of 223 permanent IDs in 19 modules once. Counts describe scope, not progress or time estimates. The allocation by ID is the working interpretation of the agreed scope.
 
-The plan requires written business rules and an approved design system before coding; each screen is then drawn and approved with its spec (D-36). Steps 1, 3, 5 and 6 were added on 2026-12-29 because nothing can be built or checked without them.
+| Phase | Features | Outcome | Evidence required to finish |
+| :- | -: | :- | :- |
+| 1 · Commerce and digital services | 128 | Site and installable site, Android direct and Play, iPhone, driver app, operations console, retail and wholesale, wallet, airtime and games | [Six internal batches and joint launch](launch-plan.md). Verify channel parity and acceptance, a real order through cash handover and a full day reconciled with Jineet |
+| 2 · Complete ERP | 52 | Remaining purchasing, imports, offline tills, company cash, closing, partners, used devices, basic repair and historical migration | Offline sale and recovery proven. Signed migration, then a month in parallel with weekly comparisons and no unexplained differences |
+| 3 · Distribution vans | 14 | Rep order, sale, return and collection offline, settlement and reports | Both vans settled daily for a week without unexplained differences |
+| 4 · Workshop and expansion | 29 | Workshop, agency tools, loyalty, payroll, advanced features and commercial rollout tools | Select and verify each addition with the owner. Demonstrate company isolation, backup, update and rollback before scaling copies |
 
-| # | Step | Result | Done when | Where | Model, effort |
-| :- | :- | :- | :- | :- | :- |
-| 1 | GitHub repository | These documents on `main` | A cloud session can read `CLAUDE.md` | Computer | Done |
-| 2 | Phase 1 business rules | `docs/domain/phase-1-rules.md`: each rule with a worked example in numbers | The owner agrees, and the accountant has signed the cost, exchange, closing and partner examples | Computer, conversation with the owner | Opus 5.6, high |
-| 3 | Architecture decision | `docs/ARCHITECTURE.md` rewritten, decision recorded | The offline question is answered and tried in a throwaway test | Computer | Done |
-| 4 | Design system | `docs/design/system.md` with its tokens, components and page | The owner has chosen one look out of three tried on the cashier screen, and it is written down as the design system | Computer | Done |
-| 5 | First thin slice | Its spec and its screens first (D-36). Then buy one phone by IMEI, sell it for cash with the internet cut, sync, and see the entry in the trial balance | The owner has tried it, and it passes on a clean machine | Computer | Opus 5.6, high |
-| 6 | Safety net | `scripts/check.sh` with the real tests in the existing CI job, a `verify` skill that uses the real app, automatic merging of code | A deliberately broken entry is caught without a person looking | Computer | Opus 5.6, high |
-| 7 | Cloud Project | Instructions from `docs/cloud/project-instructions.md` | One real slice arrives as a green pull request | Cloud | Opus 5.6, medium |
+The next operational phase follows the previous acceptance gate. Late legacy backups do not block design with invented data. Real inventory and credit require verified opening evidence. Late Jineet access blocks joint release, not independent documentation or internal trials. No automatic substitution of another phase. Only the owner can amend a gate.
 
-Step 2 has four parts: stock and cost, currencies and cash, sales and debts, closing and partners. Step 3 can start once the first two are agreed, while the accountant reviews. Step 4 comes after 3, because the component library depends on the technology. Step 7 waits for 6: without automatic checks, parallel work only produces mistakes faster.
+## Preparation and current status
 
-## Phases
+| Step | Evidence | Status |
+| :- | :- | :- |
+| 1 · Repository | Public repository, document checks and review process (D-26, D-27) | Established 29 December 2026 |
+| 2 · Rules | [99 numbered examples and rules](domain/phase-1-rules.md) in four groups, SC-01–25, CC-01–27, SD-01–25, CP-01–22 | Owner agreed on 29 December. Accountant signatures outstanding. [Commerce documents](launch-plan.md) identify new proposals to review |
+| 3 · Technology | [Architecture](ARCHITECTURE.md), including the external throwaway offline trial (D-25) | Chosen 30 December. Phone performance, hosting and provider evidence remain open |
+| 4 · Design | Independent brief, limited interactive comparisons, owner selection and minimum shared foundations. Final screens belong to their feature journeys | Method approved. Awaiting permission to start design |
+| 5 · First end-to-end operation | Interview, clickable journey if visible, owner approval, final specification and separate owner approval | Deferred. Coding requires its own permission |
+| 6 · Automated checks | Real tests in CI, verification using the application, deliberate faults caught on a clean machine | Future. Only the document check exists. Code merge policy follows D-27 |
+| 7 · Cloud Project | [Project instructions](cloud/project-instructions.md) and one reviewed slice through CI | Future, after step 6 |
 
-| Phase | Delivers | Features | Gate to the next phase |
-| :- | :- | -: | :- |
-| 1 Foundation and accounting | Stock, import, retail and wholesale, debts, cash boxes, accounting and partners, used phones, repair card; identity and modules from settings | 117 | Data migrated, then one month in parallel with matching balances |
-| 2 Online store and delivery | Site, Android app then iPhone, retail and wholesale, orders and driver | 43 | One real order from the app until its money is in the cash box |
-| 3 Wallet and top-up | Customer wallet, airtime and games at three prices | 20 | One full day in which our log matches the provider's |
-| 4 Distribution vans | Rep app: sales, orders and collection without internet | 14 | Both vans settled for a week with no unexplained difference |
-| 5 Workshop and expansion | Full workshop, agency tools, salaries, loyalty, tools to set up copies for other companies | 29 | Chosen feature by feature |
+Steps 1–6 stay local. For the existing Claude workflow use the [effort table](WORKING-WITH-CLAUDE.md), high effort for financial or offline work, medium for cloud setup. The first six steps precede cloud construction.
 
-A phase does not start before the previous gate is met, with two exceptions:
+### Proposed first specification when operational interviews resume
 
-- If the Al-Ameen and Al-Idari backups are late, the store is built on sample data.
-- If the top-up connection is late, the vans start first.
+Use an invented item and a synthetic allocation reference (INV-01, INV-02, ACC-02, ACC-04, EMP-02). Agree who authorizes it, how the legacy system excludes it and what entry the accountant expects. Show one accepted IMEI, the same request received again, a conflicting number and a failure before posting. Expect one traceable movement and balanced entry or neither. No sale, wallet funding or live data in this exercise. This is a narrow test across 1A and 1B, not approval of opening entries.
 
-The old programs never stop before migration and matching. Until phase 4, the two vans are run from the office (VAN-14).
+### Preserved ERP work
 
-## Phase 1 in three deliveries
+Phase 2 reuses the commerce records. Complete supply and import first, then till, cash and remaining debt workflows, then partners, financial statements, service and cutover. Retain the original offline test: buy a phone by IMEI, disconnect, sell for cash, print, reconnect twice and inspect one balanced entry. Verify both disk failure recovery and real equipment. Use the [migration procedure](domain/migration.md) before retiring either old system. The office runs the vans until phase 3 (VAN-14). The first external copy still waits for the full matched month under the complete ERP.
 
-The owner approved the three deliveries and that accounting entries are created automatically from the first one. The split by module below is a working proposal; it covers all 117 features.
+### Work that can overlap
 
-| Delivery | Modules (phase 1 features) | Count |
-| :- | :- | -: |
-| A. Stock and import | CAT 14, INV 9, PUR 7, IMP 6, SAA 4, EMP 6, OPS-01, OPS-03, OPS-04, and from accounting ACC-01, ACC-02, ACC-03, ACC-07 and CSH-01, CSH-06, CSH-07 | 56 |
-| B. Sales, debts and cash boxes | POS 10, DEB 8, the other 6 of CSH, CUS 2, VAN-14, OPS-05, and ACC-06, because settling in another currency cannot balance without it | 29 |
-| C. Partners, reports, repair and switch-over | The other 12 of ACC, SVC 4, REP 4, OPS-02, OPS-06, MIG 10 | 32 |
-
-Backups (OPS-02) are listed in C as a finished feature, but a daily backup must exist before the first real record is entered.
-
-## What can run in parallel
-
-Parallel work is safe only between parts that share no files and no undecided rule.
-
-- **One at a time, in order:** ledger, stock movements, costing, offline sync, permissions. Everything else stands on them.
-- **In parallel after those are merged:** product media and barcode labels, import files, printing, reports, repair card, Excel import, each on its own branch.
-- **At any time:** migration study on a copy of the old data, store page designs, checking the open facts in [OPEN-QUESTIONS.md](OPEN-QUESTIONS.md).
+Review policy, hosting, Jineet documentation and anonymized examples independently. Decide ledger, stock ownership, costing, permissions and synchronization in dependency order. Once the common contracts and verification exist, separate threads may cover media, product pages, reports and printed output where files and unresolved decisions do not overlap. The original programs stay in operation through the signed comparison.

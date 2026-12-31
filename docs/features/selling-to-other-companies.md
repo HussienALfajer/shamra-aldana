@@ -10,14 +10,9 @@ A separate copy per company from one codebase.
 | SAA-02 | Modules switched on and off | A company without vans or top-up does not see their screens | أقسام تُشغَّل وتُوقف |
 | SAA-03 | Labels and extra fields | Change per company without changing code | تسميات وحقول إضافية |
 | SAA-04 | Interface separate from logic | A completely new interface can be designed over the same system | فصل الواجهة عن المنطق |
-
-## Phase 2
-
-| ID | Feature | Rule or detail | Arabic name |
-| :- | :- | :- | :- |
 | SAA-05 | Store templates | Order of the home page and the shape of the product card | قوالب للمتجر |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

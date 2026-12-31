@@ -2,13 +2,13 @@
 
 An app for the rep and a follow-up board for management.
 
-## Phase 1
+## Phase 2
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |
 | VAN-14 | The van as a warehouse from the start | Loading and settlement from the office until the rep app arrives | السيارة كمستودع من البداية |
 
-## Phase 4
+## Phase 3
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |
@@ -25,7 +25,7 @@ An app for the rep and a follow-up board for management.
 | VAN-11 | Load and custody limit | A value of goods and cash the rep cannot exceed | سقف حمولة وعهدة |
 | VAN-15 | Rep screen | Direct sale and advance order in one place, according to the rep's permissions | شاشة المندوب |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

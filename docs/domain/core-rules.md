@@ -11,6 +11,10 @@ The owner approved eight rules that every module stands on. They matter more tha
 7. **A top-up can stay pending.** The request is not sent again before its result is known, so the company does not pay twice.
 8. **The van works without internet.** The rep sells, collects and prints within a debt limit set for offline time; operations are sent later without duplicates.
 
+## Applying the rules during transition
+
+Apply rule 2 through the [controlled allocation](legacy-coexistence.md) until the offline tills join in phase 2. The driver has delivery custody in phase 1. Vans remain under office control until phase 3. Reconcile reservations against [order rules](store-rules.md), credit against [wholesale exposure](wholesale-rules.md) and wallet holds against [posted liabilities](wallet-rules.md).
+
 ## Custody: who holds goods and money
 
 | Holder | Holds | Released when |
@@ -36,7 +40,7 @@ One limit per customer, in USD. The USD balance and the SYP balance are both mea
 
 ## Top-up states
 
-`in progress` → `succeeded` | `failed` | `needs review`. Money returns to the wallet automatically only on a confirmed `failed`. `needs review` goes to the top-up officer, who queries the provider. Selling stops when the balance with the provider runs out.
+`in progress` → `succeeded` | `failed` | `needs review`. A confirmed `failed` releases the hold or refunds the debit once according to the [settlement rules](top-up-rules.md). `needs review` goes to the top-up officer, who queries the provider. Selling stops when the balance with the provider runs out.
 
 ## Invariants to test
 

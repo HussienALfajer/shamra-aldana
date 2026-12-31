@@ -20,15 +20,10 @@ Phones, repair tools, parts, accessories and any section the company adds.
 | CAT-12 | Minimum price | A seller cannot go below it without approval | حد أدنى للسعر |
 | CAT-13 | Bulk price change | By percentage or by exchange rate, with a preview before saving | تعديل أسعار جماعي |
 | CAT-14 | Barcode | Generate and print labels; read with the camera or a scanner | باركود |
-
-## Phase 2
-
-| ID | Feature | Rule or detail | Arabic name |
-| :- | :- | :- | :- |
 | CAT-15 | Part-to-model compatibility | The customer picks their phone and sees the screens and batteries that fit | توافق القطع مع الموديلات |
 | CAT-16 | Alternative and complementary products | A case and screen protection offered with every phone | منتجات بديلة ومكملة |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

@@ -1,37 +1,39 @@
-# Channels and app stores
+# Customer channels and publication review
 
-Apple's and Google's rules were read in December 2026 from their official text. The decision always belongs to their reviewers, and the rules change: read them again before each submission.
+**D-41 · reviewed 31 December 2026.** The product requirement is full customer functionality in the same first release on the website, installed PWA, direct Android package, Google Play and iPhone. A dealer or reseller uses the same approved role everywhere. Drivers use a separate delivery app with only assigned work. A distribution channel can require a different payment mechanism. No store has accepted an app or approved a payment flow for this project.
 
-## What each build may contain
+## What counts as parity
 
-| Sold | Apple App Store | Google Play | Site and Android build from the site |
+Test discovery, eligibility, price, purchase, fulfilment, history, support and refunds for each service. Record funding and spending separately. The owner wants wallet spending on games as well as availability of the game service itself. A platform purchase alone does not demonstrate wallet parity. A browser link, hidden feature or empty screen cannot pass. If a requested path is unavailable, hold the joint release and bring the precise difference to the owner. Never quietly remove a service, disguise a product or enable unreviewed features after approval.
+
+## Official rules and unresolved classifications
+
+| Customer flow | Apple App Store | Google Play | Evidence needed |
 | :- | :- | :- | :- |
-| Phones, tools, accessories | Allowed; payment must be outside Apple's system | Allowed; payment must be outside Google's system | Allowed |
-| Wallet for buying products | No explicit ban; the reviewer decides | No explicit ban; the reviewer decides | Allowed |
-| Airtime transfer | Probably allowed as a service used outside the app; no explicit text | Probably allowed; telecom bills are exempt by the text | Allowed |
-| Game top-up and cards | Forbidden with our own wallet; Apple's payment system is required (3.1.1) | High risk of refusal; virtual currency needs Google's billing | Fully available |
-| A button to the site to buy games | Forbidden outside the US store | Forbidden except in programmes for certain countries | Not relevant |
+| Retail, wholesale physical goods and delivery | Use payment outside Apple in-app purchase under 3.1.3(e) | Play billing must not be used for physical goods and services under section 3 | Verify accepted payment and authorized dealer credit terms |
+| Merchant wallet | Evaluate funding and each redemption. The physical-goods rule alone does not authorize digital spending | Declare applicable financial features. Selling virtual currency in-app has separate billing rules | Obtain classification of cash and transfer funding, permitted destinations, local authorization and refund treatment |
+| Mobile airtime | Document where service is consumed. No blanket reseller approval inferred | Telecom bill payments fall under section 3. A prepaid recharge sold by a reseller needs separate assessment | Distinguish bills, airtime and any bundled digital benefits |
+| Genuine gift cards redeemable for digital goods or services | Apple requires in-app purchase under 3.1.1 | Google's FAQ exempts gift cards, including electronic cards, from mandatory Play billing | Establish what the issuer actually sells. Do not equate every code or direct top-up with a gift card |
+| Direct credit to a third-party player ID | 3.1.1 covers in-app digital unlocks and game currency. No general authorization established for this reseller model | Sections 2 and 5 address digital purchases and title-specific currency. The outside-use exception does not automatically cover a game accessible in a Play app | Establish the exact game, publisher rights, country, payment source, fulfilment and refund flow. Seek classification before committing |
+| External links and alternate checkout | 3.1.1(a) and 3.1.3 depend on storefront and applicable entitlements, including US-specific treatment | Sections 3, 8 and 9 describe exceptions and eligible programs | Verify eligibility, enrollment, disclosures and permitted links by market. No general external checkout assumption |
 
-So:
+Sources for the matrix: [Apple App Review Guidelines, 2.5.19, 3.1.1, 3.1.3 and 4.2.6](https://developer.apple.com/app-store/review/guidelines/), [Google Play Payments](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en), [Google Play payments FAQ](https://support.google.com/googleplay/android-developer/answer/10281818?hl=en), [financial features declaration](https://support.google.com/googleplay/android-developer/answer/13849271?hl=en) and [financial services policy](https://support.google.com/googleplay/android-developer/answer/9876821?hl=en). Re-read before each submission. Product classifications and launch controls here are planning judgments.
 
-- **Phase 2:** store and delivery in both app stores.
-- **Phase 3:** wallet and airtime added there, if accepted. Game top-up only on the site and in the full Android build (SHP-23).
-- The store builds must not contain game top-up at all, not even switched off by a setting: Apple forbids hidden features (2.3.1).
+## Channel sign-off record
 
-## iPhone in Syria
+All rows are **pending**. For every service and market record publisher, distribution track, build, checkout source, currency, fees, product rights, refund owner, policy basis and date, review result and test evidence. Keep confidential correspondence and commercial details private.
 
-Syria is not in the App Store's list of countries, so a customer needs an Apple account from another country. The site installed on the home screen is the main path for iPhone users, and the app is an addition (SHP-20).
+| Channel | Required checks |
+| :- | :- |
+| Web and installed PWA | Account and cart continuity, payment provider support, digital resale permissions, mobile performance and wallet eligibility. Verify the installed experience separately |
+| Direct Android (SHP-23) | Same service list as Play. Verify publisher, signing, installation and update path, [developer verification](https://developer.android.com/developer-verification) and market requirements |
+| Play (SHP-18) | Classify every product, declare wallet and applicable credit features, document market eligibility, complete review and test purchase and refund paths |
+| iPhone (SHP-22) | Confirm storefront and payments, supply reviewer access and explain every service including the wallet. Syria was not listed on the [Apple availability page](https://support.apple.com/en-us/118205) at review. A foreign publisher does not establish access for customers |
+| Driver (ORD-05) | Confirm distribution method, device access, proof collection and permissions. Never grant customer balances or dealer functions through the driver role |
 
-## Apps for companies that buy the system
+For other companies, keep the separate publishing account of the provider of the content under the chosen template model (Apple 4.2.6). Maintain D-06 isolation. The site and direct Android package still need rights, applicable approvals and payment support. Availability there does not determine native-app acceptance.
 
-Apple's rule 4.2.6 requires the owner of the content to publish an app built from a template. Each company publishes from its own account.
+## Existing operational decisions
 
-## WhatsApp
-
-An unofficial library, whose authors say they cannot guarantee against a ban. Few messages lower the risk but do not remove it. Therefore: a number used only for notifications and never the company's main number, a slow pace, the customer's consent, and never required for sign-in. When it stops: app notification, tracking link, or a call from an employee for new orders (CUS-07, CUS-08).
-
-## Payments
-
-- Now: on delivery, transfer with a receipt and approval, external e-wallets.
-- Sham Cash: the owner is handling the connection. It is added later without changing the store.
-- A receipt photo never creates a balance by itself; the money's arrival is matched first (TOP-07).
+- **WhatsApp (CUS-07, CUS-08).** An unofficial library can stop working. Use a separate notification number, a slow pace and customer consent. Never require WhatsApp for sign-in. Offer app notification, a private tracking link or an employee call.
+- **Payments (D-21).** Retain cash on delivery, verified transfers and supported external wallets where permitted. The owner leads Sham Cash integration. Match actual arrival before any credit. See [wallet controls](wallet-rules.md) and [release evidence](../launch-plan.md).

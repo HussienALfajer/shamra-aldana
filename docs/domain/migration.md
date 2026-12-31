@@ -4,6 +4,10 @@ Nothing has been read from the company's real data yet. Everything below comes f
 
 **Never write to the two programs.** Work on copies, on the owner's computer, in a `private-data/` folder that the owner creates when the first backup arrives and that git ignores. Claude asks before reading it. Real data does not enter the repository or a cloud session.
 
+## Transition after a live store
+
+Phase 1 uses the [coexistence plan](legacy-coexistence.md). Full MIG-01 to MIG-10 delivery remains in phase 2. Start from a protected copy of the active commerce records. Match every legacy representation of a store operation before posting historical effects. Separate historical reporting from opening entries, retain original document numbers with source and year and reconcile every pending order, reservation, dealer debt, wallet balance, provider dispute and driver custody at cutoff. Rehearse a repeated import and restoration before switching.
+
 ## Steps
 
 1. **Backup** of every year in each program, not only the current one.
@@ -12,7 +16,7 @@ Nothing has been read from the company's real data yet. Everything below comes f
 4. **Trial migration**, repeated until no unexplained difference is left (MIG-08).
 5. **Signed reconciliation**: trial balance; the balance of every customer, supplier, cash box and partner; the quantity of every item in every warehouse (MIG-07).
 6. **Real migration** after a physical stock count, outside working hours.
-7. **One month in parallel**: staff enter every operation in the old and the new system and balances are compared weekly. It doubles the work for a month, and it exposes any error.
+7. **One month in parallel**: staff compare each operation in both systems and reconcile balances weekly. Record comparison copies where necessary without issuing another shipment, charge, receipt or top-up. It doubles the work for a month, and it exposes any error.
 8. **Closing**: last comparison, then the old programs become a read-only archive.
 
 The old program is the answer key: for the same period, the new system must give the same balances, or a difference listed with its reason (MIG-07). Write that comparison as an automatic test from the first trial. Stock value and profit will differ where phones are costed by IMEI, because Al-Ameen uses one average per item.
