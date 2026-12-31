@@ -69,6 +69,17 @@ One term per concept. Use the Arabic in everything users see and the code name i
 | سائق | driver | `driver` | Delivers ready orders |
 | محصّل | collector | `collector` | Collects debts |
 | تصفية السيارة | van settlement | `van_settlement` | Daily |
+| حصة المتجر | store allocation | | Stock reserved for the online channel during coexistence |
+| حجز الكمية | stock reservation | | Units committed to a specific order until release or fulfilment |
+| عهدة السائق | driver custody | | Goods or money held for an assigned delivery until verified handover |
+| تاجر جملة | wholesale dealer | | Approved buyer with a price list and separately controlled credit |
+| موزّع شحن | top-up reseller | | Approved reseller using a funded balance |
+| الرصيد المتاح | available balance | | Spendable amount after holds and funding restrictions |
+| مبلغ محجوز | funds on hold | | Reserved pending fulfilment, failure or review |
+| يحتاج مراجعة | needs review | | Outcome unknown, query the original request |
+| شحن مباشر | direct game top-up | | Credit delivered to a specified player account |
+| بطاقة برمز | code card | | Redeemable code assigned to its buyer |
+| مطابقة يومية | daily reconciliation | | Comparison against provider activity, custody and accounting records |
 | محفظة | wallet | `wallet` | The customer's balance with the company; a liability |
 | شحن | top-up | `top_up` | Never use it for freight, which is أجور الشحن |
 | حصة الشريك | partner share | `partner_share` | With a start date |

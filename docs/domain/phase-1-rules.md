@@ -1,6 +1,8 @@
-# Phase 1 business rules
+# Stock, money, sales and closing rules
 
-The rules that money and stock follow in phase 1, each with a worked example. Four parts, one per session: stock and cost, currencies and cash, sales and debts, closing and partners. Rule numbers are permanent: use them in specs and tests. General principles are in [core-rules.md](core-rules.md) and [accounting.md](accounting.md).
+The original filename is retained for existing links. D-39 and D-40 move the complete ERP to phase 2. Apply the relevant numbered rules to commerce in phase 1 and preserve the rest for the later workflows. The original owner agreement covers the examples below. New commerce proposals in the [launch plan](../launch-plan.md) have separate review status.
+
+The financial rules each have a worked example. Four parts, one per session: stock and cost, currencies and cash, sales and debts, closing and partners. Rule numbers are permanent: use them in specs and tests. General principles are in [core-rules.md](core-rules.md) and [accounting.md](accounting.md).
 
 | Part | Rules | Owner agreed | Accountant signed |
 | :- | :- | :- | :- |
@@ -710,7 +712,7 @@ These are defaults; permissions are set per employee (EMP-01). Every approval is
 - The return period, the sale invoice, discounts, minimum price approval, and refunds in another currency or against a debt: part 3.
 - Goods a partner takes, period closing and profit per department: part 4.
 - Opening quantities and costs from the old programs: [migration.md](migration.md).
-- Reserving stock for store orders (INV-10, phase 2). The daily settlement of the vans (VAN-09, phase 4) is in [core-rules.md](core-rules.md).
+- Reserving stock for store orders (INV-10, phase 1, see [store rules](store-rules.md)). The daily settlement of the vans (VAN-09, phase 3) is in [core-rules.md](core-rules.md).
 - Screens and acceptance tests: they come in the spec of each slice.
 
 # Part 2: currencies and cash
@@ -1097,7 +1099,7 @@ At the end: Cash box, SYP: 4,200 SYP (equivalent 35.00 USD).
 
 CSH-02, VAN-14
 
-- What the rep collects is in their custody. Until the rep's app works (phase 4), the office enters it when the van returns.
+- What the rep collects is in their custody. Until the rep's app works (phase 3), the office enters it when the van returns.
 - The van box goes back to zero every day: what was handed over, the approved expenses, and a difference that waits for the manager.
 
 **Example.** The rep collected 30,000 SYP from debts, paid 1,250 for fuel and hands over 28,700. The rate is 125, and it was 125 when the debts were recorded.
@@ -1421,7 +1423,7 @@ These are defaults; permissions are set per employee (EMP-01). While the shop is
 - What a partner puts in or takes out, closing a month, and which exchange differences may be distributed: part 4.
 - Changing money for customers. It is not a service of this system.
 - Automatic connection to a bank or to Sham Cash (D-21). Until then arrival is confirmed by a person.
-- Salaries and advances to employees (EMP-05, phase 5). The rep's own app (phase 4), and the wallet of the customer (phase 3).
+- Salaries and advances to employees (EMP-05, phase 4). The rep's own app (phase 3), and the wallet of the customer (phase 1, see [wallet rules](wallet-rules.md)).
 - Opening balances from the old programs: [migration.md](migration.md).
 - Screens and acceptance tests: they come in the spec of each slice.
 
@@ -1865,7 +1867,7 @@ DEB-01, OPS-05, EMP-03 · **Owner's answer**
 
 VAN-14, DEB-01, DEB-04
 
-- Until the rep has an app (phase 4), the rep writes on numbered paper, and the office enters it when the van returns.
+- Until the rep has an app (phase 3), the rep writes on numbered paper, and the office enters it when the van returns.
 - It is entered with the date, price and rate written on the paper. The same paper number is not accepted twice.
 - A debt that goes over the limit or belongs to a late customer is recorded all the same, because the goods were delivered. It goes to the manager as in SD-17.
 
@@ -2083,7 +2085,7 @@ These are defaults; permissions are set per employee (EMP-01, EMP-08), and every
 
 ## Not in part 3
 
-- Instalments (DEB-08), payment reminders (DEB-06), quotations (POS-08) and store orders: phase 2. Collection rounds (DEB-07) and the rep's own app: phase 4. Customer rating (DEB-09): phase 5.
+- Payment reminders (DEB-06) and store orders belong to phase 1. Instalments (DEB-08) and quotations (POS-08) belong to phase 2. Collection rounds (DEB-07) and the rep's own app: phase 3. Customer rating (DEB-09): phase 4.
 - Interest or a penalty on a late debt. The system does not add any.
 - Moving a debt from one customer to another.
 - Tax on the invoice. The rate stays a setting (OPS-04, F-7).
@@ -2691,7 +2693,7 @@ These are defaults; permissions are set per employee (EMP-01), and every one of 
 - A partner who joins or leaves: at what value the goods and debts are counted for them. It needs the contract and a lawyer (Q-29).
 - The real shares, salaries and percentages. They come from the partnership contract (Q-1), and the reserve required by law from the lawyer (Q-3).
 - Computing taxes. The accountant enters the amount (CP-10, Q-28).
-- Salaries of the employees (EMP-05, phase 5). Until then a salary is an expense that the accountant enters.
+- Salaries of the employees (EMP-05, phase 4). Until then a salary is an expense that the accountant enters.
 - Budgets, consolidation of several companies and zakat: left out on purpose, see [accounting.md](accounting.md).
 - Opening balances of the partners from the old programs: [migration.md](migration.md).
 - Screens and acceptance tests: they come in the spec of each slice.

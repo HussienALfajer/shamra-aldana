@@ -4,6 +4,10 @@ How work goes from an idea to merged code. Checked against Anthropic's guidance 
 
 No process guarantees zero errors. This one makes an error in money or stock hard to write, likely to be caught by a machine, and cheap to undo.
 
+## Current boundary
+
+D-42 pauses product implementation until the owner expressly starts it. Treat build instructions here and in the project skills as future steps. The first specification covers a store allocation. Keep the 99 existing rules in their original file. Extend commerce planning in the [domain documents linked from the launch plan](launch-plan.md) and track unapproved decisions explicitly. Do not treat phase planning or a screen approval as a build request.
+
 ## The loop
 
 | Step | What happens | Who decides |
@@ -102,7 +106,7 @@ A green check means that the links, IDs and feature list are right. It does not 
 ### Contract for the safety net (preparation step 6)
 
 - `scripts/check.sh` runs on Ubuntu from a fresh clone, starts its own services, exits non-zero on failure, and takes a few minutes at most.
-- `.claude/skills/verify/SKILL.md` says how to start the app with sample data, what to click, and which screenshots prove it. It includes one sale with the network off.
+- `.claude/skills/verify/SKILL.md` says how to start the app with sample data, what to click, and which screenshots prove it. Start with a repeated allocation and a conflicting IMEI. Add checkout, custody, credit and wallet replay as those slices arrive. Include one sale with the network off when the phase 2 till is built.
 - A Stop hook runs the check in cloud sessions and gives up after three failures. The script is at the end of the "Rethinking" article below.
 - CI runs `check.sh`, which includes `check-docs.mjs`, on every pull request with no deploy secrets, in the existing `check` job that `main` already requires.
 - Code then joins the automatic merging. Ask the owner first whether the ledger, costing, permissions and migration should still wait for a yes. Also require branches to be up to date with `main`, because two changes that pass alone can break together.

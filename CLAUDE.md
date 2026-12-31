@@ -2,6 +2,10 @@
 
 ERP and online store for a Syrian mobile-phone company: stock, import, retail and wholesale, debts, cash boxes, double-entry accounting with partners, distribution vans, store with delivery, wallet and top-up. The same codebase will later be sold to other companies, one separate copy and database each.
 
+**Commerce first (D-39 to D-42).** Phase 1 planning covers the site, PWA, both Android distributions, iPhone, driver app, wholesale, wallet, airtime and games together. The complete ERP follows in phase 2, vans in phase 3 and expansion in phase 4. All customer channels must support the same services. If a route cannot be approved, bring the gap to the owner.
+
+**Documentation only until the owner explicitly requests implementation.** This takes precedence over any build handoff below. Approval of a plan or spec does not start programming or deployment.
+
 **State: planning only.** The technology is chosen (D-25), but there is no code and no test command yet. Do not write as if they exist. The only check is `node scripts/check-docs.mjs` (links, IDs, features against the plan page, nothing private); GitHub runs it on every pull request. The next step is at the top of `docs/ROADMAP.md`.
 
 ## Language
@@ -14,11 +18,15 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 | File | Read it when |
 | :- | :- |
 | `docs/ROADMAP.md` | Starting anything: current step, phases, what each must prove, what can run in parallel |
+| `docs/launch-plan.md` | First-release batches, dependencies, proof and sign-offs |
+| `docs/domain/legacy-coexistence.md` | Opening stock, credit ownership, daily matching and cutover |
+| `docs/domain/store-rules.md`, `wholesale-rules.md`, `delivery-rules.md` | Customer orders, dealer exposure and driver custody |
+| `docs/domain/wallet-rules.md`, `top-up-rules.md`, `jineet-integration.md` | Funding, digital fulfilment and provider evidence |
 | `docs/features/README.md` | You need a feature: 223 approved ones with permanent IDs, one file per module |
 | `docs/DECISIONS.md` | Before proposing a change to scope, currency, phases, channels or how the system is sold |
 | `docs/OPEN-QUESTIONS.md` | A rule is missing or a fact is unverified |
 | `docs/domain/core-rules.md` | Anything that moves stock, money or debt |
-| `docs/domain/phase-1-rules.md` | The numbered phase 1 rules with worked examples. Four parts: stock and cost, currencies and cash, sales and debts, closing and partners |
+| `docs/domain/phase-1-rules.md` | The preserved financial rules for both commerce and ERP with worked examples. Four parts: stock and cost, currencies and cash, sales and debts, closing and partners |
 | `docs/domain/accounting.md` | Entries, currencies, cost, periods, partners |
 | `docs/domain/migration.md` | Al-Ameen and Al-Idari data |
 | `docs/domain/channels-and-app-stores.md` | Store apps, wallet, top-up, WhatsApp, payments |
@@ -37,13 +45,13 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 - **An amount always travels with its currency.** USD and SYP are never added together. Each operation stores its own rate and both equivalents, and they do not change later.
 - **Anything that can be retried carries a unique request number**, so a double press, a sync or a dropped connection cannot sell, collect or top up twice. A top-up with an unknown result is queried, never resent.
 - **Phones are tracked one by one by IMEI,** and watches, tablets and repair equipment by serial number. Accessories are tracked by quantity.
-- **The shop keeps selling when the internet is cut.** A phase 1 sale, receipt or print that needs the internet is a design error. Top-up is the only exception.
+- **The shop keeps selling when the internet is cut.** The legacy shop continues in phase 1. Phase 2 till sales, receipts and printing must work offline. Top-up always needs a connection.
 - **Cost and profit are hidden** unless the person has the permission. Hiding them only on the screen is not enough.
 - **No company-specific code.** A difference between companies is a setting or a template, never a fork or an `if` on a company name.
 
 ## How to work here
 
-- Work in thin slices that go end to end. `/spec` turns features into an agreed spec; `/slice` builds one spec in a fresh session.
+- After explicit implementation authorization, work in thin slices that go end to end. `/spec` turns features into an agreed spec; `/slice` builds one spec in a fresh session.
 - Never invent a business rule. If one is missing, look in `docs/OPEN-QUESTIONS.md`; if it is not there, add it with a working assumption and say so in the report. Rules about money, debt, tax or partners need the owner's or the accountant's answer before code depends on them.
 - Do not reopen approved decisions. If one looks wrong, say why and let the owner decide.
 - Use feature IDs (`DEB-04`) in specs, tests, commits and pull requests.

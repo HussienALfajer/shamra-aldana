@@ -13,7 +13,7 @@ Every action carries the name of the person who did it.
 | EMP-07 | Employee type | Van rep, delivery driver or both, each with its own custody | نوع الموظف |
 | EMP-08 | Price permission per employee | The lists they see, their maximum discount and whether they may change a price | صلاحية السعر لكل موظف |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

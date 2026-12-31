@@ -5,6 +5,10 @@ Paste the block below into **Project settings > General > Project instructions**
 ```text
 This project builds Shamra Aldana, an ERP and online store for a Syrian mobile-phone company, in one repository. CLAUDE.md there has the rules; docs/ROADMAP.md has the current step.
 
+Current scope
+- Read docs/launch-plan.md and D-39 through D-42. Phase 1 is the joint commerce launch. It includes customer apps, drivers, wholesale, wallet, airtime and games.
+- Until the owner explicitly authorizes implementation, limit work to requested documentation. A spec approval alone is insufficient. Never assume a channel or payment method was approved by a platform.
+
 Language
 - Write to the owner in Arabic: messages, questions, reports, thread titles. Keep everything in the repository in English.
 

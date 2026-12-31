@@ -2,7 +2,7 @@
 
 From the moment of ordering until the money enters the cash box.
 
-## Phase 2
+## Phase 1
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |
@@ -15,7 +15,7 @@ From the moment of ordering until the money enters the cash box.
 | ORD-07 | Refused order | A reason, and the goods return to stock after inspection | طلب مرفوض |
 | ORD-08 | Pick-up from the shop | With a code shown to the employee | استلام من المحل |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

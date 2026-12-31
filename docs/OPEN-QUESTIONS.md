@@ -1,6 +1,22 @@
 # Open questions
 
-None of these stops design work. Each has an assumption to build on, unless it says to ask first, and code must make it easy to change. When one is answered, move the answer to [DECISIONS.md](DECISIONS.md) and delete the row here.
+Use assumptions only for discussion and synthetic examples. Business, financial and legal decisions stay open until the responsible person confirms. D-42 holds implementation. When answered, record the decision in [DECISIONS.md](DECISIONS.md) and keep the question ID as a cross-reference.
+
+## First-release decisions in dependency order
+
+| # | Decision needed | Working proposal for review | Who | Needed before |
+| :- | :- | :- | :- | :- |
+| Q-34 | Which warehouse, physical units, source references and certified costs start the allocation? Who replenishes it? | Signed count and exclusive sale allocation by IMEI, serial or quantity | Owner, storekeeper, accountant | First allocation specification |
+| Q-35 | When is a SYP quote binding, when does the hold expire and which discount wins? | Revalidate before acceptance. Review late transfers and disputed prices | Owner and accountant | Checkout, promotions and wholesale pricing |
+| Q-36 | Which event recognizes revenue, delivery fees, cost and custody? How are refusals, refunds and chargebacks posted? | Test prepaid, mixed, credit, pickup and delivery separately. No assumed posting accounts | Accountant and owner | Order and wallet posting specifications |
+| Q-37 | Which cities, weights, thresholds, confirmation limits, driver proof, return windows and retention periods apply? | Propose examples for a completed, failed and returned delivery | Operations and legal adviser | Delivery specification |
+| Q-38 | Which system controls each dealer limit, prior invoices, pending instruments and new credit during coexistence? | One authorization authority per dealer. Require reliable combined exposure | Owner and accountant | First credit offer |
+| Q-39 | Which markets, publisher entities, games, cards and direct recharge routes are authorized on each channel? | Verify issuer rights, distribution, platform classification, wallet redemption and local access per service. Record any unmet parity | Owner, provider and publisher | Payment design and submission |
+| Q-40 | Which wallet sources, caps, delays, evidence, reconciliation and dispute rules apply? | Separate funding, held amounts, posted liability and eligible uses | Accountant and legal adviser | Wallet specification alongside Q-6 |
+| Q-41 | How does Jineet resolve a lost response and which fees, cutoff and rates determine the margin? | Review [provider evidence](domain/jineet-integration.md) with no secrets | Owner, provider and accountant | Integration specification alongside Q-7 |
+| Q-42 | How will each program reflect store events, including overlapping history and a cutoff mid-refund? | Map original references, daily reconciliation and tested replay. Confirm period controls while the full ERP is pending | Accountant and owner | First real operation and migration rehearsal |
+
+Also resolve Q-2 and applicable costing and rate questions before real entries, Q-32 before hosting customer data, F-1, F-2 and F-7 before affected sales, F-8 before paying for hosting and F-5 and F-6 before joint release.
 
 ## For the owner, the accountant or the lawyer
 
@@ -10,11 +26,13 @@ None of these stops design work. Each has an assumption to build on, unless it s
 | Q-2 | What is the book currency? | USD to measure profit, because imports are in USD. Every entry also stores its SYP equivalent | Accountant | First real record |
 | Q-3 | May a debt in USD be recorded on a local customer? Which mandatory reserve applies to this type of company? | The option exists and stays off until the answer | Lawyer | Turning the setting on |
 | Q-5 | When can the backups of Al-Ameen and Al-Idari be had, and how many years do they hold? | Not available yet. The database passwords are needed at migration, typed by the owner on their own computer | Owner | Switch-over; earlier is better |
-| Q-6 | May a customer withdraw their wallet in cash? Does holding customers' money need a licence? | No, for purchases only | Lawyer | Phase 3 |
-| Q-7 | Can the owner share Jineet's integration document and a test account? Does Jineet need a fixed server address? | Document only, never the secret key | Owner | Phase 3; useful earlier |
-| Q-8 | What are the names of the system and the company, the logo and the domain? | A temporary name that is changed in settings | Owner | Phase 2 |
+| Q-6 | May a customer withdraw their wallet in cash? Does holding customers' money need a licence? | No, for purchases only | Lawyer | Phase 1 before wallet implementation |
+| Q-7 | Can the owner share Jineet's integration document and a test account? Does Jineet need a fixed server address? | Document only, never the secret key | Owner | Phase 1 preparation |
+| Q-8 | What are the names of the system and the company, the logo and the domain? | A temporary name that is changed in settings | Owner | Phase 1 before publication |
 
-Found while writing these documents and the phase 1 rules on 2026-12-29. They are settled in the phase 1 rules (preparation step 2):
+## Financial and device review
+
+The original worked examples record assumptions for the following questions. Check the responsible reviewer and signature before relying on them.
 
 | # | Question | Working assumption | Who |
 | :- | :- | :- | :- |
@@ -38,10 +56,10 @@ Found while writing these documents and the phase 1 rules on 2026-12-29. They ar
 | Q-29 | When a partner joins or leaves, at what value are goods, debts and retained profit counted, and when are they paid? | Not built. The system supports new shares from a date (CP-15), and retained profit in each partner's name (CP-21) | Owner, lawyer |
 | Q-30 | A year can end with a profit in USD and a loss in SYP, or the reverse. How is the SYP equivalent divided between the partners? | By the percentages used for the USD. What leaves an account takes its SYP in proportion; when the two balances have opposite signs, the sell rate of the day is used, and the last movement clears the rest (CP-19) | Accountant |
 | Q-31 | How many people sell at the same moment in the shop, on how many computers, and with which Windows version and memory? | Two tills, Windows 10 or later, 8 GB of memory. More sellers bring the link between tills forward ([ARCHITECTURE.md](ARCHITECTURE.md)) | Owner |
-| Q-32 | Does the personal data law, No. 12 of 2024, allow customers' names and numbers to be kept on a server outside Syria, and what consent does it need? | Allowed with the customer's consent. A decision of April 2025 is reported to allow hosting abroad; its text was not read | Lawyer |
+| Q-32 | Does the personal data law, No. 12 of 2024, allow customers' names and numbers to be kept on a server outside Syria, and what consent does it need? | Unverified. Obtain written advice on hosting, consent and retention before using real data | Lawyer |
 | Q-33 | What does the cashier do when the computer's clock is wrong while the internet is cut? | Selling waits until someone with the permission confirms the right time on that device, then goes on. It is logged | Owner |
 
-## For the accountant to approve in the phase 1 rules
+## For the accountant to approve in the preserved rules
 
 Costing corrections, realised and unrealised exchange differences, profit distribution, and the rule for sharing rent and salaries between departments. The rules are in [domain/accounting.md](domain/accounting.md); the worked examples are in [domain/phase-1-rules.md](domain/phase-1-rules.md), one part per session.
 
@@ -54,6 +72,6 @@ Costing corrections, realised and unrealised exchange differences, profit distri
 | F-3 | Whether Al-Idari exports serial numbers to Excel | Unconfirmed, and the biggest migration risk for a phone company | MIG-04 |
 | F-4 | Which Al-Ameen features the company really uses, and whether IMEIs were recorded | The data has not been seen | MIG-01, MIG-02 |
 | F-5 | How Jineet's API behaves: name check, status query, daily log | Nothing published. The owner has the API and has tried it | TOP-02, TOP-09, TOP-14 |
-| F-6 | Whether Apple and Google accept the wallet and airtime | Likely, no explicit text; the reviewer decides | SHP-22 |
+| F-6 | Whether every customer service and funding path passes in each market | [Official rules reviewed](domain/channels-and-app-stores.md). No project approvals received | SHP-18, SHP-22, SHP-23, TOP-05, Q-39 |
 | F-7 | Whether sales tax applies | Nothing confirms it has started | OPS-04 |
 | F-8 | Whether the chosen server opens well from the shop's own connection in Syria | User reports only; they differ by provider | D-25, before paying for a server |

@@ -15,14 +15,9 @@ Know where every piece is now and who moved it.
 | INV-07 | Reorder level | Warns before an item runs out | حد إعادة الطلب |
 | INV-08 | Damaged and lost goods | With a reason, an approval and an effect on profit | تالف ومفقود |
 | INV-09 | Device condition | New, used, refurbished, display unit | حالة الجهاز |
-
-## Phase 2
-
-| ID | Feature | Rule or detail | Arabic name |
-| :- | :- | :- | :- |
 | INV-10 | Quantity reservation | For store orders; the reservation is released after a set time | حجز الكمية |
 
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

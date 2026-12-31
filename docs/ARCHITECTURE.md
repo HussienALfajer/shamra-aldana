@@ -2,6 +2,20 @@
 
 **State: chosen. The owner approved it on 2026-12-30 (D-25).** Compared on six questions; the first was tried in a throwaway test outside this repository. Nothing is built yet: the first code is the first thin slice (preparation step 5).
 
+## Phase 1 boundary
+
+D-39 to D-42 change delivery order. The selected stack remains. No product implementation is authorized. The site, PWA, Play and direct Android distributions, iPhone, driver and administration clients share one company backend. Domain decisions about stock, dealer exposure, price, wallet and payment status belong there. Only transport, presentation, permitted payment routes and device capabilities vary.
+
+| Boundary | Proposed responsibility and failure behavior |
+| :- | :- |
+| Catalogue and account | Shared product, variant and customer identifiers. Return only eligible prices and authorized fields. Revalidate the cart against current server state |
+| Commerce ledger | Link order, reservation, IMEI, credit hold, payment, stock and entry by stable references. Commit related local effects together. Retry returns the recorded outcome |
+| External settlement | Record intent before a provider call. Payment evidence, fulfilment and refund are distinct. Reconcile missing replies by reference. Never assume a network call and database change commit together |
+| Delivery | Restrict driver data to assigned orders. Queue proof when offline, then verify once before final settlement. No offline wallet spending or new digital fulfilment |
+| Legacy and future till | [Controlled allocations](domain/legacy-coexistence.md) first. Carry the original operation IDs into migration. Reuse these boundaries for phase 2 till sync |
+
+A channel-specific payment path needs evidence in the [channel matrix](domain/channels-and-app-stores.md). No hidden services. Do not mix platform credits, provider funds and customer liabilities into one balance. The offline design below is preserved for phase 2 tills and phase 3 vans.
+
 ## The choice in short
 
 - **Offline:** each till is an installed Windows program with its own local database. It saves the sale there first, then sends it to the server when it can. There is no server in the shop.
@@ -13,8 +27,8 @@
 | Server | Node.js and PostgreSQL, in containers |
 | Till | Electron with SQLite, screens in React |
 | Office, accountant and manager screens | The same React screens in the browser, online only |
-| Online store (phase 2) | Next.js, which Google can read and a phone can install |
-| Customer, driver and van apps (phases 2 and 4) | React Native with Expo, SQLite on the phone |
+| Online store (phase 1) | Next.js, which Google can read and a phone can install |
+| Customer, driver and van apps (phases 1 and 3) | React Native with Expo, SQLite on the phone |
 
 ## Constraints from approved decisions
 
@@ -28,7 +42,7 @@
 | 6 | One codebase; per company a separate deployment and database, all updated from one place with backup and rollback | SAA-01 to SAA-07 |
 | 7 | The interface can be replaced without touching the logic | SAA-04 |
 | 8 | Android and iPhone apps from one codebase, plus a site that installs on the phone and is found by Google | SHP-13, SHP-18, SHP-20, SHP-22 |
-| 9 | Android is built twice: for Google Play, and a full build with game top-up from the company's site | SHP-23 |
+| 9 | Android is built twice: for Google Play, and direct distribution from the company's site, both targeting full parity | SHP-23 |
 | 10 | The top-up provider sits behind its own unit, so another can be added | TOP-18, TOP-16 |
 | 11 | Categories and brands nested without limit; several images and videos per product | CAT-01, CAT-02, CAT-04 |
 | 12 | Barcode scanners, IMEI scanning, thermal and A4 printing, portable van printers | CAT-14, POS-07, VAN-04 |
@@ -91,7 +105,7 @@ The server finds them when operations arrive, and the manager resolves them. No 
 | Stock sold twice | Refused if the till knows | Both invoices stay; the later sale goes to the manager (SC-04) |
 | Debt limit passed | Stops until someone with the permission approves | Both invoices stay; the manager sees the amount over (SD-17) |
 | Rate changed meanwhile | Uses the last bulletin | The sale keeps its rate and is marked (CC-05) |
-| An online order for a piece sold offline | The reserve share is not sold | The order goes to the manager (core rule 2). Designed in phase 2 |
+| An online order for a piece sold offline | The reserve share is not sold | The order goes to the manager (core rule 2). Phase 1 allocation, phase 2 till integration |
 
 ## 4. Technology
 
@@ -105,7 +119,7 @@ The server finds them when operations arrive, and the manager resolves them. No 
 
 - **Tauri instead of Electron** is lighter, but its database plugin documents no transaction of several statements from TypeScript, and that is the heart of the till. It would mean writing the saving in Rust.
 - **PowerSync instead of our own sync** is good, but the server code that receives writes stays ours in any case, and each company's copy would need one more service with its own storage. Look at it again before the vans.
-- **Two Android builds (SHP-23)** are two build variants of one app. The store variant is built without the top-up code, not with it switched off.
+- **Two Android builds (SHP-23)** are two build variants of one app. Both target full customer functionality. Document platform-specific payment routes for reviewers. An unresolved route blocks parity sign-off.
 - **iPhone builds** come from Expo's build service, so no Mac is needed. The free plan lists 15 iPhone and 15 Android builds a month; the first paid plan is 19 USD a month.
 
 ## 5. Hosting
@@ -128,7 +142,7 @@ Estimate for one copy: **10 to 15 EUR a month**, with the address and a daily ba
 4. The demo copy is first, then the company's own, then the others.
 5. A till downloads its new version in the background and installs it when no shift is open. The server accepts the previous formats.
 
-The first copies are updated by one script. The tool with a screen is SAA-07 in phase 5. Only the older format was tried.
+The first copies are planned to use one update script. The tool with a screen is SAA-07 in phase 4. Only the older format was tried.
 
 ## What would change this choice
 
@@ -138,10 +152,10 @@ The first copies are updated by one script. The tool with a screen is SAA-07 in 
 | The shop's computers are older than Windows 10, or have less than 4 GB of memory | Replace the computers, or choose .NET for the till |
 | Cutting the electricity on the shop's own computer loses a confirmed sale | Another disk or a small battery backup before going live |
 | The shop's thermal or van printers do not print well from it | A small native printing part; the rest stays |
-| The customer app is not smooth enough on a cheap Android phone. Tried at the start of phase 2 with two screens, the product list and the product page, with their full animations; the owner judges by hand | Flutter for the customer app only. It gets its prices from the server, so the till and the server stay as they are |
+| The customer app is not smooth enough on a cheap Android phone. To be tested during phase 1 preparation after implementation authorization with two screens, the product list and the product page, with their full animations; the owner judges by hand | Flutter for the customer app only. It gets its prices from the server, so the till and the server stay as they are |
 | The server cannot be reached reliably from Syria | Another provider; nothing in the design depends on one |
 
-Known weakness of B: until a till has sent its sales, they exist on one disk only. A long cut followed by a dead disk loses them. The link (C) or a copy to a USB stick removes this; decide it in the spec of the first slice.
+Known weakness of B: until a till has sent its sales, they exist on one disk only. A long cut followed by a dead disk loses them. The link (C) or a copy to a USB stick removes this; decide it in the first offline till spec in phase 2.
 
 ## Sources
 

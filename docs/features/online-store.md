@@ -1,8 +1,8 @@
 # SHP: Online store (المتجر الإلكتروني)
 
-A fast site on the phone with a retail section and a wholesale section.
+Retail and wholesale on the site, installable web app and customer apps together. See [channel requirements](../domain/channels-and-app-stores.md).
 
-## Phase 2
+## Phase 1
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |
@@ -20,20 +20,15 @@ A fast site on the phone with a retail section and a wholesale section.
 | SHP-12 | Content management | Banners, pages and policies without a developer | إدارة المحتوى |
 | SHP-13 | Found on Google | Correct links, descriptions and product data | ظهور في Google |
 | SHP-14 | Return request | From the account, with photos and a reason | طلب مرتجع |
-| SHP-15 | Refunds | In cash or by transfer with approval, and to the store wallet after phase 3 | إرجاع المال |
+| SHP-15 | Refunds | In cash or by transfer with approval, or to the wallet under the approved refund rules in phase 1 | إرجاع المال |
 | SHP-18 | Android app for customers together with the site | The same account, cart and orders wherever the customer signs in | تطبيق أندرويد للزبائن مع الموقع |
 | SHP-19 | App notifications | Order status, offers and debt | إشعارات التطبيق |
-| SHP-20 | Site that installs on the phone | An icon and fast opening; this is the main path for iPhone users | موقع يُثبَّت على الهاتف |
+| SHP-20 | Site that installs on the phone | An icon and fast opening; a first-class channel alongside the native apps | موقع يُثبَّت على الهاتف |
 | SHP-21 | Category tree in the store | Step-by-step browsing however deep the branches are | شجرة أقسام في المتجر |
-| SHP-22 | iPhone app | From the same code: store and delivery first, then the wallet and airtime if Apple accepts them | تطبيق iPhone |
+| SHP-22 | iPhone app | Same customer scope at launch, including wallet, airtime and games, subject to compliant purchase flows and review | تطبيق iPhone |
+| SHP-23 | Full Android build from the company's own site | Direct distribution alongside Google Play, with the same customer feature target including games | نسخة أندرويد كاملة من موقعك |
 
-## Phase 3
-
-| ID | Feature | Rule or detail | Arabic name |
-| :- | :- | :- | :- |
-| SHP-23 | Full Android build from the company's own site | Includes game top-up, alongside the Google Play build | نسخة أندرويد كاملة من موقعك |
-
-## Phase 5
+## Phase 4
 
 | ID | Feature | Rule or detail | Arabic name |
 | :- | :- | :- | :- |

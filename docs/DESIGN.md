@@ -10,7 +10,7 @@
 - Modules that are off (SAA-02) leave no trace: no menu item, no empty tab.
 - Prices and domestic invoices shown to customers are in SYP. USD is an internal reference, shown only to those allowed to see it. Two exceptions, each when its setting is on: a customer's own USD debt (DEB-10) and the wallet's value in USD (TOP-05).
 - An amount is never shown without its currency, and the two currencies are never shown as one total.
-- iPhone users depend mostly on the site installed on the home screen, because Syria is not in the App Store's list of countries. That site is a main product, not a fallback.
+- The installable site and native iPhone app are both first-release products. Verify storefront availability and each purchase route in the [channel review](domain/channels-and-app-stores.md).
 - The cashier screen is an installed Windows program; the office, accountant and manager screens open in the browser (D-25). All are built in React.
 - Each surface takes its look from a different source, and the colours come from the logo (D-34). [design/logo/logo.svg](design/logo/logo.svg) is redrawn from the owner's 500×500 picture; [mark.svg](design/logo/mark.svg) is the symbol alone. The owner has no original vector file.
 - Every report can be exported to Excel and PDF, and invoices print on thermal paper and A4.
@@ -27,6 +27,12 @@
 | Accountant | Dense tables; every figure opens the invoice or entry it came from |
 
 Every screen covers these states before it counts as done: empty, loading, error, no permission, offline, waiting to sync, and very long names or amounts. An error says what to do next. Anything offline or pending says so in words, not only with a colour.
+
+## Phase 1 review order
+
+Keep look ب, the logo, Solar credit and interaction tokens. Follow D-36 one specification at a time. Review allocation and account permissions, then product list and details on a low-cost Android phone before committing to the customer stack. Compare site, installed web app, Android and iPhone at narrow widths with long Arabic names and mixed-direction identifiers.
+
+Review the same cart under retail and verified dealer roles, reservation expiry, price change, delivery proof, rejected order, wallet funding, pending debit, unknown provider result and refund. Show the payment method and amount before confirmation. Never offer a second charge when the original status is unknown. A driver needs outdoor legibility and one-handed actions. The [release review](launch-plan.md) checks parity, accessibility and reduced motion on devices.
 
 ## Changing the design system
 

@@ -100,7 +100,7 @@ The attribute `data-surface` changes sizes and motion; colours and components st
 
 - Motion never delays the next action and stops when the device asks for less motion.
 - Under a finger nothing to press is smaller than 44 px, on any surface: `--touch` follows the device. The cashier and the dense tables are made for a computer (D-25); on a phone the same records are a list.
-- The van and driver apps are not covered yet: bright sunlight and one hand need their own sizes, decided with their first spec (phase 4 and phase 2).
+- The van and driver apps are not covered yet: bright sunlight and one hand need their own sizes, decided with their first spec (phase 3 and phase 1).
 
 ## Components
 
