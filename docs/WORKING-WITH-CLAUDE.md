@@ -6,14 +6,14 @@ No process guarantees zero errors. This one makes an error in money or stock har
 
 ## Current boundary
 
-D-42 pauses product implementation until the owner expressly starts it. Treat build instructions here and in the project skills as future steps. The first specification covers a store allocation. Keep the 99 existing rules in their original file. Extend commerce planning in the [domain documents linked from the launch plan](launch-plan.md) and track unapproved decisions explicitly. Do not treat phase planning or a screen approval as a build request.
+D-42 pauses product implementation until the owner expressly starts it. Treat build instructions here and in the project skills as future steps. Visual direction is the next discussion. The proposed store allocation specification waits until the owner resumes the operating rules review. Keep the 99 existing rules in their original file. Extend commerce planning in the [domain documents linked from the launch plan](launch-plan.md) and track unapproved decisions explicitly. Do not treat phase planning or a screen approval as a build request.
 
 ## The loop
 
 | Step | What happens | Who decides |
 | :- | :- | :- |
 | 1. Spec | `/spec DEB-04 DEB-11`: Claude interviews the owner in Arabic, then writes `docs/specs/<id>-<name>.md` with rules, worked examples in numbers and acceptance tests | Owner approves the examples |
-| 2. Screen, if there is one | Drawn from the design system with realistic Arabic data and seen rendered. What the drawing shows to be missing is corrected in the spec (D-36) | Owner approves spec and drawing together |
+| 2. Screen, if there is one | Review the proposed screen with realistic Arabic sample data. Record any missing states, permissions or business rules in the spec | Owner approves spec and drawing together |
 | 3. Build | A **fresh session**: `/slice docs/specs/<file>`. Acceptance tests are written and committed first, then the code | Claude |
 | 4. Check | `scripts/check.sh`, then the `verify` skill uses the real app like a person | Machine |
 | 5. Review | `/code-review medium` by an agent that did not write the code. One round | Claude fixes what is real |

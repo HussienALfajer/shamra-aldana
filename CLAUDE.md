@@ -13,6 +13,8 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 - The owner speaks Arabic. Chat, questions, reports, plan steps, session titles and everything shown in the app are in Arabic. The owner's personal instructions do not load in cloud sessions, so this line is the only place that says it there.
 - Everything stored in the repository is in English: docs, specs, code, commits, pull requests. Text the product shows to its users is Arabic, using the terms in `docs/GLOSSARY.md`.
 
+**Current priority.** Start future visual work from a blank brief. Use only visual references the owner provides or approves for that work. The detailed interviews on store, inventory and wallet operations are paused.
+
 ## Where to look
 
 | File | Read it when |
@@ -32,7 +34,6 @@ ERP and online store for a Syrian mobile-phone company: stock, import, retail an
 | `docs/domain/channels-and-app-stores.md` | Store apps, wallet, top-up, WhatsApp, payments |
 | `docs/PRODUCT.md` | Who may do and see what (roles), and how to choose between two reasonable options |
 | `docs/SECURITY.md` | Risks of losing money or data, and the control approved for each |
-| `docs/DESIGN.md` | Any screen |
 | `docs/ARCHITECTURE.md` | Technology: what was chosen and why, how the shop works offline, what the offline test adds to the design |
 | `docs/WORKING-WITH-CLAUDE.md` | How a feature goes from idea to merged, model and effort, cloud and Projects |
 

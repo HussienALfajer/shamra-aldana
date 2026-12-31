@@ -15,7 +15,7 @@ Review it as a picky expert in this kind of product who has watched real users s
 - **First five seconds.** Is the main information and the main action obvious? What would a first-time user click, and would it be right?
 - **Every state.** Empty, loading, error, no permission, very long content, a narrow screen. None may be blank, cut off or unexplained.
 - **Arabic and right-to-left**, when the work is Arabic: mirrored layout and icons, mixed Arabic, Latin and number runs, long names truncated, letters clipped by the line height.
-- **Consistency with the project.** Where it has a design system and components, they are used as they are and nothing looks hand-made beside them; otherwise the screens agree with each other. Light and dark where it has both.
+- **Consistency with the project.** Check screens against the current brief and each other. Review light and dark modes where both exist.
 - **Density and order.** Crowded areas, repeated information, uneven spacing, edges that do not line up, a weak or missing hierarchy.
 - **Words.** Clear to the person who uses it, the same term for the same thing everywhere, error messages that say what to do.
 - **Against the source**, when a drawing, spec or brief is given: every difference.

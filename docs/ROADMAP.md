@@ -2,7 +2,7 @@
 
 **31 December 2026 · Planning only.** The owner approved commerce first, four phases and a joint launch across customer channels (D-39 to D-42). No product code, deployment or platform approval exists. Implementation awaits a separate instruction from the owner, even after a specification is accepted.
 
-**Next, on the owner's computer:** document and review how the first item enters the store allocation and how its cost is recorded. Resolve the relevant questions in [open decisions](OPEN-QUESTIONS.md) with the owner and accountant. Follow D-36 for the specification, examples and drawing. Work on policy, supplier evidence and migration discovery can proceed alongside that review.
+**Next: visual direction.** Begin with a blank brief. No visual choices or screens have been approved. The owner has postponed the detailed store, inventory and wallet rules interview. Keep [open decisions](OPEN-QUESTIONS.md) pending until that discussion resumes. No product implementation is authorized.
 
 ## Deliveries and evidence
 
@@ -24,14 +24,14 @@ The next operational phase follows the previous acceptance gate. Late legacy bac
 | 1 · Repository | Public repository, document checks and review process (D-26, D-27) | Established 29 December 2026 |
 | 2 · Rules | [99 numbered examples and rules](domain/phase-1-rules.md) in four groups, SC-01–25, CC-01–27, SD-01–25, CP-01–22 | Owner agreed on 29 December. Accountant signatures outstanding. [Commerce documents](launch-plan.md) identify new proposals to review |
 | 3 · Technology | [Architecture](ARCHITECTURE.md), including the external throwaway offline trial (D-25) | Chosen 30 December. Phone performance, hosting and provider evidence remain open |
-| 4 · Design | [Design system](design/system.md), look ب, Solar and interaction rules (D-34 to D-38) | System chosen. No individual product screen approved |
-| 5 · First end-to-end operation | Proposed first specification below, followed by its drawing and owner review | Documentation next. Build on hold |
+| 4 · Design | Define the visual brief with the owner | Next. No direction selected |
+| 5 · First end-to-end operation | Proposed first specification below, followed by its drawing and owner review | Deferred. Build on hold |
 | 6 · Automated checks | Real tests in CI, verification using the application, deliberate faults caught on a clean machine | Future. Only the document check exists. Code merge policy follows D-27 |
 | 7 · Cloud Project | [Project instructions](cloud/project-instructions.md) and one reviewed slice through CI | Future, after step 6 |
 
 Steps 1–6 stay local. For the existing Claude workflow use the [effort table](WORKING-WITH-CLAUDE.md), high effort for financial or offline work, medium for cloud setup. The first six steps precede cloud construction.
 
-### First specification for review
+### Proposed first specification when operational interviews resume
 
 Use an invented item and a synthetic allocation reference (INV-01, INV-02, ACC-02, ACC-04, EMP-02). Agree who authorizes it, how the legacy system excludes it and what entry the accountant expects. Show one accepted IMEI, the same request received again, a conflicting number and a failure before posting. Expect one traceable movement and balanced entry or neither. No sale, wallet funding or live data in this exercise. This is a narrow test across 1A and 1B, not approval of opening entries.
 

@@ -2,7 +2,7 @@
 
 A commerce platform and ERP for a Syrian mobile-phone business. The first release brings the store, customer and driver apps, wholesale, wallet, mobile airtime and game services together.
 
-**Documentation stage.** The owner approved the four-phase plan. Product development and deployment each require separate authorization. No application, production database or provider integration is present.
+**Documentation stage.** The next discussion is the visual direction. No design has been selected. Detailed store, inventory and wallet interviews are deferred. The owner approved the four-phase plan. Product development and deployment each require separate authorization. No application, production database or provider integration is present.
 
 ## Where to start
 
@@ -13,7 +13,7 @@ A commerce platform and ERP for a Syrian mobile-phone business. The first releas
 | Operations | [Store](docs/domain/store-rules.md) · [Wholesale](docs/domain/wholesale-rules.md) · [Delivery](docs/domain/delivery-rules.md) · [Legacy coexistence](docs/domain/legacy-coexistence.md) |
 | Finance | [Core rules](docs/domain/core-rules.md) · [Accounting](docs/domain/accounting.md) · [99 worked rules](docs/domain/phase-1-rules.md) · [Migration](docs/domain/migration.md) |
 | Payments and distribution | [Wallet](docs/domain/wallet-rules.md) · [Top-up](docs/domain/top-up-rules.md) · [Jineet evidence](docs/domain/jineet-integration.md) · [App store policies](docs/domain/channels-and-app-stores.md) |
-| Design and engineering | [Architecture](docs/ARCHITECTURE.md) · [Design](docs/DESIGN.md) · [Component reference](docs/design/system.html) · [Glossary](docs/GLOSSARY.md) · [Security](docs/SECURITY.md) |
+| Engineering | [Architecture](docs/ARCHITECTURE.md) · [Glossary](docs/GLOSSARY.md) · [Security](docs/SECURITY.md) |
 | Contributors | [Workflow](docs/WORKING-WITH-CLAUDE.md) · [Project instructions](CLAUDE.md) · [Review criteria](REVIEW.md) |
 
 Open the Arabic HTML plan locally for search and filtering. It is the authoritative feature reference. D-39 through D-42 record the change in delivery order. Earlier phase numbers in historical decisions refer to the former plan. The first-release documents distinguish proposed operating controls from approved scope.

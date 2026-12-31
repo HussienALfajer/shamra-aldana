@@ -44,7 +44,7 @@ For the business rules of a whole phase (preparation step 2 in `docs/ROADMAP.md`
 
 ## Draw the screens
 
-When the owner agrees to the examples and the feature has a screen, draw it before the spec is approved, as `docs/DESIGN.md` says ("How a screen gets approved"). Correct the spec where the drawing shows that a rule, a state or a permission is missing, and tell the owner what changed.
+When the owner agrees to the examples and the feature has a screen, review the proposed screen with the owner before approving the specification. Correct the spec where the drawing shows that a rule, a state or a permission is missing, and tell the owner what changed.
 
 ## Finish
 
